@@ -81,6 +81,8 @@ FString FPlanForgeGitHubSync::ExportToJson(UPlanForgeFloorPlan* Asset)
         O->SetStringField(TEXT("id"), Obj.Id.ToString());
         O->SetNumberField(TEXT("type"), (int32)Obj.Type);
         O->SetStringField(TEXT("layer"), Obj.Layer);
+        O->SetNumberField(TEXT("x"), Obj.X);
+        O->SetNumberField(TEXT("y"), Obj.Y);
         O->SetNumberField(TEXT("x1"), Obj.X1);
         O->SetNumberField(TEXT("y1"), Obj.Y1);
         O->SetNumberField(TEXT("x2"), Obj.X2);

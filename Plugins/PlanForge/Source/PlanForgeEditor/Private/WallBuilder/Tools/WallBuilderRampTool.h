@@ -2,6 +2,8 @@
 
 #pragma once
 
+class UMaterialInterface;
+
 #include "InteractiveToolBuilder.h"
 #include "BaseTools/ClickDragTool.h"
 #include "WallBuilderRampActor.h"

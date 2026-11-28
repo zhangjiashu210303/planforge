@@ -37,7 +37,6 @@ public class PlanForgeEditor : ModuleRules
             // === WallBuilder 合并所需 ===
             "LevelEditor",
             "InteractiveToolsFramework",
-            "EditorInteractiveToolsFramework",
             "DesktopPlatform"
         });
     }

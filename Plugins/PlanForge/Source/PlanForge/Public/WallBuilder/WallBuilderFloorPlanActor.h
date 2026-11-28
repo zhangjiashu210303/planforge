@@ -2,6 +2,8 @@
 
 #pragma once
 
+class UMaterialInterface;
+
 #include "CoreMinimal.h"
 #include "GameFramework/Actor.h"
 #include "Components/StaticMeshComponent.h"

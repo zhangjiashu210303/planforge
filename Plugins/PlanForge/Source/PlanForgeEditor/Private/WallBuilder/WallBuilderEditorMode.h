@@ -2,6 +2,8 @@
 
 #pragma once
 
+class UMaterialInterface;
+
 #include "Tools/UEdMode.h"
 #include "WallBuilderEditorMode.generated.h"
 
