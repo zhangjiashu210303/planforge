@@ -42,5 +42,6 @@ private:
     UPROPERTY() TArray<TObjectPtr<UChildActorComponent>> GeneratedBlueprints;
 
     double GetLayerZOffset(const FString& LayerKey) const;
+    FVector2D GetLayerAnchor(const FString& LayerKey) const;
     FName GetObjectKey(EPlanForgeObjectType Type) const;
 };

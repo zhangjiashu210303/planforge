@@ -4,6 +4,8 @@
 #include "Engine/StaticMesh.h"
 #include "PlanForgeTypes.generated.h"
 
+class AActor;
+
 UENUM(BlueprintType)
 enum class EPlanForgeObjectType : uint8
 {
@@ -62,6 +64,8 @@ struct PLANFORGE_API FPlanForgeLayer
     GENERATED_BODY()
 
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "PlanForge") FGuid Id;
+    /** 与图元 Layer 字段对应的稳定键：walls/openings/furniture/annotations/other */
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "PlanForge") FString Key = TEXT("walls");
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "PlanForge") FString Name = TEXT("图层");
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "PlanForge") FLinearColor Color = FLinearColor::White;
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "PlanForge") bool bVisible = true;

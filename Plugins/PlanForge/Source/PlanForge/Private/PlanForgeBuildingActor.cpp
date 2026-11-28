@@ -48,12 +48,28 @@ double APlanForgeBuildingActor::GetLayerZOffset(const FString& LayerKey) const
     }
     for (const FPlanForgeLayer& L : FloorPlan->Layers)
     {
-        if (L.Id.ToString() == LayerKey || L.Name == LayerKey)
+        if (L.Key == LayerKey || L.Id.ToString() == LayerKey || L.Name == LayerKey)
         {
             return L.ZOffset;
         }
     }
     return 0;
+}
+
+FVector2D APlanForgeBuildingActor::GetLayerAnchor(const FString& LayerKey) const
+{
+    if (!FloorPlan)
+    {
+        return FVector2D::ZeroVector;
+    }
+    for (const FPlanForgeLayer& L : FloorPlan->Layers)
+    {
+        if (L.Key == LayerKey || L.Id.ToString() == LayerKey || L.Name == LayerKey)
+        {
+            return L.Anchor;
+        }
+    }
+    return FloorPlan->Layers.Num() > 0 ? FloorPlan->Layers[0].Anchor : FVector2D::ZeroVector;
 }
 
 void APlanForgeBuildingActor::RebuildBuilding()
@@ -85,9 +101,6 @@ void APlanForgeBuildingActor::RebuildBuilding()
     constexpr double MetersToCm = 100.0;
     const double BuildingHeight = HeightOverride > 0 ? HeightOverride : FloorPlan->Height;
     const double HeightCm = FMath::Max(50.0, BuildingHeight * MetersToCm);
-    const FVector PlanAnchor = FloorPlan->Layers.Num() > 0
-        ? FVector(FloorPlan->Layers[0].Anchor.X * MetersToCm, FloorPlan->Layers[0].Anchor.Y * MetersToCm, 0)
-        : FVector::ZeroVector;
 
     TMap<FName, UInstancedStaticMeshComponent*> MeshComponents;
 
@@ -101,7 +114,7 @@ void APlanForgeBuildingActor::RebuildBuilding()
         {
             return *Found;
         }
-        const FName CompName = FName(*FString::Printf(TEXT("PF_%s"), *Mesh->GetName()));
+        const FName CompName = FName(*FString::Printf(TEXT("PF_%s_%d"), *Mesh->GetName(), GeneratedComponents.Num()));
         UInstancedStaticMeshComponent* Comp = NewObject<UInstancedStaticMeshComponent>(this, CompName);
         Comp->SetStaticMesh(Mesh);
         Comp->SetMobility(EComponentMobility::Static);
@@ -127,6 +140,8 @@ void APlanForgeBuildingActor::RebuildBuilding()
         }
 
         const double Z = GetLayerZOffset(Obj.Layer) * MetersToCm;
+        const FVector2D Anchor2D = GetLayerAnchor(Obj.Layer);
+        const FVector PlanAnchor(Anchor2D.X * MetersToCm, Anchor2D.Y * MetersToCm, 0);
         FVector Location = FVector::ZeroVector;
         FRotator Rotation = FRotator::ZeroRotator;
         FVector Scale = FVector::OneVector;

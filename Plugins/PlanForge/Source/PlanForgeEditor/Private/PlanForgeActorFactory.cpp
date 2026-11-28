@@ -25,11 +25,6 @@ AActor* UPlanForgeActorFactory::GetDefaultActor(const FAssetData& AssetData)
     return APlanForgeBuildingActor::StaticClass()->GetDefaultObject<AActor>();
 }
 
-UClass* UPlanForgeActorFactory::GetAssetClass() const
-{
-    return UPlanForgeFloorPlan::StaticClass();
-}
-
 bool UPlanForgeActorFactory::PostSpawnActor(UObject* Asset, AActor* NewActor)
 {
     UPlanForgeFloorPlan* FloorPlan = Cast<UPlanForgeFloorPlan>(Asset);

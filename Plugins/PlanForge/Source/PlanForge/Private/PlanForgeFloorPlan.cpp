@@ -25,6 +25,7 @@ void UPlanForgeFloorPlan::AddDefaultLayers()
     {
         FPlanForgeLayer L;
         L.Id = FGuid::NewGuid();
+        L.Key = D.Id;
         L.Name = D.Name;
         L.Color = D.Color;
         // 保持同一锚点，多层时自动上下对齐

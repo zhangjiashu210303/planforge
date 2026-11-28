@@ -1,6 +1,6 @@
-# PlanForge UE 插件（UE 5.6）
+# PlanForge UE 插件（UE 5.8）
 
-把网页版平面建筑图编辑器搬到 Unreal Engine 5.6 的 C++ 插件。包含两种自定义 UAsset、独立 Slate 编辑界面、拖入场景自动建模、GitHub 自动同步。
+把网页版平面建筑图编辑器搬到 Unreal Engine 5.8 的 C++ 插件。包含两种自定义 UAsset、独立 Slate 编辑界面、拖入场景自动建模、GitHub 自动同步。
 
 ## 目录
 
@@ -15,7 +15,7 @@ Content/PlanForge/                   # 生成的 .uasset / JSON 同步目标目�
 ## 安装
 
 1. 把整个 `PlanForgeUE` 目录复制到项目的 `Plugins/PlanForge`。
-2. 用 UE 5.6 打开项目，编译 C++（Visual Studio / Rider / UnrealBuildTool）。
+2. 用 UE 5.8 打开项目，编译 C++（Visual Studio / Rider / UnrealBuildTool）。
 3. 启用插件：`Edit → Plugins → PlanForge`。
 
 ## 两种资产
@@ -62,7 +62,7 @@ Content/PlanForge/                   # 生成的 .uasset / JSON 同步目标目�
 
 ## 已知限制
 
-- 当前沙箱无 UE 引擎，源码未编译验证；API 按 UE 5.6 习惯编写，实际项目可能需要微调头文件与委托签名。
+- 当前沙箱无 UE 引擎，源码未编译验证；API 按 UE 5.6 习惯编写，已按 5.8 头文件核对并修正 MakeLines、FActorFactoryAssetProxy、LongPackageNameToFilename 等 API。
 - 画布编辑器是 Slate 实现的简化版，交互逻辑与网页版一致，但视觉样式使用引擎默认样式。
 - 文字工具创建后可在 Details 中编辑内容，未实现网页版的即时输入框弹窗。
 - 自动同步为手动按钮触发；如需保存即同步，可在 `UPlanForgeFloorPlan` 的 `PostSaveRoot` 中调用同步接口。

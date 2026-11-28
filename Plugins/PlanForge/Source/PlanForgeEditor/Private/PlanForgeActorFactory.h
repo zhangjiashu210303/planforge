@@ -15,6 +15,5 @@ public:
 
     virtual bool CanCreateActorFrom(const FAssetData& AssetData, FText& OutErrorMsg) override;
     virtual AActor* GetDefaultActor(const FAssetData& AssetData) override;
-    virtual UClass* GetAssetClass() const override;
     virtual bool PostSpawnActor(UObject* Asset, AActor* NewActor) override;
 };
