@@ -1,5 +1,14 @@
 # PlanForge UE 5.8 代码检查报告
 
+## WallBuilder 合并（v2.0.0）
+
+- 已将 WallBuilder 的 6 个工具（Select / Wall / Floor / Stair / Ramp / Reference）、EditorMode、Toolkit、Commands、命令历史与全部图标并入 PlanForge 插件。
+- `WALLBUILDER_API` 已按所属模块改为 `PLANFORGE_API` / `PLANFORGEEDITOR_API`；独立 `WallBuilder` 模块与 `.uplugin` 不再存在。
+- **静态网格体化**：5 个 Actor 的 `UProceduralMeshComponent` 全部移除，改用 `UInstancedStaticMeshComponent` + `/Engine/BasicShapes/Cube`（参考图用 `Plane`）。
+- 5.8 头文件路径修正：`WallBuilderEditorMode.cpp` 使用 `Tools/EdModeInteractiveToolsContext.h`（已在线核实 5.8.4 仓库中该路径存在）。
+- 编辑器模式改为在 `FPlanForgeEditorModule::StartupModule()` 中通过 `FEditorModeRegistry::RegisterMode` 注册（原 WallBuilder 插件未注册，属修复）。
+- `ProceduralMeshComponent` 插件依赖已从 `.uplugin` 与 Build.cs 中移除。
+
 ## 头文件来源
 
 - 仓库：`454812511/UnrealEngine-5.8.4`（UE 5.8.4 源码公开快照）

@@ -4,6 +4,10 @@
 #include "PlanForgeFactories.h"
 #include "AssetToolsModule.h"
 #include "IAssetTools.h"
+#include "EditorModeRegistry.h"
+#include "Styling/SlateIcon.h"
+#include "WallBuilderEditorMode.h"
+#include "WallBuilderEditorModeCommands.h"
 
 #define LOCTEXT_NAMESPACE "FPlanForgeEditorModule"
 
@@ -19,6 +23,14 @@ void FPlanForgeEditorModule::StartupModule()
         AssetTools.RegisterAssetTypeActions(ModuleActions.ToSharedRef());
     }
     // UActorFactory 子类会被 AssetSelection 自动发现，无需手动注册。
+
+    // === WallBuilder 编辑器模式（合并进 PlanForge） ===
+    FWallBuilderEditorModeCommands::Register();
+    FEditorModeRegistry::Get().RegisterMode<UWallBuilderEditorMode>(
+        UWallBuilderEditorMode::EM_WallBuilderEditorModeId,
+        LOCTEXT("WallBuilderMode", "WallBuilder"),
+        FSlateIcon("EditorStyle", "LevelEditor.OpenAsset"),
+        true);
 }
 
 void FPlanForgeEditorModule::ShutdownModule()
@@ -30,6 +42,10 @@ void FPlanForgeEditorModule::ShutdownModule()
     }
     FloorPlanActions.Reset();
     ModuleActions.Reset();
+
+    // === WallBuilder 清理 ===
+    FEditorModeRegistry::Get().UnregisterMode(UWallBuilderEditorMode::EM_WallBuilderEditorModeId);
+    FWallBuilderEditorModeCommands::Unregister();
 }
 
 #undef LOCTEXT_NAMESPACE

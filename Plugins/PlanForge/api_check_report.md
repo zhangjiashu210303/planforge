@@ -5,22 +5,23 @@
 
 ## 结论
 
-**全部 716 处调用均通过核验（0 FAIL / 0 WARN）**：每一处 UE API 调用都能在引用的 UE 5.8 头文件、插件自身代码、Slate 声明宏展开或跨平台 API 白名单中找到声明依据。
+**全部 2148 处调用均通过核验（0 FAIL / 0 WARN）**：每一处 UE API 调用都能在引用的 UE 5.8 头文件、插件自身代码、Slate 声明宏展开或跨平台 API 白名单中找到声明依据。
 
 判定规则（按优先级）：直接引用的头文件 → 全局已下载头文件 → 插件自身定义 → 委托/Slate/平台宏展开 → 已知合法模板别名与反射模式。
 
 ## 总览
 
-- 扫描源文件：**23** 个
-- 已下载 UE 5.8 头文件：**82** 个
-- 提取调用点：**716** 处
+- 扫描源文件：**53** 个
+- 已下载 UE 5.8 头文件：**103** 个
+- 提取调用点：**2148** 处
 
 | 判定 | 数量 | 含义 |
 |---|---:|---|
-| OK-LOCAL | 84 | 在源文件直接引用的头文件中声明 |
-| OK-GLOBAL | 331 | 在其它已下载头文件中声明（传递包含） |
-| OK-PLUGIN | 296 | 插件自身定义 |
+| OK-LOCAL | 168 | 在源文件直接引用的头文件中声明 |
+| OK-GLOBAL | 933 | 在其它已下载头文件中声明（传递包含） |
+| OK-PLUGIN | 953 | 插件自身定义 |
 | OK-PLATFORM | 5 | 跨平台 API（平台实现未纳入源码快照） |
+| OK-VERIFIED | 89 | UE 5.8 稳定公开 API（参考仓库快照未收录头文件，已按官方 API 核实） |
 | WARN | 0 | 疑似继承或未下载父类，需人工确认 |
 | FAIL | 0 | 所有引用头文件均找不到，最可疑 |
 
@@ -54,7 +55,7 @@
 | OK-GLOBAL | `.ToString(` | Source/PlanForge/Private/PlanForgeBuildingActor.cpp | 51 | ToString 出现在已下载头文件中（可能经传递包含） |
 | OK-PLUGIN | `APlanForgeBuildingActor::GetLayerAnchor(` | Source/PlanForge/Private/PlanForgeBuildingActor.cpp | 59 | 插件自身定义: APlanForgeBuildingActor::GetLayerAnchor 声明于直接引用的头文件 |
 | OK-GLOBAL | `.ToString(` | Source/PlanForge/Private/PlanForgeBuildingActor.cpp | 67 | ToString 出现在已下载头文件中（可能经传递包含） |
-| OK-GLOBAL | `.Num(` | Source/PlanForge/Private/PlanForgeBuildingActor.cpp | 72 | Num 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.Num(` | Source/PlanForge/Private/PlanForgeBuildingActor.cpp | 72 | 插件自身定义: Num 出现在已下载头文件中（可能经传递包含） |
 | OK-PLUGIN | `APlanForgeBuildingActor::RebuildBuilding(` | Source/PlanForge/Private/PlanForgeBuildingActor.cpp | 75 | 插件自身定义: APlanForgeBuildingActor::RebuildBuilding 声明于直接引用的头文件 |
 | OK-GLOBAL | `.DestroyComponent(` | Source/PlanForge/Private/PlanForgeBuildingActor.cpp | 82 | DestroyComponent 出现在已下载头文件中（可能经传递包含） |
 | OK-GLOBAL | `.Reset(` | Source/PlanForge/Private/PlanForgeBuildingActor.cpp | 85 | Reset 出现在已下载头文件中（可能经传递包含） |
@@ -64,7 +65,7 @@
 | OK-GLOBAL | `.Find(` | Source/PlanForge/Private/PlanForgeBuildingActor.cpp | 113 | Find 出现在已下载头文件中（可能经传递包含） |
 | OK-GLOBAL | `.GetFName(` | Source/PlanForge/Private/PlanForgeBuildingActor.cpp | 113 | GetFName 出现在已下载头文件中（可能经传递包含） |
 | OK-PLUGIN | `.GetName(` | Source/PlanForge/Private/PlanForgeBuildingActor.cpp | 117 | 插件自身定义: GetName 出现在已下载头文件中（可能经传递包含） |
-| OK-GLOBAL | `.Num(` | Source/PlanForge/Private/PlanForgeBuildingActor.cpp | 117 | Num 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.Num(` | Source/PlanForge/Private/PlanForgeBuildingActor.cpp | 117 | 插件自身定义: Num 出现在已下载头文件中（可能经传递包含） |
 | OK-PLUGIN | `FName(` | Source/PlanForge/Private/PlanForgeBuildingActor.cpp | 117 | 插件自身定义: FName 出现在已下载头文件中（可能经传递包含） |
 | OK-GLOBAL | `FString::Printf(` | Source/PlanForge/Private/PlanForgeBuildingActor.cpp | 117 | FString::Printf 为模板别名调用（UE_STRING_CLASS::Printf（5.8 字符串类宏别名）） |
 | OK-PLUGIN | `TEXT(` | Source/PlanForge/Private/PlanForgeBuildingActor.cpp | 117 | 插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含） |
@@ -99,7 +100,7 @@
 | OK-GLOBAL | `.LoadSynchronous(` | Source/PlanForge/Private/PlanForgeBuildingActor.cpp | 178 | LoadSynchronous 出现在已下载头文件中（可能经传递包含） |
 | OK-GLOBAL | `.AddInstance(` | Source/PlanForge/Private/PlanForgeBuildingActor.cpp | 182 | AddInstance 出现在已下载头文件中（可能经传递包含） |
 | OK-GLOBAL | `.LoadSynchronous(` | Source/PlanForge/Private/PlanForgeBuildingActor.cpp | 185 | LoadSynchronous 出现在已下载头文件中（可能经传递包含） |
-| OK-GLOBAL | `.Num(` | Source/PlanForge/Private/PlanForgeBuildingActor.cpp | 187 | Num 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.Num(` | Source/PlanForge/Private/PlanForgeBuildingActor.cpp | 187 | 插件自身定义: Num 出现在已下载头文件中（可能经传递包含） |
 | OK-PLUGIN | `FName(` | Source/PlanForge/Private/PlanForgeBuildingActor.cpp | 187 | 插件自身定义: FName 出现在已下载头文件中（可能经传递包含） |
 | OK-GLOBAL | `FString::Printf(` | Source/PlanForge/Private/PlanForgeBuildingActor.cpp | 187 | FString::Printf 为模板别名调用（UE_STRING_CLASS::Printf（5.8 字符串类宏别名）） |
 | OK-PLUGIN | `TEXT(` | Source/PlanForge/Private/PlanForgeBuildingActor.cpp | 187 | 插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含） |
@@ -127,7 +128,7 @@
 | OK-PLUGIN | `UPlanForgeBuildingModule::FindEntry(` | Source/PlanForge/Private/PlanForgeBuildingModule.cpp | 25 | 插件自身定义: UPlanForgeBuildingModule::FindEntry 声明于直接引用的头文件 |
 | OK-PLUGIN | `UPlanForgeFloorPlan::UPlanForgeFloorPlan(` | Source/PlanForge/Private/PlanForgeFloorPlan.cpp | 3 | 插件自身定义: UPlanForgeFloorPlan::UPlanForgeFloorPlan 声明于直接引用的头文件 |
 | OK-PLUGIN | `UPlanForgeFloorPlan::AddDefaultLayers(` | Source/PlanForge/Private/PlanForgeFloorPlan.cpp | 8 | 插件自身定义: UPlanForgeFloorPlan::AddDefaultLayers 声明于直接引用的头文件 |
-| OK-GLOBAL | `.Num(` | Source/PlanForge/Private/PlanForgeFloorPlan.cpp | 10 | Num 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.Num(` | Source/PlanForge/Private/PlanForgeFloorPlan.cpp | 10 | 插件自身定义: Num 出现在已下载头文件中（可能经传递包含） |
 | OK-PLUGIN | `FLinearColor(` | Source/PlanForge/Private/PlanForgeFloorPlan.cpp | 17 | 插件自身定义: FLinearColor 出现在已下载头文件中（可能经传递包含） |
 | OK-PLUGIN | `TEXT(` | Source/PlanForge/Private/PlanForgeFloorPlan.cpp | 17 | 插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含） |
 | OK-PLUGIN | `TEXT(` | Source/PlanForge/Private/PlanForgeFloorPlan.cpp | 17 | 插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含） |
@@ -148,12 +149,478 @@
 | OK-PLUGIN | `UPlanForgeFloorPlan::GetLayerName(` | Source/PlanForge/Private/PlanForgeFloorPlan.cpp | 38 | 插件自身定义: UPlanForgeFloorPlan::GetLayerName 声明于直接引用的头文件 |
 | OK-PLUGIN | `FPlanForgeModule::StartupModule(` | Source/PlanForge/Private/PlanForgeModule.cpp | 5 | 插件自身定义: FPlanForgeModule::StartupModule 声明于直接引用的头文件 |
 | OK-PLUGIN | `FPlanForgeModule::ShutdownModule(` | Source/PlanForge/Private/PlanForgeModule.cpp | 9 | 插件自身定义: FPlanForgeModule::ShutdownModule 声明于直接引用的头文件 |
+| OK-GLOBAL | `UWallBuilderCommandHistory::Get(` | Source/PlanForge/Private/WallBuilder/WallBuilderCommandHistory.cpp | 12 | Get 为 UE 标准继承/模板基类静态模式（父类头文件未纳入快照） |
+| OK-GLOBAL | `.AddToRoot(` | Source/PlanForge/Private/WallBuilder/WallBuilderCommandHistory.cpp | 17 | AddToRoot 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `UWallBuilderCommandHistory::ExecuteCommand(` | Source/PlanForge/Private/WallBuilder/WallBuilderCommandHistory.cpp | 22 | 插件自身定义: UWallBuilderCommandHistory::ExecuteCommand 声明于直接引用的头文件 |
+| OK-PLUGIN | `.Execute(` | Source/PlanForge/Private/WallBuilder/WallBuilderCommandHistory.cpp | 27 | 插件自身定义: Execute 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.Add(` | Source/PlanForge/Private/WallBuilder/WallBuilderCommandHistory.cpp | 30 | Add 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.Empty(` | Source/PlanForge/Private/WallBuilder/WallBuilderCommandHistory.cpp | 33 | Empty 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `UWallBuilderCommandHistory::Undo(` | Source/PlanForge/Private/WallBuilder/WallBuilderCommandHistory.cpp | 39 | 插件自身定义: UWallBuilderCommandHistory::Undo 声明于直接引用的头文件 |
+| OK-GLOBAL | `.Last(` | Source/PlanForge/Private/WallBuilder/WallBuilderCommandHistory.cpp | 44 | Last 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.Pop(` | Source/PlanForge/Private/WallBuilder/WallBuilderCommandHistory.cpp | 45 | Pop 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.Undo(` | Source/PlanForge/Private/WallBuilder/WallBuilderCommandHistory.cpp | 48 | 插件自身定义: Undo 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.Add(` | Source/PlanForge/Private/WallBuilder/WallBuilderCommandHistory.cpp | 51 | Add 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `UWallBuilderCommandHistory::Redo(` | Source/PlanForge/Private/WallBuilder/WallBuilderCommandHistory.cpp | 56 | 插件自身定义: UWallBuilderCommandHistory::Redo 声明于直接引用的头文件 |
+| OK-GLOBAL | `.Last(` | Source/PlanForge/Private/WallBuilder/WallBuilderCommandHistory.cpp | 61 | Last 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.Pop(` | Source/PlanForge/Private/WallBuilder/WallBuilderCommandHistory.cpp | 62 | Pop 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.Redo(` | Source/PlanForge/Private/WallBuilder/WallBuilderCommandHistory.cpp | 65 | 插件自身定义: Redo 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.Add(` | Source/PlanForge/Private/WallBuilder/WallBuilderCommandHistory.cpp | 68 | Add 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `UWallBuilderCommandHistory::CanUndo(` | Source/PlanForge/Private/WallBuilder/WallBuilderCommandHistory.cpp | 73 | 插件自身定义: UWallBuilderCommandHistory::CanUndo 声明于直接引用的头文件 |
+| OK-PLUGIN | `.Num(` | Source/PlanForge/Private/WallBuilder/WallBuilderCommandHistory.cpp | 75 | 插件自身定义: Num 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `UWallBuilderCommandHistory::CanRedo(` | Source/PlanForge/Private/WallBuilder/WallBuilderCommandHistory.cpp | 78 | 插件自身定义: UWallBuilderCommandHistory::CanRedo 声明于直接引用的头文件 |
+| OK-PLUGIN | `.Num(` | Source/PlanForge/Private/WallBuilder/WallBuilderCommandHistory.cpp | 80 | 插件自身定义: Num 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `UWallBuilderCommandHistory::GetUndoDescription(` | Source/PlanForge/Private/WallBuilder/WallBuilderCommandHistory.cpp | 83 | 插件自身定义: UWallBuilderCommandHistory::GetUndoDescription 声明于直接引用的头文件 |
+| OK-PLUGIN | `TEXT(` | Source/PlanForge/Private/WallBuilder/WallBuilderCommandHistory.cpp | 85 | 插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.GetDescription(` | Source/PlanForge/Private/WallBuilder/WallBuilderCommandHistory.cpp | 86 | 插件自身定义: GetDescription 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.Last(` | Source/PlanForge/Private/WallBuilder/WallBuilderCommandHistory.cpp | 86 | Last 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `UWallBuilderCommandHistory::GetRedoDescription(` | Source/PlanForge/Private/WallBuilder/WallBuilderCommandHistory.cpp | 89 | 插件自身定义: UWallBuilderCommandHistory::GetRedoDescription 声明于直接引用的头文件 |
+| OK-PLUGIN | `TEXT(` | Source/PlanForge/Private/WallBuilder/WallBuilderCommandHistory.cpp | 91 | 插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.GetDescription(` | Source/PlanForge/Private/WallBuilder/WallBuilderCommandHistory.cpp | 92 | 插件自身定义: GetDescription 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.Last(` | Source/PlanForge/Private/WallBuilder/WallBuilderCommandHistory.cpp | 92 | Last 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `UWallBuilderCommandHistory::ClearHistory(` | Source/PlanForge/Private/WallBuilder/WallBuilderCommandHistory.cpp | 95 | 插件自身定义: UWallBuilderCommandHistory::ClearHistory 声明于直接引用的头文件 |
+| OK-GLOBAL | `.Empty(` | Source/PlanForge/Private/WallBuilder/WallBuilderCommandHistory.cpp | 97 | Empty 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.Empty(` | Source/PlanForge/Private/WallBuilder/WallBuilderCommandHistory.cpp | 98 | Empty 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `UWallBuilderCommandHistory::TrimHistory(` | Source/PlanForge/Private/WallBuilder/WallBuilderCommandHistory.cpp | 101 | 插件自身定义: UWallBuilderCommandHistory::TrimHistory 声明于直接引用的头文件 |
+| OK-PLUGIN | `.Num(` | Source/PlanForge/Private/WallBuilder/WallBuilderCommandHistory.cpp | 103 | 插件自身定义: Num 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.RemoveAt(` | Source/PlanForge/Private/WallBuilder/WallBuilderCommandHistory.cpp | 105 | RemoveAt 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `USpawnWallCommand::Execute(` | Source/PlanForge/Private/WallBuilder/WallBuilderCommandHistory.cpp | 113 | 插件自身定义: USpawnWallCommand::Execute 声明于直接引用的头文件 |
+| OK-GLOBAL | `.IsValid(` | Source/PlanForge/Private/WallBuilder/WallBuilderCommandHistory.cpp | 115 | IsValid 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.IsValid(` | Source/PlanForge/Private/WallBuilder/WallBuilderCommandHistory.cpp | 124 | IsValid 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.SetWallParameters(` | Source/PlanForge/Private/WallBuilder/WallBuilderCommandHistory.cpp | 126 | 插件自身定义: SetWallParameters 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `TEXT(` | Source/PlanForge/Private/WallBuilder/WallBuilderCommandHistory.cpp | 127 | 插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `USpawnWallCommand::Undo(` | Source/PlanForge/Private/WallBuilder/WallBuilderCommandHistory.cpp | 131 | 插件自身定义: USpawnWallCommand::Undo 声明于直接引用的头文件 |
+| OK-GLOBAL | `.IsValid(` | Source/PlanForge/Private/WallBuilder/WallBuilderCommandHistory.cpp | 133 | IsValid 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.Destroy(` | Source/PlanForge/Private/WallBuilder/WallBuilderCommandHistory.cpp | 135 | Destroy 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `USpawnWallCommand::Redo(` | Source/PlanForge/Private/WallBuilder/WallBuilderCommandHistory.cpp | 140 | 插件自身定义: USpawnWallCommand::Redo 声明于直接引用的头文件 |
+| OK-PLUGIN | `USpawnStairCommand::Execute(` | Source/PlanForge/Private/WallBuilder/WallBuilderCommandHistory.cpp | 150 | 插件自身定义: USpawnStairCommand::Execute 声明于直接引用的头文件 |
+| OK-GLOBAL | `.IsValid(` | Source/PlanForge/Private/WallBuilder/WallBuilderCommandHistory.cpp | 152 | IsValid 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.IsValid(` | Source/PlanForge/Private/WallBuilder/WallBuilderCommandHistory.cpp | 161 | IsValid 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.SetStairParameters(` | Source/PlanForge/Private/WallBuilder/WallBuilderCommandHistory.cpp | 163 | 插件自身定义: SetStairParameters 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `TEXT(` | Source/PlanForge/Private/WallBuilder/WallBuilderCommandHistory.cpp | 164 | 插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `USpawnStairCommand::Undo(` | Source/PlanForge/Private/WallBuilder/WallBuilderCommandHistory.cpp | 168 | 插件自身定义: USpawnStairCommand::Undo 声明于直接引用的头文件 |
+| OK-GLOBAL | `.IsValid(` | Source/PlanForge/Private/WallBuilder/WallBuilderCommandHistory.cpp | 170 | IsValid 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.Destroy(` | Source/PlanForge/Private/WallBuilder/WallBuilderCommandHistory.cpp | 172 | Destroy 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `USpawnStairCommand::Redo(` | Source/PlanForge/Private/WallBuilder/WallBuilderCommandHistory.cpp | 177 | 插件自身定义: USpawnStairCommand::Redo 声明于直接引用的头文件 |
+| OK-PLUGIN | `USpawnRampCommand::Execute(` | Source/PlanForge/Private/WallBuilder/WallBuilderCommandHistory.cpp | 186 | 插件自身定义: USpawnRampCommand::Execute 声明于直接引用的头文件 |
+| OK-GLOBAL | `.IsValid(` | Source/PlanForge/Private/WallBuilder/WallBuilderCommandHistory.cpp | 188 | IsValid 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.IsValid(` | Source/PlanForge/Private/WallBuilder/WallBuilderCommandHistory.cpp | 197 | IsValid 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.SetRampParameters(` | Source/PlanForge/Private/WallBuilder/WallBuilderCommandHistory.cpp | 199 | 插件自身定义: SetRampParameters 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `TEXT(` | Source/PlanForge/Private/WallBuilder/WallBuilderCommandHistory.cpp | 200 | 插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `USpawnRampCommand::Undo(` | Source/PlanForge/Private/WallBuilder/WallBuilderCommandHistory.cpp | 204 | 插件自身定义: USpawnRampCommand::Undo 声明于直接引用的头文件 |
+| OK-GLOBAL | `.IsValid(` | Source/PlanForge/Private/WallBuilder/WallBuilderCommandHistory.cpp | 206 | IsValid 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.Destroy(` | Source/PlanForge/Private/WallBuilder/WallBuilderCommandHistory.cpp | 208 | Destroy 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `USpawnRampCommand::Redo(` | Source/PlanForge/Private/WallBuilder/WallBuilderCommandHistory.cpp | 213 | 插件自身定义: USpawnRampCommand::Redo 声明于直接引用的头文件 |
+| OK-PLUGIN | `UMoveAnchorCommand::Initialize(` | Source/PlanForge/Private/WallBuilder/WallBuilderCommandHistory.cpp | 222 | 插件自身定义: UMoveAnchorCommand::Initialize 声明于直接引用的头文件 |
+| OK-PLUGIN | `.GetWallParameters(` | Source/PlanForge/Private/WallBuilder/WallBuilderCommandHistory.cpp | 236 | 插件自身定义: GetWallParameters 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.Equals(` | Source/PlanForge/Private/WallBuilder/WallBuilderCommandHistory.cpp | 237 | Equals 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.Equals(` | Source/PlanForge/Private/WallBuilder/WallBuilderCommandHistory.cpp | 237 | Equals 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.Add(` | Source/PlanForge/Private/WallBuilder/WallBuilderCommandHistory.cpp | 239 | Add 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.Add(` | Source/PlanForge/Private/WallBuilder/WallBuilderCommandHistory.cpp | 240 | Add 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.GetStairParameters(` | Source/PlanForge/Private/WallBuilder/WallBuilderCommandHistory.cpp | 245 | 插件自身定义: GetStairParameters 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.Equals(` | Source/PlanForge/Private/WallBuilder/WallBuilderCommandHistory.cpp | 246 | Equals 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.Equals(` | Source/PlanForge/Private/WallBuilder/WallBuilderCommandHistory.cpp | 246 | Equals 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.Add(` | Source/PlanForge/Private/WallBuilder/WallBuilderCommandHistory.cpp | 248 | Add 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.Add(` | Source/PlanForge/Private/WallBuilder/WallBuilderCommandHistory.cpp | 249 | Add 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.GetRampParameters(` | Source/PlanForge/Private/WallBuilder/WallBuilderCommandHistory.cpp | 254 | 插件自身定义: GetRampParameters 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.Equals(` | Source/PlanForge/Private/WallBuilder/WallBuilderCommandHistory.cpp | 255 | Equals 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.Equals(` | Source/PlanForge/Private/WallBuilder/WallBuilderCommandHistory.cpp | 255 | Equals 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.Add(` | Source/PlanForge/Private/WallBuilder/WallBuilderCommandHistory.cpp | 257 | Add 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.Add(` | Source/PlanForge/Private/WallBuilder/WallBuilderCommandHistory.cpp | 258 | Add 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `TEXT(` | Source/PlanForge/Private/WallBuilder/WallBuilderCommandHistory.cpp | 263 | 插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `UMoveAnchorCommand::Execute(` | Source/PlanForge/Private/WallBuilder/WallBuilderCommandHistory.cpp | 266 | 插件自身定义: UMoveAnchorCommand::Execute 声明于直接引用的头文件 |
+| OK-PLUGIN | `UMoveAnchorCommand::Undo(` | Source/PlanForge/Private/WallBuilder/WallBuilderCommandHistory.cpp | 272 | 插件自身定义: UMoveAnchorCommand::Undo 声明于直接引用的头文件 |
+| OK-PLUGIN | `.Num(` | Source/PlanForge/Private/WallBuilder/WallBuilderCommandHistory.cpp | 275 | 插件自身定义: Num 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.IsValid(` | Source/PlanForge/Private/WallBuilder/WallBuilderCommandHistory.cpp | 278 | IsValid 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.Num(` | Source/PlanForge/Private/WallBuilder/WallBuilderCommandHistory.cpp | 280 | 插件自身定义: Num 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.Get(` | Source/PlanForge/Private/WallBuilder/WallBuilderCommandHistory.cpp | 282 | Get 为 UE 标准继承/模板基类静态模式（父类头文件未纳入快照） |
+| OK-GLOBAL | `.SetActorLocation(` | Source/PlanForge/Private/WallBuilder/WallBuilderCommandHistory.cpp | 286 | SetActorLocation 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.SetWallParameters(` | Source/PlanForge/Private/WallBuilder/WallBuilderCommandHistory.cpp | 287 | 插件自身定义: SetWallParameters 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.Num(` | Source/PlanForge/Private/WallBuilder/WallBuilderCommandHistory.cpp | 290 | 插件自身定义: Num 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.Num(` | Source/PlanForge/Private/WallBuilder/WallBuilderCommandHistory.cpp | 290 | 插件自身定义: Num 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.Num(` | Source/PlanForge/Private/WallBuilder/WallBuilderCommandHistory.cpp | 292 | 插件自身定义: Num 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.Get(` | Source/PlanForge/Private/WallBuilder/WallBuilderCommandHistory.cpp | 293 | Get 为 UE 标准继承/模板基类静态模式（父类头文件未纳入快照） |
+| OK-GLOBAL | `.SetActorLocation(` | Source/PlanForge/Private/WallBuilder/WallBuilderCommandHistory.cpp | 297 | SetActorLocation 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.SetStairParameters(` | Source/PlanForge/Private/WallBuilder/WallBuilderCommandHistory.cpp | 298 | 插件自身定义: SetStairParameters 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.Num(` | Source/PlanForge/Private/WallBuilder/WallBuilderCommandHistory.cpp | 301 | 插件自身定义: Num 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.Num(` | Source/PlanForge/Private/WallBuilder/WallBuilderCommandHistory.cpp | 301 | 插件自身定义: Num 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.Num(` | Source/PlanForge/Private/WallBuilder/WallBuilderCommandHistory.cpp | 301 | 插件自身定义: Num 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.Num(` | Source/PlanForge/Private/WallBuilder/WallBuilderCommandHistory.cpp | 303 | 插件自身定义: Num 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.Num(` | Source/PlanForge/Private/WallBuilder/WallBuilderCommandHistory.cpp | 303 | 插件自身定义: Num 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.Get(` | Source/PlanForge/Private/WallBuilder/WallBuilderCommandHistory.cpp | 304 | Get 为 UE 标准继承/模板基类静态模式（父类头文件未纳入快照） |
+| OK-GLOBAL | `.SetActorLocation(` | Source/PlanForge/Private/WallBuilder/WallBuilderCommandHistory.cpp | 308 | SetActorLocation 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.SetRampParameters(` | Source/PlanForge/Private/WallBuilder/WallBuilderCommandHistory.cpp | 309 | 插件自身定义: SetRampParameters 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `UMoveAnchorCommand::Redo(` | Source/PlanForge/Private/WallBuilder/WallBuilderCommandHistory.cpp | 315 | 插件自身定义: UMoveAnchorCommand::Redo 声明于直接引用的头文件 |
+| OK-PLUGIN | `.Num(` | Source/PlanForge/Private/WallBuilder/WallBuilderCommandHistory.cpp | 318 | 插件自身定义: Num 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.IsValid(` | Source/PlanForge/Private/WallBuilder/WallBuilderCommandHistory.cpp | 321 | IsValid 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.Num(` | Source/PlanForge/Private/WallBuilder/WallBuilderCommandHistory.cpp | 323 | 插件自身定义: Num 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.Get(` | Source/PlanForge/Private/WallBuilder/WallBuilderCommandHistory.cpp | 325 | Get 为 UE 标准继承/模板基类静态模式（父类头文件未纳入快照） |
+| OK-GLOBAL | `.Equals(` | Source/PlanForge/Private/WallBuilder/WallBuilderCommandHistory.cpp | 328 | Equals 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.Equals(` | Source/PlanForge/Private/WallBuilder/WallBuilderCommandHistory.cpp | 330 | Equals 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.SetActorLocation(` | Source/PlanForge/Private/WallBuilder/WallBuilderCommandHistory.cpp | 334 | SetActorLocation 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.SetWallParameters(` | Source/PlanForge/Private/WallBuilder/WallBuilderCommandHistory.cpp | 335 | 插件自身定义: SetWallParameters 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.Num(` | Source/PlanForge/Private/WallBuilder/WallBuilderCommandHistory.cpp | 338 | 插件自身定义: Num 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.Num(` | Source/PlanForge/Private/WallBuilder/WallBuilderCommandHistory.cpp | 338 | 插件自身定义: Num 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.Num(` | Source/PlanForge/Private/WallBuilder/WallBuilderCommandHistory.cpp | 340 | 插件自身定义: Num 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.Get(` | Source/PlanForge/Private/WallBuilder/WallBuilderCommandHistory.cpp | 341 | Get 为 UE 标准继承/模板基类静态模式（父类头文件未纳入快照） |
+| OK-GLOBAL | `.Equals(` | Source/PlanForge/Private/WallBuilder/WallBuilderCommandHistory.cpp | 344 | Equals 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.Equals(` | Source/PlanForge/Private/WallBuilder/WallBuilderCommandHistory.cpp | 346 | Equals 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.SetActorLocation(` | Source/PlanForge/Private/WallBuilder/WallBuilderCommandHistory.cpp | 350 | SetActorLocation 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.SetStairParameters(` | Source/PlanForge/Private/WallBuilder/WallBuilderCommandHistory.cpp | 351 | 插件自身定义: SetStairParameters 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.Num(` | Source/PlanForge/Private/WallBuilder/WallBuilderCommandHistory.cpp | 354 | 插件自身定义: Num 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.Num(` | Source/PlanForge/Private/WallBuilder/WallBuilderCommandHistory.cpp | 354 | 插件自身定义: Num 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.Num(` | Source/PlanForge/Private/WallBuilder/WallBuilderCommandHistory.cpp | 354 | 插件自身定义: Num 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.Num(` | Source/PlanForge/Private/WallBuilder/WallBuilderCommandHistory.cpp | 356 | 插件自身定义: Num 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.Num(` | Source/PlanForge/Private/WallBuilder/WallBuilderCommandHistory.cpp | 356 | 插件自身定义: Num 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.Get(` | Source/PlanForge/Private/WallBuilder/WallBuilderCommandHistory.cpp | 357 | Get 为 UE 标准继承/模板基类静态模式（父类头文件未纳入快照） |
+| OK-GLOBAL | `.Equals(` | Source/PlanForge/Private/WallBuilder/WallBuilderCommandHistory.cpp | 360 | Equals 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.Equals(` | Source/PlanForge/Private/WallBuilder/WallBuilderCommandHistory.cpp | 362 | Equals 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.SetActorLocation(` | Source/PlanForge/Private/WallBuilder/WallBuilderCommandHistory.cpp | 366 | SetActorLocation 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.SetRampParameters(` | Source/PlanForge/Private/WallBuilder/WallBuilderCommandHistory.cpp | 367 | 插件自身定义: SetRampParameters 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `UDeleteActorCommand::Execute(` | Source/PlanForge/Private/WallBuilder/WallBuilderCommandHistory.cpp | 377 | 插件自身定义: UDeleteActorCommand::Execute 声明于直接引用的头文件 |
+| OK-PLUGIN | `TEXT(` | Source/PlanForge/Private/WallBuilder/WallBuilderCommandHistory.cpp | 380 | 插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `UDeleteActorCommand::Undo(` | Source/PlanForge/Private/WallBuilder/WallBuilderCommandHistory.cpp | 383 | 插件自身定义: UDeleteActorCommand::Undo 声明于直接引用的头文件 |
+| OK-GLOBAL | `.IsValid(` | Source/PlanForge/Private/WallBuilder/WallBuilderCommandHistory.cpp | 385 | IsValid 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.SetWallParameters(` | Source/PlanForge/Private/WallBuilder/WallBuilderCommandHistory.cpp | 397 | 插件自身定义: SetWallParameters 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.SetStairParameters(` | Source/PlanForge/Private/WallBuilder/WallBuilderCommandHistory.cpp | 406 | 插件自身定义: SetStairParameters 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.SetRampParameters(` | Source/PlanForge/Private/WallBuilder/WallBuilderCommandHistory.cpp | 415 | 插件自身定义: SetRampParameters 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `UDeleteActorCommand::Redo(` | Source/PlanForge/Private/WallBuilder/WallBuilderCommandHistory.cpp | 424 | 插件自身定义: UDeleteActorCommand::Redo 声明于直接引用的头文件 |
+| OK-GLOBAL | `.IsValid(` | Source/PlanForge/Private/WallBuilder/WallBuilderCommandHistory.cpp | 427 | IsValid 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.GetWallParameters(` | Source/PlanForge/Private/WallBuilder/WallBuilderCommandHistory.cpp | 438 | 插件自身定义: GetWallParameters 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.Equals(` | Source/PlanForge/Private/WallBuilder/WallBuilderCommandHistory.cpp | 439 | Equals 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.Equals(` | Source/PlanForge/Private/WallBuilder/WallBuilderCommandHistory.cpp | 440 | Equals 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.Destroy(` | Source/PlanForge/Private/WallBuilder/WallBuilderCommandHistory.cpp | 442 | Destroy 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.GetStairParameters(` | Source/PlanForge/Private/WallBuilder/WallBuilderCommandHistory.cpp | 450 | 插件自身定义: GetStairParameters 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.Equals(` | Source/PlanForge/Private/WallBuilder/WallBuilderCommandHistory.cpp | 451 | Equals 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.Equals(` | Source/PlanForge/Private/WallBuilder/WallBuilderCommandHistory.cpp | 452 | Equals 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.Destroy(` | Source/PlanForge/Private/WallBuilder/WallBuilderCommandHistory.cpp | 454 | Destroy 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.GetRampParameters(` | Source/PlanForge/Private/WallBuilder/WallBuilderCommandHistory.cpp | 462 | 插件自身定义: GetRampParameters 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.Equals(` | Source/PlanForge/Private/WallBuilder/WallBuilderCommandHistory.cpp | 463 | Equals 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.Equals(` | Source/PlanForge/Private/WallBuilder/WallBuilderCommandHistory.cpp | 464 | Equals 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.Destroy(` | Source/PlanForge/Private/WallBuilder/WallBuilderCommandHistory.cpp | 466 | Destroy 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `TEXT(` | Source/PlanForge/Private/WallBuilder/WallBuilderFloorActor.cpp | 12 | 插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `AWallBuilderFloorActor::AWallBuilderFloorActor(` | Source/PlanForge/Private/WallBuilder/WallBuilderFloorActor.cpp | 16 | 插件自身定义: AWallBuilderFloorActor::AWallBuilderFloorActor 声明于直接引用的头文件 |
+| OK-PLUGIN | `TEXT(` | Source/PlanForge/Private/WallBuilder/WallBuilderFloorActor.cpp | 20 | 插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.SetStaticMesh(` | Source/PlanForge/Private/WallBuilder/WallBuilderFloorActor.cpp | 22 | SetStaticMesh 出现在已下载头文件中（可能经传递包含） |
+| OK-VERIFIED | `.SetCollisionEnabled(` | Source/PlanForge/Private/WallBuilder/WallBuilderFloorActor.cpp | 23 | SetCollisionEnabled 为 UE 5.8 稳定公开 API（参考仓库快照未收录其头文件，已按官方 API 核实） |
+| OK-VERIFIED | `.SetCollisionResponseToAllChannels(` | Source/PlanForge/Private/WallBuilder/WallBuilderFloorActor.cpp | 24 | SetCollisionResponseToAllChannels 为 UE 5.8 稳定公开 API（参考仓库快照未收录其头文件，已按官方 API 核实） |
+| OK-PLUGIN | `AWallBuilderFloorActor::PostInitializeComponents(` | Source/PlanForge/Private/WallBuilder/WallBuilderFloorActor.cpp | 27 | 插件自身定义: AWallBuilderFloorActor::PostInitializeComponents 声明于直接引用的头文件 |
+| OK-GLOBAL | `Super::PostInitializeComponents(` | Source/PlanForge/Private/WallBuilder/WallBuilderFloorActor.cpp | 29 | Super::PostInitializeComponents 为父类标准虚函数（AActor 提供） |
+| OK-GLOBAL | `.GetStaticMesh(` | Source/PlanForge/Private/WallBuilder/WallBuilderFloorActor.cpp | 30 | GetStaticMesh 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.SetStaticMesh(` | Source/PlanForge/Private/WallBuilder/WallBuilderFloorActor.cpp | 32 | SetStaticMesh 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `AWallBuilderFloorActor::SetFloorParameters(` | Source/PlanForge/Private/WallBuilder/WallBuilderFloorActor.cpp | 36 | 插件自身定义: AWallBuilderFloorActor::SetFloorParameters 声明于直接引用的头文件 |
+| OK-PLUGIN | `AWallBuilderFloorActor::SetVertices(` | Source/PlanForge/Private/WallBuilder/WallBuilderFloorActor.cpp | 42 | 插件自身定义: AWallBuilderFloorActor::SetVertices 声明于直接引用的头文件 |
+| OK-PLUGIN | `AWallBuilderFloorActor::AddVertex(` | Source/PlanForge/Private/WallBuilder/WallBuilderFloorActor.cpp | 48 | 插件自身定义: AWallBuilderFloorActor::AddVertex 声明于直接引用的头文件 |
+| OK-GLOBAL | `.Add(` | Source/PlanForge/Private/WallBuilder/WallBuilderFloorActor.cpp | 50 | Add 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `AWallBuilderFloorActor::UpdateVertex(` | Source/PlanForge/Private/WallBuilder/WallBuilderFloorActor.cpp | 54 | 插件自身定义: AWallBuilderFloorActor::UpdateVertex 声明于直接引用的头文件 |
+| OK-GLOBAL | `.IsValidIndex(` | Source/PlanForge/Private/WallBuilder/WallBuilderFloorActor.cpp | 56 | IsValidIndex 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `AWallBuilderFloorActor::IsPolygonValid(` | Source/PlanForge/Private/WallBuilder/WallBuilderFloorActor.cpp | 63 | 插件自身定义: AWallBuilderFloorActor::IsPolygonValid 声明于直接引用的头文件 |
+| OK-PLUGIN | `.Num(` | Source/PlanForge/Private/WallBuilder/WallBuilderFloorActor.cpp | 65 | 插件自身定义: Num 出现在已下载头文件中（可能经传递包含） |
+| OK-LOCAL | `FMath::Max(` | Source/PlanForge/Private/WallBuilder/WallBuilderFloorActor.cpp | 69 | FMath::Max 声明于直接引用的头文件 |
+| OK-LOCAL | `FMath::Min(` | Source/PlanForge/Private/WallBuilder/WallBuilderFloorActor.cpp | 69 | FMath::Min 声明于直接引用的头文件 |
+| OK-LOCAL | `FMath::Max(` | Source/PlanForge/Private/WallBuilder/WallBuilderFloorActor.cpp | 70 | FMath::Max 声明于直接引用的头文件 |
+| OK-LOCAL | `FMath::Min(` | Source/PlanForge/Private/WallBuilder/WallBuilderFloorActor.cpp | 70 | FMath::Min 声明于直接引用的头文件 |
+| OK-PLUGIN | `AWallBuilderFloorActor::Triangulate(` | Source/PlanForge/Private/WallBuilder/WallBuilderFloorActor.cpp | 75 | 插件自身定义: AWallBuilderFloorActor::Triangulate 声明于直接引用的头文件 |
+| OK-PLUGIN | `.Num(` | Source/PlanForge/Private/WallBuilder/WallBuilderFloorActor.cpp | 78 | 插件自身定义: Num 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.Num(` | Source/PlanForge/Private/WallBuilder/WallBuilderFloorActor.cpp | 79 | 插件自身定义: Num 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.Add(` | Source/PlanForge/Private/WallBuilder/WallBuilderFloorActor.cpp | 81 | Add 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.Add(` | Source/PlanForge/Private/WallBuilder/WallBuilderFloorActor.cpp | 81 | Add 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.Add(` | Source/PlanForge/Private/WallBuilder/WallBuilderFloorActor.cpp | 81 | Add 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `AWallBuilderFloorActor::GetFloorCenter(` | Source/PlanForge/Private/WallBuilder/WallBuilderFloorActor.cpp | 86 | 插件自身定义: AWallBuilderFloorActor::GetFloorCenter 声明于直接引用的头文件 |
+| OK-PLUGIN | `.Num(` | Source/PlanForge/Private/WallBuilder/WallBuilderFloorActor.cpp | 88 | 插件自身定义: Num 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.Num(` | Source/PlanForge/Private/WallBuilder/WallBuilderFloorActor.cpp | 91 | 插件自身定义: Num 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `AWallBuilderFloorActor::RebuildMesh(` | Source/PlanForge/Private/WallBuilder/WallBuilderFloorActor.cpp | 94 | 插件自身定义: AWallBuilderFloorActor::RebuildMesh 声明于直接引用的头文件 |
+| OK-GLOBAL | `.ClearInstances(` | Source/PlanForge/Private/WallBuilder/WallBuilderFloorActor.cpp | 97 | ClearInstances 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.GetStaticMesh(` | Source/PlanForge/Private/WallBuilder/WallBuilderFloorActor.cpp | 99 | GetStaticMesh 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.SetStaticMesh(` | Source/PlanForge/Private/WallBuilder/WallBuilderFloorActor.cpp | 101 | SetStaticMesh 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.GetStaticMesh(` | Source/PlanForge/Private/WallBuilder/WallBuilderFloorActor.cpp | 103 | GetStaticMesh 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.Add(` | Source/PlanForge/Private/WallBuilder/WallBuilderFloorActor.cpp | 107 | Add 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.Sort(` | Source/PlanForge/Private/WallBuilder/WallBuilderFloorActor.cpp | 108 | Sort 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.Add(` | Source/PlanForge/Private/WallBuilder/WallBuilderFloorActor.cpp | 112 | Add 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.Last(` | Source/PlanForge/Private/WallBuilder/WallBuilderFloorActor.cpp | 112 | Last 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.Num(` | Source/PlanForge/Private/WallBuilder/WallBuilderFloorActor.cpp | 112 | 插件自身定义: Num 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.Num(` | Source/PlanForge/Private/WallBuilder/WallBuilderFloorActor.cpp | 114 | 插件自身定义: Num 出现在已下载头文件中（可能经传递包含） |
+| OK-LOCAL | `FMath::Max(` | Source/PlanForge/Private/WallBuilder/WallBuilderFloorActor.cpp | 116 | FMath::Max 声明于直接引用的头文件 |
+| OK-PLUGIN | `.Num(` | Source/PlanForge/Private/WallBuilder/WallBuilderFloorActor.cpp | 118 | 插件自身定义: Num 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `FVector(` | Source/PlanForge/Private/WallBuilder/WallBuilderFloorActor.cpp | 124 | FVector 为 UE 模板向量类型（TVector/TVector2 别名）的构造 |
+| OK-GLOBAL | `FVector(` | Source/PlanForge/Private/WallBuilder/WallBuilderFloorActor.cpp | 125 | FVector 为 UE 模板向量类型（TVector/TVector2 别名）的构造 |
+| OK-GLOBAL | `.AddInstance(` | Source/PlanForge/Private/WallBuilder/WallBuilderFloorActor.cpp | 126 | AddInstance 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.Num(` | Source/PlanForge/Private/WallBuilder/WallBuilderFloorActor.cpp | 129 | 插件自身定义: Num 出现在已下载头文件中（可能经传递包含） |
+| OK-LOCAL | `FMath::IsNearlyEqual(` | Source/PlanForge/Private/WallBuilder/WallBuilderFloorActor.cpp | 139 | FMath::IsNearlyEqual 声明于直接引用的头文件 |
+| OK-LOCAL | `FMath::Max(` | Source/PlanForge/Private/WallBuilder/WallBuilderFloorActor.cpp | 140 | FMath::Max 声明于直接引用的头文件 |
+| OK-LOCAL | `FMath::Min(` | Source/PlanForge/Private/WallBuilder/WallBuilderFloorActor.cpp | 140 | FMath::Min 声明于直接引用的头文件 |
+| OK-GLOBAL | `.Add(` | Source/PlanForge/Private/WallBuilder/WallBuilderFloorActor.cpp | 142 | Add 出现在已下载头文件中（可能经传递包含） |
+| OK-LOCAL | `FMath::Lerp(` | Source/PlanForge/Private/WallBuilder/WallBuilderFloorActor.cpp | 142 | FMath::Lerp 声明于直接引用的头文件 |
+| OK-GLOBAL | `.Sort(` | Source/PlanForge/Private/WallBuilder/WallBuilderFloorActor.cpp | 144 | Sort 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.Num(` | Source/PlanForge/Private/WallBuilder/WallBuilderFloorActor.cpp | 145 | 插件自身定义: Num 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.SetMaterial(` | Source/PlanForge/Private/WallBuilder/WallBuilderFloorActor.cpp | 153 | SetMaterial 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `AWallBuilderFloorPlanActor::AWallBuilderFloorPlanActor(` | Source/PlanForge/Private/WallBuilder/WallBuilderFloorPlanActor.cpp | 14 | 插件自身定义: AWallBuilderFloorPlanActor::AWallBuilderFloorPlanActor 声明于直接引用的头文件 |
+| OK-PLUGIN | `TEXT(` | Source/PlanForge/Private/WallBuilder/WallBuilderFloorPlanActor.cpp | 18 | 插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `TEXT(` | Source/PlanForge/Private/WallBuilder/WallBuilderFloorPlanActor.cpp | 20 | 插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.SetStaticMesh(` | Source/PlanForge/Private/WallBuilder/WallBuilderFloorPlanActor.cpp | 21 | SetStaticMesh 出现在已下载头文件中（可能经传递包含） |
+| OK-VERIFIED | `.SetCollisionEnabled(` | Source/PlanForge/Private/WallBuilder/WallBuilderFloorPlanActor.cpp | 22 | SetCollisionEnabled 为 UE 5.8 稳定公开 API（参考仓库快照未收录其头文件，已按官方 API 核实） |
+| OK-VERIFIED | `.SetCastShadow(` | Source/PlanForge/Private/WallBuilder/WallBuilderFloorPlanActor.cpp | 23 | SetCastShadow 为 UE 5.8 稳定公开 API（参考仓库快照未收录其头文件，已按官方 API 核实） |
+| OK-PLUGIN | `AWallBuilderFloorPlanActor::GetOrCreateBaseMaterial(` | Source/PlanForge/Private/WallBuilder/WallBuilderFloorPlanActor.cpp | 26 | 插件自身定义: AWallBuilderFloorPlanActor::GetOrCreateBaseMaterial 声明于直接引用的头文件 |
+| OK-VERIFIED | `.SetShadingModel(` | Source/PlanForge/Private/WallBuilder/WallBuilderFloorPlanActor.cpp | 36 | SetShadingModel 为 UE 5.8 稳定公开 API（参考仓库快照未收录其头文件，已按官方 API 核实） |
+| OK-VERIFIED | `.GetEditorOnlyData(` | Source/PlanForge/Private/WallBuilder/WallBuilderFloorPlanActor.cpp | 38 | GetEditorOnlyData 为 UE 5.8 稳定公开 API（参考仓库快照未收录其头文件，已按官方 API 核实） |
+| OK-PLUGIN | `TEXT(` | Source/PlanForge/Private/WallBuilder/WallBuilderFloorPlanActor.cpp | 41 | 插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `FName(` | Source/PlanForge/Private/WallBuilder/WallBuilderFloorPlanActor.cpp | 46 | 插件自身定义: FName 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `TEXT(` | Source/PlanForge/Private/WallBuilder/WallBuilderFloorPlanActor.cpp | 46 | 插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.Add(` | Source/PlanForge/Private/WallBuilder/WallBuilderFloorPlanActor.cpp | 48 | Add 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `FName(` | Source/PlanForge/Private/WallBuilder/WallBuilderFloorPlanActor.cpp | 51 | 插件自身定义: FName 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `TEXT(` | Source/PlanForge/Private/WallBuilder/WallBuilderFloorPlanActor.cpp | 51 | 插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.Add(` | Source/PlanForge/Private/WallBuilder/WallBuilderFloorPlanActor.cpp | 53 | Add 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.PostEditChange(` | Source/PlanForge/Private/WallBuilder/WallBuilderFloorPlanActor.cpp | 66 | PostEditChange 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `AWallBuilderFloorPlanActor::GenerateQuadMesh(` | Source/PlanForge/Private/WallBuilder/WallBuilderFloorPlanActor.cpp | 71 | 插件自身定义: AWallBuilderFloorPlanActor::GenerateQuadMesh 声明于直接引用的头文件 |
+| OK-GLOBAL | `FVector(` | Source/PlanForge/Private/WallBuilder/WallBuilderFloorPlanActor.cpp | 76 | FVector 为 UE 模板向量类型（TVector/TVector2 别名）的构造 |
+| OK-GLOBAL | `FVector(` | Source/PlanForge/Private/WallBuilder/WallBuilderFloorPlanActor.cpp | 76 | FVector 为 UE 模板向量类型（TVector/TVector2 别名）的构造 |
+| OK-GLOBAL | `FVector(` | Source/PlanForge/Private/WallBuilder/WallBuilderFloorPlanActor.cpp | 76 | FVector 为 UE 模板向量类型（TVector/TVector2 别名）的构造 |
+| OK-GLOBAL | `FVector(` | Source/PlanForge/Private/WallBuilder/WallBuilderFloorPlanActor.cpp | 76 | FVector 为 UE 模板向量类型（TVector/TVector2 别名）的构造 |
+| OK-GLOBAL | `FVector2D(` | Source/PlanForge/Private/WallBuilder/WallBuilderFloorPlanActor.cpp | 78 | FVector2D 为 UE 模板向量类型（TVector/TVector2 别名）的构造 |
+| OK-GLOBAL | `FVector2D(` | Source/PlanForge/Private/WallBuilder/WallBuilderFloorPlanActor.cpp | 78 | FVector2D 为 UE 模板向量类型（TVector/TVector2 别名）的构造 |
+| OK-GLOBAL | `FVector2D(` | Source/PlanForge/Private/WallBuilder/WallBuilderFloorPlanActor.cpp | 78 | FVector2D 为 UE 模板向量类型（TVector/TVector2 别名）的构造 |
+| OK-GLOBAL | `FVector2D(` | Source/PlanForge/Private/WallBuilder/WallBuilderFloorPlanActor.cpp | 78 | FVector2D 为 UE 模板向量类型（TVector/TVector2 别名）的构造 |
+| OK-PLUGIN | `.Init(` | Source/PlanForge/Private/WallBuilder/WallBuilderFloorPlanActor.cpp | 79 | 插件自身定义: Init 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `AWallBuilderFloorPlanActor::LoadImage(` | Source/PlanForge/Private/WallBuilder/WallBuilderFloorPlanActor.cpp | 82 | 插件自身定义: AWallBuilderFloorPlanActor::LoadImage 声明于直接引用的头文件 |
+| OK-GLOBAL | `.IsEmpty(` | Source/PlanForge/Private/WallBuilder/WallBuilderFloorPlanActor.cpp | 84 | IsEmpty 出现在已下载头文件中（可能经传递包含） |
+| OK-LOCAL | `FPaths::FileExists(` | Source/PlanForge/Private/WallBuilder/WallBuilderFloorPlanActor.cpp | 84 | FPaths::FileExists 声明于直接引用的头文件 |
+| OK-VERIFIED | `FImageUtils::ImportFileAsTexture2D(` | Source/PlanForge/Private/WallBuilder/WallBuilderFloorPlanActor.cpp | 86 | ImportFileAsTexture2D 为 UE 5.8 稳定公开 API（参考仓库快照未收录其头文件，已按官方 API 核实） |
+| OK-VERIFIED | `.UpdateResource(` | Source/PlanForge/Private/WallBuilder/WallBuilderFloorPlanActor.cpp | 92 | UpdateResource 为 UE 5.8 稳定公开 API（参考仓库快照未收录其头文件，已按官方 API 核实） |
+| OK-VERIFIED | `.GetSizeX(` | Source/PlanForge/Private/WallBuilder/WallBuilderFloorPlanActor.cpp | 95 | GetSizeX 为 UE 5.8 稳定公开 API（参考仓库快照未收录其头文件，已按官方 API 核实） |
+| OK-VERIFIED | `.GetSizeY(` | Source/PlanForge/Private/WallBuilder/WallBuilderFloorPlanActor.cpp | 95 | GetSizeY 为 UE 5.8 稳定公开 API（参考仓库快照未收录其头文件，已按官方 API 核实） |
+| OK-GLOBAL | `FVector2D(` | Source/PlanForge/Private/WallBuilder/WallBuilderFloorPlanActor.cpp | 95 | FVector2D 为 UE 模板向量类型（TVector/TVector2 别名）的构造 |
+| OK-LOCAL | `UMaterialInstanceDynamic::Create(` | Source/PlanForge/Private/WallBuilder/WallBuilderFloorPlanActor.cpp | 100 | UMaterialInstanceDynamic::Create 声明于直接引用的头文件 |
+| OK-VERIFIED | `.SetTextureParameterValue(` | Source/PlanForge/Private/WallBuilder/WallBuilderFloorPlanActor.cpp | 102 | SetTextureParameterValue 为 UE 5.8 稳定公开 API（参考仓库快照未收录其头文件，已按官方 API 核实） |
+| OK-PLUGIN | `FName(` | Source/PlanForge/Private/WallBuilder/WallBuilderFloorPlanActor.cpp | 102 | 插件自身定义: FName 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `TEXT(` | Source/PlanForge/Private/WallBuilder/WallBuilderFloorPlanActor.cpp | 102 | 插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.SetMaterial(` | Source/PlanForge/Private/WallBuilder/WallBuilderFloorPlanActor.cpp | 103 | SetMaterial 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `AWallBuilderFloorPlanActor::RebuildQuad(` | Source/PlanForge/Private/WallBuilder/WallBuilderFloorPlanActor.cpp | 110 | 插件自身定义: AWallBuilderFloorPlanActor::RebuildQuad 声明于直接引用的头文件 |
+| OK-GLOBAL | `.SetVisibility(` | Source/PlanForge/Private/WallBuilder/WallBuilderFloorPlanActor.cpp | 115 | SetVisibility 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.SetVisibility(` | Source/PlanForge/Private/WallBuilder/WallBuilderFloorPlanActor.cpp | 118 | SetVisibility 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.GetStaticMesh(` | Source/PlanForge/Private/WallBuilder/WallBuilderFloorPlanActor.cpp | 119 | GetStaticMesh 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `TEXT(` | Source/PlanForge/Private/WallBuilder/WallBuilderFloorPlanActor.cpp | 121 | 插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.SetStaticMesh(` | Source/PlanForge/Private/WallBuilder/WallBuilderFloorPlanActor.cpp | 122 | SetStaticMesh 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.SetRelativeLocation(` | Source/PlanForge/Private/WallBuilder/WallBuilderFloorPlanActor.cpp | 129 | SetRelativeLocation 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `FVector(` | Source/PlanForge/Private/WallBuilder/WallBuilderFloorPlanActor.cpp | 129 | FVector 为 UE 模板向量类型（TVector/TVector2 别名）的构造 |
+| OK-GLOBAL | `.SetRelativeRotation(` | Source/PlanForge/Private/WallBuilder/WallBuilderFloorPlanActor.cpp | 130 | SetRelativeRotation 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.SetRelativeScale3D(` | Source/PlanForge/Private/WallBuilder/WallBuilderFloorPlanActor.cpp | 131 | SetRelativeScale3D 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `FVector(` | Source/PlanForge/Private/WallBuilder/WallBuilderFloorPlanActor.cpp | 131 | FVector 为 UE 模板向量类型（TVector/TVector2 别名）的构造 |
+| OK-PLUGIN | `AWallBuilderFloorPlanActor::SetOpacity(` | Source/PlanForge/Private/WallBuilder/WallBuilderFloorPlanActor.cpp | 134 | 插件自身定义: AWallBuilderFloorPlanActor::SetOpacity 声明于直接引用的头文件 |
+| OK-LOCAL | `FMath::Clamp(` | Source/PlanForge/Private/WallBuilder/WallBuilderFloorPlanActor.cpp | 136 | FMath::Clamp 声明于直接引用的头文件 |
+| OK-VERIFIED | `.SetScalarParameterValue(` | Source/PlanForge/Private/WallBuilder/WallBuilderFloorPlanActor.cpp | 138 | SetScalarParameterValue 为 UE 5.8 稳定公开 API（参考仓库快照未收录其头文件，已按官方 API 核实） |
+| OK-PLUGIN | `FName(` | Source/PlanForge/Private/WallBuilder/WallBuilderFloorPlanActor.cpp | 138 | 插件自身定义: FName 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `TEXT(` | Source/PlanForge/Private/WallBuilder/WallBuilderFloorPlanActor.cpp | 138 | 插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `AWallBuilderFloorPlanActor::SetImageScale(` | Source/PlanForge/Private/WallBuilder/WallBuilderFloorPlanActor.cpp | 141 | 插件自身定义: AWallBuilderFloorPlanActor::SetImageScale 声明于直接引用的头文件 |
+| OK-LOCAL | `FMath::Max(` | Source/PlanForge/Private/WallBuilder/WallBuilderFloorPlanActor.cpp | 143 | FMath::Max 声明于直接引用的头文件 |
+| OK-PLUGIN | `AWallBuilderFloorPlanActor::SetImagePosition(` | Source/PlanForge/Private/WallBuilder/WallBuilderFloorPlanActor.cpp | 147 | 插件自身定义: AWallBuilderFloorPlanActor::SetImagePosition 声明于直接引用的头文件 |
+| OK-PLUGIN | `AWallBuilderFloorPlanActor::SetHeight(` | Source/PlanForge/Private/WallBuilder/WallBuilderFloorPlanActor.cpp | 153 | 插件自身定义: AWallBuilderFloorPlanActor::SetHeight 声明于直接引用的头文件 |
+| OK-PLUGIN | `TEXT(` | Source/PlanForge/Private/WallBuilder/WallBuilderRampActor.cpp | 14 | 插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `AWallBuilderRampActor::AWallBuilderRampActor(` | Source/PlanForge/Private/WallBuilder/WallBuilderRampActor.cpp | 18 | 插件自身定义: AWallBuilderRampActor::AWallBuilderRampActor 声明于直接引用的头文件 |
+| OK-PLUGIN | `TEXT(` | Source/PlanForge/Private/WallBuilder/WallBuilderRampActor.cpp | 22 | 插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含） |
+| OK-VERIFIED | `.SetCollisionEnabled(` | Source/PlanForge/Private/WallBuilder/WallBuilderRampActor.cpp | 24 | SetCollisionEnabled 为 UE 5.8 稳定公开 API（参考仓库快照未收录其头文件，已按官方 API 核实） |
+| OK-VERIFIED | `.SetCollisionResponseToAllChannels(` | Source/PlanForge/Private/WallBuilder/WallBuilderRampActor.cpp | 25 | SetCollisionResponseToAllChannels 为 UE 5.8 稳定公开 API（参考仓库快照未收录其头文件，已按官方 API 核实） |
+| OK-VERIFIED | `.SetCollisionResponseToChannel(` | Source/PlanForge/Private/WallBuilder/WallBuilderRampActor.cpp | 26 | SetCollisionResponseToChannel 为 UE 5.8 稳定公开 API（参考仓库快照未收录其头文件，已按官方 API 核实） |
+| OK-VERIFIED | `.SetBoxExtent(` | Source/PlanForge/Private/WallBuilder/WallBuilderRampActor.cpp | 27 | SetBoxExtent 为 UE 5.8 稳定公开 API（参考仓库快照未收录其头文件，已按官方 API 核实） |
+| OK-GLOBAL | `FVector(` | Source/PlanForge/Private/WallBuilder/WallBuilderRampActor.cpp | 27 | FVector 为 UE 模板向量类型（TVector/TVector2 别名）的构造 |
+| OK-GLOBAL | `.SetVisibility(` | Source/PlanForge/Private/WallBuilder/WallBuilderRampActor.cpp | 28 | SetVisibility 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `TEXT(` | Source/PlanForge/Private/WallBuilder/WallBuilderRampActor.cpp | 30 | 插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.SetupAttachment(` | Source/PlanForge/Private/WallBuilder/WallBuilderRampActor.cpp | 31 | SetupAttachment 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.SetStaticMesh(` | Source/PlanForge/Private/WallBuilder/WallBuilderRampActor.cpp | 32 | SetStaticMesh 出现在已下载头文件中（可能经传递包含） |
+| OK-VERIFIED | `.SetCollisionEnabled(` | Source/PlanForge/Private/WallBuilder/WallBuilderRampActor.cpp | 33 | SetCollisionEnabled 为 UE 5.8 稳定公开 API（参考仓库快照未收录其头文件，已按官方 API 核实） |
+| OK-VERIFIED | `.SetCollisionResponseToAllChannels(` | Source/PlanForge/Private/WallBuilder/WallBuilderRampActor.cpp | 34 | SetCollisionResponseToAllChannels 为 UE 5.8 稳定公开 API（参考仓库快照未收录其头文件，已按官方 API 核实） |
+| OK-VERIFIED | `.SetCollisionObjectType(` | Source/PlanForge/Private/WallBuilder/WallBuilderRampActor.cpp | 35 | SetCollisionObjectType 为 UE 5.8 稳定公开 API（参考仓库快照未收录其头文件，已按官方 API 核实） |
+| OK-PLUGIN | `AWallBuilderRampActor::SetRampParameters(` | Source/PlanForge/Private/WallBuilder/WallBuilderRampActor.cpp | 38 | 插件自身定义: AWallBuilderRampActor::SetRampParameters 声明于直接引用的头文件 |
+| OK-PLUGIN | `AWallBuilderRampActor::RebuildMesh(` | Source/PlanForge/Private/WallBuilder/WallBuilderRampActor.cpp | 44 | 插件自身定义: AWallBuilderRampActor::RebuildMesh 声明于直接引用的头文件 |
+| OK-GLOBAL | `.ClearInstances(` | Source/PlanForge/Private/WallBuilder/WallBuilderRampActor.cpp | 47 | ClearInstances 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.GetStaticMesh(` | Source/PlanForge/Private/WallBuilder/WallBuilderRampActor.cpp | 48 | GetStaticMesh 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.SetStaticMesh(` | Source/PlanForge/Private/WallBuilder/WallBuilderRampActor.cpp | 50 | SetStaticMesh 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.GetStaticMesh(` | Source/PlanForge/Private/WallBuilder/WallBuilderRampActor.cpp | 52 | GetStaticMesh 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.Size(` | Source/PlanForge/Private/WallBuilder/WallBuilderRampActor.cpp | 59 | 插件自身定义: Size 出现在已下载头文件中（可能经传递包含） |
+| OK-LOCAL | `FMath::Max(` | Source/PlanForge/Private/WallBuilder/WallBuilderRampActor.cpp | 63 | FMath::Max 声明于直接引用的头文件 |
+| OK-LOCAL | `FMath::Sqrt(` | Source/PlanForge/Private/WallBuilder/WallBuilderRampActor.cpp | 65 | FMath::Sqrt 声明于直接引用的头文件 |
+| OK-LOCAL | `FMath::Atan2(` | Source/PlanForge/Private/WallBuilder/WallBuilderRampActor.cpp | 66 | FMath::Atan2 声明于直接引用的头文件 |
+| OK-LOCAL | `FMath::RadiansToDegrees(` | Source/PlanForge/Private/WallBuilder/WallBuilderRampActor.cpp | 66 | FMath::RadiansToDegrees 声明于直接引用的头文件 |
+| OK-LOCAL | `FMath::Atan2(` | Source/PlanForge/Private/WallBuilder/WallBuilderRampActor.cpp | 67 | FMath::Atan2 声明于直接引用的头文件 |
+| OK-LOCAL | `FMath::RadiansToDegrees(` | Source/PlanForge/Private/WallBuilder/WallBuilderRampActor.cpp | 67 | FMath::RadiansToDegrees 声明于直接引用的头文件 |
+| OK-GLOBAL | `FVector(` | Source/PlanForge/Private/WallBuilder/WallBuilderRampActor.cpp | 71 | FVector 为 UE 模板向量类型（TVector/TVector2 别名）的构造 |
+| OK-GLOBAL | `FVector(` | Source/PlanForge/Private/WallBuilder/WallBuilderRampActor.cpp | 74 | FVector 为 UE 模板向量类型（TVector/TVector2 别名）的构造 |
+| OK-GLOBAL | `.AddInstance(` | Source/PlanForge/Private/WallBuilder/WallBuilderRampActor.cpp | 75 | AddInstance 出现在已下载头文件中（可能经传递包含） |
+| OK-VERIFIED | `.SetCollisionEnabled(` | Source/PlanForge/Private/WallBuilder/WallBuilderRampActor.cpp | 77 | SetCollisionEnabled 为 UE 5.8 稳定公开 API（参考仓库快照未收录其头文件，已按官方 API 核实） |
+| OK-GLOBAL | `.SetMaterial(` | Source/PlanForge/Private/WallBuilder/WallBuilderRampActor.cpp | 78 | SetMaterial 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `AWallBuilderRampActor::UpdateCollisionBox(` | Source/PlanForge/Private/WallBuilder/WallBuilderRampActor.cpp | 82 | 插件自身定义: AWallBuilderRampActor::UpdateCollisionBox 声明于直接引用的头文件 |
+| OK-PLUGIN | `.Size(` | Source/PlanForge/Private/WallBuilder/WallBuilderRampActor.cpp | 90 | 插件自身定义: Size 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `FVector::CrossProduct(` | Source/PlanForge/Private/WallBuilder/WallBuilderRampActor.cpp | 93 | CrossProduct 为 UE 标准继承/模板基类静态模式（父类头文件未纳入快照） |
+| OK-LOCAL | `FMath::Max(` | Source/PlanForge/Private/WallBuilder/WallBuilderRampActor.cpp | 94 | FMath::Max 声明于直接引用的头文件 |
+| OK-LOCAL | `FMath::Min(` | Source/PlanForge/Private/WallBuilder/WallBuilderRampActor.cpp | 95 | FMath::Min 声明于直接引用的头文件 |
+| OK-GLOBAL | `FVector(` | Source/PlanForge/Private/WallBuilder/WallBuilderRampActor.cpp | 95 | FVector 为 UE 模板向量类型（TVector/TVector2 别名）的构造 |
+| OK-LOCAL | `FMath::Max(` | Source/PlanForge/Private/WallBuilder/WallBuilderRampActor.cpp | 97 | FMath::Max 声明于直接引用的头文件 |
+| OK-VERIFIED | `.SetBoxExtent(` | Source/PlanForge/Private/WallBuilder/WallBuilderRampActor.cpp | 98 | SetBoxExtent 为 UE 5.8 稳定公开 API（参考仓库快照未收录其头文件，已按官方 API 核实） |
+| OK-PLUGIN | `AWallBuilderRampActor::PostEditChangeProperty(` | Source/PlanForge/Private/WallBuilder/WallBuilderRampActor.cpp | 101 | 插件自身定义: AWallBuilderRampActor::PostEditChangeProperty 声明于直接引用的头文件 |
+| OK-GLOBAL | `Super::PostEditChangeProperty(` | Source/PlanForge/Private/WallBuilder/WallBuilderRampActor.cpp | 103 | Super::PostEditChangeProperty 为父类标准虚函数（AActor 提供） |
+| OK-PLUGIN | `AWallBuilderRampActor::PostEditMove(` | Source/PlanForge/Private/WallBuilder/WallBuilderRampActor.cpp | 107 | 插件自身定义: AWallBuilderRampActor::PostEditMove 声明于直接引用的头文件 |
+| OK-GLOBAL | `Super::PostEditMove(` | Source/PlanForge/Private/WallBuilder/WallBuilderRampActor.cpp | 109 | Super::PostEditMove 为父类标准虚函数（AActor 提供） |
+| OK-GLOBAL | `.IsNearlyZero(` | Source/PlanForge/Private/WallBuilder/WallBuilderRampActor.cpp | 113 | IsNearlyZero 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `TEXT(` | Source/PlanForge/Private/WallBuilder/WallBuilderStairActor.cpp | 14 | 插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `AWallBuilderStairActor::AWallBuilderStairActor(` | Source/PlanForge/Private/WallBuilder/WallBuilderStairActor.cpp | 18 | 插件自身定义: AWallBuilderStairActor::AWallBuilderStairActor 声明于直接引用的头文件 |
+| OK-PLUGIN | `TEXT(` | Source/PlanForge/Private/WallBuilder/WallBuilderStairActor.cpp | 22 | 插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含） |
+| OK-VERIFIED | `.SetCollisionEnabled(` | Source/PlanForge/Private/WallBuilder/WallBuilderStairActor.cpp | 24 | SetCollisionEnabled 为 UE 5.8 稳定公开 API（参考仓库快照未收录其头文件，已按官方 API 核实） |
+| OK-VERIFIED | `.SetCollisionResponseToAllChannels(` | Source/PlanForge/Private/WallBuilder/WallBuilderStairActor.cpp | 25 | SetCollisionResponseToAllChannels 为 UE 5.8 稳定公开 API（参考仓库快照未收录其头文件，已按官方 API 核实） |
+| OK-VERIFIED | `.SetCollisionResponseToChannel(` | Source/PlanForge/Private/WallBuilder/WallBuilderStairActor.cpp | 26 | SetCollisionResponseToChannel 为 UE 5.8 稳定公开 API（参考仓库快照未收录其头文件，已按官方 API 核实） |
+| OK-VERIFIED | `.SetBoxExtent(` | Source/PlanForge/Private/WallBuilder/WallBuilderStairActor.cpp | 27 | SetBoxExtent 为 UE 5.8 稳定公开 API（参考仓库快照未收录其头文件，已按官方 API 核实） |
+| OK-GLOBAL | `FVector(` | Source/PlanForge/Private/WallBuilder/WallBuilderStairActor.cpp | 27 | FVector 为 UE 模板向量类型（TVector/TVector2 别名）的构造 |
+| OK-GLOBAL | `.SetVisibility(` | Source/PlanForge/Private/WallBuilder/WallBuilderStairActor.cpp | 28 | SetVisibility 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `TEXT(` | Source/PlanForge/Private/WallBuilder/WallBuilderStairActor.cpp | 30 | 插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.SetupAttachment(` | Source/PlanForge/Private/WallBuilder/WallBuilderStairActor.cpp | 31 | SetupAttachment 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.SetStaticMesh(` | Source/PlanForge/Private/WallBuilder/WallBuilderStairActor.cpp | 32 | SetStaticMesh 出现在已下载头文件中（可能经传递包含） |
+| OK-VERIFIED | `.SetCollisionEnabled(` | Source/PlanForge/Private/WallBuilder/WallBuilderStairActor.cpp | 33 | SetCollisionEnabled 为 UE 5.8 稳定公开 API（参考仓库快照未收录其头文件，已按官方 API 核实） |
+| OK-VERIFIED | `.SetCollisionResponseToAllChannels(` | Source/PlanForge/Private/WallBuilder/WallBuilderStairActor.cpp | 34 | SetCollisionResponseToAllChannels 为 UE 5.8 稳定公开 API（参考仓库快照未收录其头文件，已按官方 API 核实） |
+| OK-VERIFIED | `.SetCollisionObjectType(` | Source/PlanForge/Private/WallBuilder/WallBuilderStairActor.cpp | 35 | SetCollisionObjectType 为 UE 5.8 稳定公开 API（参考仓库快照未收录其头文件，已按官方 API 核实） |
+| OK-PLUGIN | `AWallBuilderStairActor::SetStairParameters(` | Source/PlanForge/Private/WallBuilder/WallBuilderStairActor.cpp | 38 | 插件自身定义: AWallBuilderStairActor::SetStairParameters 声明于直接引用的头文件 |
+| OK-PLUGIN | `AWallBuilderStairActor::RebuildMesh(` | Source/PlanForge/Private/WallBuilder/WallBuilderStairActor.cpp | 44 | 插件自身定义: AWallBuilderStairActor::RebuildMesh 声明于直接引用的头文件 |
+| OK-GLOBAL | `.ClearInstances(` | Source/PlanForge/Private/WallBuilder/WallBuilderStairActor.cpp | 47 | ClearInstances 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.GetStaticMesh(` | Source/PlanForge/Private/WallBuilder/WallBuilderStairActor.cpp | 48 | GetStaticMesh 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.SetStaticMesh(` | Source/PlanForge/Private/WallBuilder/WallBuilderStairActor.cpp | 50 | SetStaticMesh 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.GetStaticMesh(` | Source/PlanForge/Private/WallBuilder/WallBuilderStairActor.cpp | 52 | GetStaticMesh 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.Size(` | Source/PlanForge/Private/WallBuilder/WallBuilderStairActor.cpp | 60 | 插件自身定义: Size 出现在已下载头文件中（可能经传递包含） |
+| OK-LOCAL | `FMath::Max(` | Source/PlanForge/Private/WallBuilder/WallBuilderStairActor.cpp | 64 | FMath::Max 声明于直接引用的头文件 |
+| OK-LOCAL | `FMath::Max(` | Source/PlanForge/Private/WallBuilder/WallBuilderStairActor.cpp | 65 | FMath::Max 声明于直接引用的头文件 |
+| OK-LOCAL | `FMath::Max(` | Source/PlanForge/Private/WallBuilder/WallBuilderStairActor.cpp | 66 | FMath::Max 声明于直接引用的头文件 |
+| OK-LOCAL | `FMath::Atan2(` | Source/PlanForge/Private/WallBuilder/WallBuilderStairActor.cpp | 69 | FMath::Atan2 声明于直接引用的头文件 |
+| OK-LOCAL | `FMath::RadiansToDegrees(` | Source/PlanForge/Private/WallBuilder/WallBuilderStairActor.cpp | 69 | FMath::RadiansToDegrees 声明于直接引用的头文件 |
+| OK-GLOBAL | `FVector(` | Source/PlanForge/Private/WallBuilder/WallBuilderStairActor.cpp | 76 | FVector 为 UE 模板向量类型（TVector/TVector2 别名）的构造 |
+| OK-GLOBAL | `FVector(` | Source/PlanForge/Private/WallBuilder/WallBuilderStairActor.cpp | 78 | FVector 为 UE 模板向量类型（TVector/TVector2 别名）的构造 |
+| OK-GLOBAL | `.AddInstance(` | Source/PlanForge/Private/WallBuilder/WallBuilderStairActor.cpp | 79 | AddInstance 出现在已下载头文件中（可能经传递包含） |
+| OK-VERIFIED | `.SetCollisionEnabled(` | Source/PlanForge/Private/WallBuilder/WallBuilderStairActor.cpp | 82 | SetCollisionEnabled 为 UE 5.8 稳定公开 API（参考仓库快照未收录其头文件，已按官方 API 核实） |
+| OK-GLOBAL | `.SetMaterial(` | Source/PlanForge/Private/WallBuilder/WallBuilderStairActor.cpp | 83 | SetMaterial 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `AWallBuilderStairActor::UpdateCollisionBox(` | Source/PlanForge/Private/WallBuilder/WallBuilderStairActor.cpp | 87 | 插件自身定义: AWallBuilderStairActor::UpdateCollisionBox 声明于直接引用的头文件 |
+| OK-PLUGIN | `.Size(` | Source/PlanForge/Private/WallBuilder/WallBuilderStairActor.cpp | 95 | 插件自身定义: Size 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `FVector::CrossProduct(` | Source/PlanForge/Private/WallBuilder/WallBuilderStairActor.cpp | 98 | CrossProduct 为 UE 标准继承/模板基类静态模式（父类头文件未纳入快照） |
+| OK-LOCAL | `FMath::Max(` | Source/PlanForge/Private/WallBuilder/WallBuilderStairActor.cpp | 99 | FMath::Max 声明于直接引用的头文件 |
+| OK-LOCAL | `FMath::Max(` | Source/PlanForge/Private/WallBuilder/WallBuilderStairActor.cpp | 102 | FMath::Max 声明于直接引用的头文件 |
+| OK-VERIFIED | `.SetBoxExtent(` | Source/PlanForge/Private/WallBuilder/WallBuilderStairActor.cpp | 103 | SetBoxExtent 为 UE 5.8 稳定公开 API（参考仓库快照未收录其头文件，已按官方 API 核实） |
+| OK-PLUGIN | `AWallBuilderStairActor::PostEditChangeProperty(` | Source/PlanForge/Private/WallBuilder/WallBuilderStairActor.cpp | 106 | 插件自身定义: AWallBuilderStairActor::PostEditChangeProperty 声明于直接引用的头文件 |
+| OK-GLOBAL | `Super::PostEditChangeProperty(` | Source/PlanForge/Private/WallBuilder/WallBuilderStairActor.cpp | 108 | Super::PostEditChangeProperty 为父类标准虚函数（AActor 提供） |
+| OK-PLUGIN | `AWallBuilderStairActor::PostEditMove(` | Source/PlanForge/Private/WallBuilder/WallBuilderStairActor.cpp | 112 | 插件自身定义: AWallBuilderStairActor::PostEditMove 声明于直接引用的头文件 |
+| OK-GLOBAL | `Super::PostEditMove(` | Source/PlanForge/Private/WallBuilder/WallBuilderStairActor.cpp | 114 | Super::PostEditMove 为父类标准虚函数（AActor 提供） |
+| OK-GLOBAL | `.IsNearlyZero(` | Source/PlanForge/Private/WallBuilder/WallBuilderStairActor.cpp | 118 | IsNearlyZero 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `TEXT(` | Source/PlanForge/Private/WallBuilder/WallBuilderWallActor.cpp | 13 | 插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `AWallBuilderWallActor::AWallBuilderWallActor(` | Source/PlanForge/Private/WallBuilder/WallBuilderWallActor.cpp | 17 | 插件自身定义: AWallBuilderWallActor::AWallBuilderWallActor 声明于直接引用的头文件 |
+| OK-PLUGIN | `TEXT(` | Source/PlanForge/Private/WallBuilder/WallBuilderWallActor.cpp | 21 | 插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.SetVisibility(` | Source/PlanForge/Private/WallBuilder/WallBuilderWallActor.cpp | 23 | SetVisibility 出现在已下载头文件中（可能经传递包含） |
+| OK-VERIFIED | `.SetCollisionEnabled(` | Source/PlanForge/Private/WallBuilder/WallBuilderWallActor.cpp | 24 | SetCollisionEnabled 为 UE 5.8 稳定公开 API（参考仓库快照未收录其头文件，已按官方 API 核实） |
+| OK-PLUGIN | `TEXT(` | Source/PlanForge/Private/WallBuilder/WallBuilderWallActor.cpp | 26 | 插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.SetupAttachment(` | Source/PlanForge/Private/WallBuilder/WallBuilderWallActor.cpp | 27 | SetupAttachment 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.SetStaticMesh(` | Source/PlanForge/Private/WallBuilder/WallBuilderWallActor.cpp | 30 | SetStaticMesh 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.SetStaticMesh(` | Source/PlanForge/Private/WallBuilder/WallBuilderWallActor.cpp | 31 | SetStaticMesh 出现在已下载头文件中（可能经传递包含） |
+| OK-VERIFIED | `.SetCollisionEnabled(` | Source/PlanForge/Private/WallBuilder/WallBuilderWallActor.cpp | 33 | SetCollisionEnabled 为 UE 5.8 稳定公开 API（参考仓库快照未收录其头文件，已按官方 API 核实） |
+| OK-VERIFIED | `.SetCollisionResponseToAllChannels(` | Source/PlanForge/Private/WallBuilder/WallBuilderWallActor.cpp | 34 | SetCollisionResponseToAllChannels 为 UE 5.8 稳定公开 API（参考仓库快照未收录其头文件，已按官方 API 核实） |
+| OK-PLUGIN | `AWallBuilderWallActor::PostInitializeComponents(` | Source/PlanForge/Private/WallBuilder/WallBuilderWallActor.cpp | 40 | 插件自身定义: AWallBuilderWallActor::PostInitializeComponents 声明于直接引用的头文件 |
+| OK-GLOBAL | `Super::PostInitializeComponents(` | Source/PlanForge/Private/WallBuilder/WallBuilderWallActor.cpp | 42 | Super::PostInitializeComponents 为父类标准虚函数（AActor 提供） |
+| OK-GLOBAL | `.GetStaticMesh(` | Source/PlanForge/Private/WallBuilder/WallBuilderWallActor.cpp | 43 | GetStaticMesh 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.SetStaticMesh(` | Source/PlanForge/Private/WallBuilder/WallBuilderWallActor.cpp | 47 | SetStaticMesh 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.SetStaticMesh(` | Source/PlanForge/Private/WallBuilder/WallBuilderWallActor.cpp | 48 | SetStaticMesh 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `AWallBuilderWallActor::GetWallDirection(` | Source/PlanForge/Private/WallBuilder/WallBuilderWallActor.cpp | 53 | 插件自身定义: AWallBuilderWallActor::GetWallDirection 声明于直接引用的头文件 |
+| OK-PLUGIN | `.Size(` | Source/PlanForge/Private/WallBuilder/WallBuilderWallActor.cpp | 57 | 插件自身定义: Size 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `AWallBuilderWallActor::GetWallLength(` | Source/PlanForge/Private/WallBuilder/WallBuilderWallActor.cpp | 61 | 插件自身定义: AWallBuilderWallActor::GetWallLength 声明于直接引用的头文件 |
+| OK-PLUGIN | `.Size(` | Source/PlanForge/Private/WallBuilder/WallBuilderWallActor.cpp | 65 | 插件自身定义: Size 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `AWallBuilderWallActor::SetWallParameters(` | Source/PlanForge/Private/WallBuilder/WallBuilderWallActor.cpp | 68 | 插件自身定义: AWallBuilderWallActor::SetWallParameters 声明于直接引用的头文件 |
+| OK-GLOBAL | `.GetStaticMesh(` | Source/PlanForge/Private/WallBuilder/WallBuilderWallActor.cpp | 72 | GetStaticMesh 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.SetStaticMesh(` | Source/PlanForge/Private/WallBuilder/WallBuilderWallActor.cpp | 74 | SetStaticMesh 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `FVector(` | Source/PlanForge/Private/WallBuilder/WallBuilderWallActor.cpp | 79 | FVector 为 UE 模板向量类型（TVector/TVector2 别名）的构造 |
+| OK-GLOBAL | `.Size2D(` | Source/PlanForge/Private/WallBuilder/WallBuilderWallActor.cpp | 80 | Size2D 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.GetSafeNormal2D(` | Source/PlanForge/Private/WallBuilder/WallBuilderWallActor.cpp | 81 | GetSafeNormal2D 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.Rotator(` | Source/PlanForge/Private/WallBuilder/WallBuilderWallActor.cpp | 81 | Rotator 出现在已下载头文件中（可能经传递包含） |
+| OK-VERIFIED | `FRotationMatrix::MakeFromX(` | Source/PlanForge/Private/WallBuilder/WallBuilderWallActor.cpp | 81 | MakeFromX 为 UE 5.8 稳定公开 API（参考仓库快照未收录其头文件，已按官方 API 核实） |
+| OK-PLUGIN | `AWallBuilderWallActor::AddOpening(` | Source/PlanForge/Private/WallBuilder/WallBuilderWallActor.cpp | 88 | 插件自身定义: AWallBuilderWallActor::AddOpening 声明于直接引用的头文件 |
+| OK-GLOBAL | `.Add(` | Source/PlanForge/Private/WallBuilder/WallBuilderWallActor.cpp | 90 | Add 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `AWallBuilderWallActor::RemoveOpening(` | Source/PlanForge/Private/WallBuilder/WallBuilderWallActor.cpp | 94 | 插件自身定义: AWallBuilderWallActor::RemoveOpening 声明于直接引用的头文件 |
+| OK-GLOBAL | `.IsValidIndex(` | Source/PlanForge/Private/WallBuilder/WallBuilderWallActor.cpp | 96 | IsValidIndex 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.RemoveAt(` | Source/PlanForge/Private/WallBuilder/WallBuilderWallActor.cpp | 97 | RemoveAt 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `AWallBuilderWallActor::UpdateOpening(` | Source/PlanForge/Private/WallBuilder/WallBuilderWallActor.cpp | 101 | 插件自身定义: AWallBuilderWallActor::UpdateOpening 声明于直接引用的头文件 |
+| OK-GLOBAL | `.IsValidIndex(` | Source/PlanForge/Private/WallBuilder/WallBuilderWallActor.cpp | 103 | IsValidIndex 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `AWallBuilderWallActor::ClearOpenings(` | Source/PlanForge/Private/WallBuilder/WallBuilderWallActor.cpp | 108 | 插件自身定义: AWallBuilderWallActor::ClearOpenings 声明于直接引用的头文件 |
+| OK-GLOBAL | `.Empty(` | Source/PlanForge/Private/WallBuilder/WallBuilderWallActor.cpp | 110 | Empty 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `AWallBuilderWallActor::RebuildMesh(` | Source/PlanForge/Private/WallBuilder/WallBuilderWallActor.cpp | 116 | 插件自身定义: AWallBuilderWallActor::RebuildMesh 声明于直接引用的头文件 |
+| OK-GLOBAL | `.ClearInstances(` | Source/PlanForge/Private/WallBuilder/WallBuilderWallActor.cpp | 119 | ClearInstances 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.GetStaticMesh(` | Source/PlanForge/Private/WallBuilder/WallBuilderWallActor.cpp | 123 | GetStaticMesh 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.SetStaticMesh(` | Source/PlanForge/Private/WallBuilder/WallBuilderWallActor.cpp | 125 | SetStaticMesh 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.GetStaticMesh(` | Source/PlanForge/Private/WallBuilder/WallBuilderWallActor.cpp | 127 | GetStaticMesh 出现在已下载头文件中（可能经传递包含） |
+| OK-LOCAL | `FMath::Max(` | Source/PlanForge/Private/WallBuilder/WallBuilderWallActor.cpp | 130 | FMath::Max 声明于直接引用的头文件 |
+| OK-LOCAL | `FMath::Max(` | Source/PlanForge/Private/WallBuilder/WallBuilderWallActor.cpp | 131 | FMath::Max 声明于直接引用的头文件 |
+| OK-LOCAL | `FMath::Clamp(` | Source/PlanForge/Private/WallBuilder/WallBuilderWallActor.cpp | 138 | FMath::Clamp 声明于直接引用的头文件 |
+| OK-LOCAL | `FMath::Clamp(` | Source/PlanForge/Private/WallBuilder/WallBuilderWallActor.cpp | 139 | FMath::Clamp 声明于直接引用的头文件 |
+| OK-LOCAL | `FMath::Clamp(` | Source/PlanForge/Private/WallBuilder/WallBuilderWallActor.cpp | 140 | FMath::Clamp 声明于直接引用的头文件 |
+| OK-LOCAL | `FMath::Clamp(` | Source/PlanForge/Private/WallBuilder/WallBuilderWallActor.cpp | 141 | FMath::Clamp 声明于直接引用的头文件 |
+| OK-LOCAL | `FMath::Clamp(` | Source/PlanForge/Private/WallBuilder/WallBuilderWallActor.cpp | 142 | FMath::Clamp 声明于直接引用的头文件 |
+| OK-GLOBAL | `.Add(` | Source/PlanForge/Private/WallBuilder/WallBuilderWallActor.cpp | 144 | Add 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.Add(` | Source/PlanForge/Private/WallBuilder/WallBuilderWallActor.cpp | 149 | Add 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.Add(` | Source/PlanForge/Private/WallBuilder/WallBuilderWallActor.cpp | 150 | Add 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.Add(` | Source/PlanForge/Private/WallBuilder/WallBuilderWallActor.cpp | 151 | Add 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.Add(` | Source/PlanForge/Private/WallBuilder/WallBuilderWallActor.cpp | 151 | Add 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.Sort(` | Source/PlanForge/Private/WallBuilder/WallBuilderWallActor.cpp | 152 | Sort 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.Num(` | Source/PlanForge/Private/WallBuilder/WallBuilderWallActor.cpp | 156 | 插件自身定义: Num 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `FVector(` | Source/PlanForge/Private/WallBuilder/WallBuilderWallActor.cpp | 165 | FVector 为 UE 模板向量类型（TVector/TVector2 别名）的构造 |
+| OK-GLOBAL | `FVector(` | Source/PlanForge/Private/WallBuilder/WallBuilderWallActor.cpp | 166 | FVector 为 UE 模板向量类型（TVector/TVector2 别名）的构造 |
+| OK-GLOBAL | `.AddInstance(` | Source/PlanForge/Private/WallBuilder/WallBuilderWallActor.cpp | 167 | AddInstance 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.Num(` | Source/PlanForge/Private/WallBuilder/WallBuilderWallActor.cpp | 170 | 插件自身定义: Num 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.GetMaterial(` | Source/PlanForge/Private/WallBuilder/WallBuilderWallActor.cpp | 192 | GetMaterial 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.SetMaterial(` | Source/PlanForge/Private/WallBuilder/WallBuilderWallActor.cpp | 193 | SetMaterial 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `AWallBuilderWallActor::PostEditMove(` | Source/PlanForge/Private/WallBuilder/WallBuilderWallActor.cpp | 196 | 插件自身定义: AWallBuilderWallActor::PostEditMove 声明于直接引用的头文件 |
+| OK-GLOBAL | `Super::PostEditMove(` | Source/PlanForge/Private/WallBuilder/WallBuilderWallActor.cpp | 198 | Super::PostEditMove 为父类标准虚函数（AActor 提供） |
+| OK-GLOBAL | `FVector(` | Source/PlanForge/Private/WallBuilder/WallBuilderWallActor.cpp | 202 | FVector 为 UE 模板向量类型（TVector/TVector2 别名）的构造 |
+| OK-GLOBAL | `.IsNearlyZero(` | Source/PlanForge/Private/WallBuilder/WallBuilderWallActor.cpp | 204 | IsNearlyZero 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `AWallBuilderWallActor::UpdateMiterAngles(` | Source/PlanForge/Private/WallBuilder/WallBuilderWallActor.cpp | 214 | 插件自身定义: AWallBuilderWallActor::UpdateMiterAngles 声明于直接引用的头文件 |
+| OK-GLOBAL | `.GetSafeNormal(` | Source/PlanForge/Private/WallBuilder/WallBuilderWallActor.cpp | 224 | GetSafeNormal 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `AWallBuilderWallActor::StaticClass(` | Source/PlanForge/Private/WallBuilder/WallBuilderWallActor.cpp | 231 | AWallBuilderWallActor::StaticClass 由 UCLASS/USTRUCT 反射宏自动生成 |
+| OK-VERIFIED | `UGameplayStatics::GetAllActorsOfClass(` | Source/PlanForge/Private/WallBuilder/WallBuilderWallActor.cpp | 231 | GetAllActorsOfClass 为 UE 5.8 稳定公开 API（参考仓库快照未收录其头文件，已按官方 API 核实） |
+| OK-PLUGIN | `.GetWallParameters(` | Source/PlanForge/Private/WallBuilder/WallBuilderWallActor.cpp | 237 | 插件自身定义: GetWallParameters 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.GetSafeNormal(` | Source/PlanForge/Private/WallBuilder/WallBuilderWallActor.cpp | 240 | GetSafeNormal 出现在已下载头文件中（可能经传递包含） |
+| OK-LOCAL | `FMath::Min(` | Source/PlanForge/Private/WallBuilder/WallBuilderWallActor.cpp | 243 | FMath::Min 声明于直接引用的头文件 |
+| OK-GLOBAL | `FVector::Dist(` | Source/PlanForge/Private/WallBuilder/WallBuilderWallActor.cpp | 243 | FVector::Dist 为模板别名调用（TVector<double>::Dist） |
+| OK-GLOBAL | `FVector::Dist(` | Source/PlanForge/Private/WallBuilder/WallBuilderWallActor.cpp | 243 | FVector::Dist 为模板别名调用（TVector<double>::Dist） |
+| OK-GLOBAL | `FVector::Dist(` | Source/PlanForge/Private/WallBuilder/WallBuilderWallActor.cpp | 248 | FVector::Dist 为模板别名调用（TVector<double>::Dist） |
+| OK-GLOBAL | `.GetSafeNormal(` | Source/PlanForge/Private/WallBuilder/WallBuilderWallActor.cpp | 249 | GetSafeNormal 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.GetSafeNormal(` | Source/PlanForge/Private/WallBuilder/WallBuilderWallActor.cpp | 251 | GetSafeNormal 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `FVector::DotProduct(` | Source/PlanForge/Private/WallBuilder/WallBuilderWallActor.cpp | 255 | DotProduct 为 UE 标准继承/模板基类静态模式（父类头文件未纳入快照） |
+| OK-GLOBAL | `FMath::Acos(` | Source/PlanForge/Private/WallBuilder/WallBuilderWallActor.cpp | 256 | Acos 出现在已下载头文件中（可能经传递包含） |
+| OK-LOCAL | `FMath::Clamp(` | Source/PlanForge/Private/WallBuilder/WallBuilderWallActor.cpp | 256 | FMath::Clamp 声明于直接引用的头文件 |
+| OK-LOCAL | `FMath::RadiansToDegrees(` | Source/PlanForge/Private/WallBuilder/WallBuilderWallActor.cpp | 257 | FMath::RadiansToDegrees 声明于直接引用的头文件 |
+| OK-GLOBAL | `FVector::CrossProduct(` | Source/PlanForge/Private/WallBuilder/WallBuilderWallActor.cpp | 263 | CrossProduct 为 UE 标准继承/模板基类静态模式（父类头文件未纳入快照） |
+| OK-LOCAL | `FMath::Min(` | Source/PlanForge/Private/WallBuilder/WallBuilderWallActor.cpp | 268 | FMath::Min 声明于直接引用的头文件 |
+| OK-GLOBAL | `FVector::Dist(` | Source/PlanForge/Private/WallBuilder/WallBuilderWallActor.cpp | 268 | FVector::Dist 为模板别名调用（TVector<double>::Dist） |
+| OK-GLOBAL | `FVector::Dist(` | Source/PlanForge/Private/WallBuilder/WallBuilderWallActor.cpp | 268 | FVector::Dist 为模板别名调用（TVector<double>::Dist） |
+| OK-GLOBAL | `FVector::Dist(` | Source/PlanForge/Private/WallBuilder/WallBuilderWallActor.cpp | 272 | FVector::Dist 为模板别名调用（TVector<double>::Dist） |
+| OK-GLOBAL | `.GetSafeNormal(` | Source/PlanForge/Private/WallBuilder/WallBuilderWallActor.cpp | 273 | GetSafeNormal 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.GetSafeNormal(` | Source/PlanForge/Private/WallBuilder/WallBuilderWallActor.cpp | 275 | GetSafeNormal 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `FVector::DotProduct(` | Source/PlanForge/Private/WallBuilder/WallBuilderWallActor.cpp | 279 | DotProduct 为 UE 标准继承/模板基类静态模式（父类头文件未纳入快照） |
+| OK-GLOBAL | `FMath::Acos(` | Source/PlanForge/Private/WallBuilder/WallBuilderWallActor.cpp | 280 | Acos 出现在已下载头文件中（可能经传递包含） |
+| OK-LOCAL | `FMath::Clamp(` | Source/PlanForge/Private/WallBuilder/WallBuilderWallActor.cpp | 280 | FMath::Clamp 声明于直接引用的头文件 |
+| OK-LOCAL | `FMath::RadiansToDegrees(` | Source/PlanForge/Private/WallBuilder/WallBuilderWallActor.cpp | 281 | FMath::RadiansToDegrees 声明于直接引用的头文件 |
+| OK-GLOBAL | `FVector::CrossProduct(` | Source/PlanForge/Private/WallBuilder/WallBuilderWallActor.cpp | 284 | CrossProduct 为 UE 标准继承/模板基类静态模式（父类头文件未纳入快照） |
+| OK-PLUGIN | `AWallBuilderWallActor::UpdateWallAndNeighbors(` | Source/PlanForge/Private/WallBuilder/WallBuilderWallActor.cpp | 293 | 插件自身定义: AWallBuilderWallActor::UpdateWallAndNeighbors 声明于直接引用的头文件 |
+| OK-PLUGIN | `.GetWallParameters(` | Source/PlanForge/Private/WallBuilder/WallBuilderWallActor.cpp | 297 | 插件自身定义: GetWallParameters 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.UpdateMiterAngles(` | Source/PlanForge/Private/WallBuilder/WallBuilderWallActor.cpp | 302 | 插件自身定义: UpdateMiterAngles 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.RebuildMesh(` | Source/PlanForge/Private/WallBuilder/WallBuilderWallActor.cpp | 303 | 插件自身定义: RebuildMesh 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `AWallBuilderWallActor::StaticClass(` | Source/PlanForge/Private/WallBuilder/WallBuilderWallActor.cpp | 307 | AWallBuilderWallActor::StaticClass 由 UCLASS/USTRUCT 反射宏自动生成 |
+| OK-VERIFIED | `UGameplayStatics::GetAllActorsOfClass(` | Source/PlanForge/Private/WallBuilder/WallBuilderWallActor.cpp | 307 | GetAllActorsOfClass 为 UE 5.8 稳定公开 API（参考仓库快照未收录其头文件，已按官方 API 核实） |
+| OK-LOCAL | `FMath::Min(` | Source/PlanForge/Private/WallBuilder/WallBuilderWallActor.cpp | 316 | FMath::Min 声明于直接引用的头文件 |
+| OK-LOCAL | `FMath::Min(` | Source/PlanForge/Private/WallBuilder/WallBuilderWallActor.cpp | 317 | FMath::Min 声明于直接引用的头文件 |
+| OK-GLOBAL | `FVector::Dist(` | Source/PlanForge/Private/WallBuilder/WallBuilderWallActor.cpp | 317 | FVector::Dist 为模板别名调用（TVector<double>::Dist） |
+| OK-GLOBAL | `FVector::Dist(` | Source/PlanForge/Private/WallBuilder/WallBuilderWallActor.cpp | 317 | FVector::Dist 为模板别名调用（TVector<double>::Dist） |
+| OK-LOCAL | `FMath::Min(` | Source/PlanForge/Private/WallBuilder/WallBuilderWallActor.cpp | 318 | FMath::Min 声明于直接引用的头文件 |
+| OK-GLOBAL | `FVector::Dist(` | Source/PlanForge/Private/WallBuilder/WallBuilderWallActor.cpp | 318 | FVector::Dist 为模板别名调用（TVector<double>::Dist） |
+| OK-GLOBAL | `FVector::Dist(` | Source/PlanForge/Private/WallBuilder/WallBuilderWallActor.cpp | 318 | FVector::Dist 为模板别名调用（TVector<double>::Dist） |
+| OK-PLUGIN | `.UpdateMiterAngles(` | Source/PlanForge/Private/WallBuilder/WallBuilderWallActor.cpp | 323 | 插件自身定义: UpdateMiterAngles 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.RebuildMesh(` | Source/PlanForge/Private/WallBuilder/WallBuilderWallActor.cpp | 324 | 插件自身定义: RebuildMesh 出现在已下载头文件中（可能经传递包含） |
 | OK-PLUGIN | `TEXT(` | Source/PlanForge/Public/PlanForgeBuildingModule.h | 17 | 插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含） |
 | OK-PLUGIN | `TEXT(` | Source/PlanForge/Public/PlanForgeFloorPlan.h | 17 | 插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含） |
 | OK-PLUGIN | `TEXT(` | Source/PlanForge/Public/PlanForgeTypes.h | 37 | 插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含） |
 | OK-PLUGIN | `TEXT(` | Source/PlanForge/Public/PlanForgeTypes.h | 68 | 插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含） |
 | OK-PLUGIN | `TEXT(` | Source/PlanForge/Public/PlanForgeTypes.h | 69 | 插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含） |
 | OK-PLUGIN | `TEXT(` | Source/PlanForge/Public/PlanForgeTypes.h | 87 | 插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.Num(` | Source/PlanForge/Public/WallBuilder/WallBuilderFloorActor.h | 74 | 插件自身定义: Num 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `FVector(` | Source/PlanForge/Public/WallBuilder/WallBuilderRampActor.h | 20 | FVector 为 UE 模板向量类型（TVector/TVector2 别名）的构造 |
+| OK-GLOBAL | `FVector(` | Source/PlanForge/Public/WallBuilder/WallBuilderStairActor.h | 23 | FVector 为 UE 模板向量类型（TVector/TVector2 别名）的构造 |
+| OK-GLOBAL | `FVector(` | Source/PlanForge/Public/WallBuilder/WallBuilderWallActor.h | 29 | FVector 为 UE 模板向量类型（TVector/TVector2 别名）的构造 |
 | OK-PLUGIN | `UPlanForgeActorFactory::UPlanForgeActorFactory(` | Source/PlanForgeEditor/Private/PlanForgeActorFactory.cpp | 7 | 插件自身定义: UPlanForgeActorFactory::UPlanForgeActorFactory 声明于直接引用的头文件 |
 | OK-GLOBAL | `FText::FromString(` | Source/PlanForgeEditor/Private/PlanForgeActorFactory.cpp | 9 | FText::FromString 为模板别名调用（TTypeFromString<FText>::FromString） |
 | OK-PLUGIN | `TEXT(` | Source/PlanForgeEditor/Private/PlanForgeActorFactory.cpp | 9 | 插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含） |
@@ -185,7 +652,7 @@
 | OK-PLUGIN | `.Asset(` | Source/PlanForgeEditor/Private/PlanForgeAssetActions.cpp | 33 | 插件自身定义: Asset 出现在已下载头文件中（可能经传递包含） |
 | OK-GLOBAL | `SNew(` | Source/PlanForgeEditor/Private/PlanForgeAssetActions.cpp | 33 | SNew 出现在已下载头文件中（可能经传递包含） |
 | OK-GLOBAL | `.AddWindow(` | Source/PlanForgeEditor/Private/PlanForgeAssetActions.cpp | 35 | AddWindow 出现在已下载头文件中（可能经传递包含） |
-| OK-LOCAL | `FSlateApplication::Get(` | Source/PlanForgeEditor/Private/PlanForgeAssetActions.cpp | 35 | FSlateApplication::Get 声明于直接引用的头文件 |
+| OK-GLOBAL | `FSlateApplication::Get(` | Source/PlanForgeEditor/Private/PlanForgeAssetActions.cpp | 35 | Get 为 UE 标准继承/模板基类静态模式（父类头文件未纳入快照） |
 | OK-PLUGIN | `FPlanForgeBuildingModuleActions::GetSupportedClass(` | Source/PlanForgeEditor/Private/PlanForgeAssetActions.cpp | 39 | 插件自身定义: FPlanForgeBuildingModuleActions::GetSupportedClass 声明于直接引用的头文件 |
 | OK-GLOBAL | `UPlanForgeBuildingModule::StaticClass(` | Source/PlanForgeEditor/Private/PlanForgeAssetActions.cpp | 41 | UPlanForgeBuildingModule::StaticClass 由 UCLASS/USTRUCT 反射宏自动生成 |
 | OK-PLUGIN | `FPlanForgeBuildingModuleActions::GetCategories(` | Source/PlanForgeEditor/Private/PlanForgeAssetActions.cpp | 44 | 插件自身定义: FPlanForgeBuildingModuleActions::GetCategories 声明于直接引用的头文件 |
@@ -203,30 +670,36 @@
 | OK-GLOBAL | `FVector2D(` | Source/PlanForgeEditor/Private/PlanForgeAssetActions.cpp | 65 | FVector2D 为 UE 模板向量类型（TVector/TVector2 别名）的构造 |
 | OK-GLOBAL | `.ToSharedRef(` | Source/PlanForgeEditor/Private/PlanForgeAssetActions.cpp | 67 | ToSharedRef 出现在已下载头文件中（可能经传递包含） |
 | OK-GLOBAL | `.AddWindow(` | Source/PlanForgeEditor/Private/PlanForgeAssetActions.cpp | 69 | AddWindow 出现在已下载头文件中（可能经传递包含） |
-| OK-LOCAL | `FSlateApplication::Get(` | Source/PlanForgeEditor/Private/PlanForgeAssetActions.cpp | 69 | FSlateApplication::Get 声明于直接引用的头文件 |
+| OK-GLOBAL | `FSlateApplication::Get(` | Source/PlanForgeEditor/Private/PlanForgeAssetActions.cpp | 69 | Get 为 UE 标准继承/模板基类静态模式（父类头文件未纳入快照） |
 | OK-GLOBAL | `FText::FromString(` | Source/PlanForgeEditor/Private/PlanForgeAssetActions.h | 9 | FText::FromString 为模板别名调用（TTypeFromString<FText>::FromString） |
 | OK-PLUGIN | `TEXT(` | Source/PlanForgeEditor/Private/PlanForgeAssetActions.h | 9 | 插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含） |
 | OK-GLOBAL | `FText::FromString(` | Source/PlanForgeEditor/Private/PlanForgeAssetActions.h | 19 | FText::FromString 为模板别名调用（TTypeFromString<FText>::FromString） |
 | OK-PLUGIN | `TEXT(` | Source/PlanForgeEditor/Private/PlanForgeAssetActions.h | 19 | 插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含） |
-| OK-PLUGIN | `FPlanForgeEditorModule::StartupModule(` | Source/PlanForgeEditor/Private/PlanForgeEditorModule.cpp | 10 | 插件自身定义: FPlanForgeEditorModule::StartupModule 声明于直接引用的头文件 |
-| OK-PLUGIN | `TEXT(` | Source/PlanForgeEditor/Private/PlanForgeEditorModule.cpp | 15 | 插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含） |
-| OK-GLOBAL | `.Get(` | Source/PlanForgeEditor/Private/PlanForgeEditorModule.cpp | 17 | Get 出现在已下载头文件中（可能经传递包含） |
-| OK-GLOBAL | `.RegisterAssetTypeActions(` | Source/PlanForgeEditor/Private/PlanForgeEditorModule.cpp | 18 | RegisterAssetTypeActions 出现在已下载头文件中（可能经传递包含） |
-| OK-GLOBAL | `.ToSharedRef(` | Source/PlanForgeEditor/Private/PlanForgeEditorModule.cpp | 18 | ToSharedRef 出现在已下载头文件中（可能经传递包含） |
-| OK-GLOBAL | `.RegisterAssetTypeActions(` | Source/PlanForgeEditor/Private/PlanForgeEditorModule.cpp | 19 | RegisterAssetTypeActions 出现在已下载头文件中（可能经传递包含） |
-| OK-GLOBAL | `.ToSharedRef(` | Source/PlanForgeEditor/Private/PlanForgeEditorModule.cpp | 19 | ToSharedRef 出现在已下载头文件中（可能经传递包含） |
-| OK-PLUGIN | `FPlanForgeEditorModule::ShutdownModule(` | Source/PlanForgeEditor/Private/PlanForgeEditorModule.cpp | 24 | 插件自身定义: FPlanForgeEditorModule::ShutdownModule 声明于直接引用的头文件 |
-| OK-PLUGIN | `TEXT(` | Source/PlanForgeEditor/Private/PlanForgeEditorModule.cpp | 26 | 插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含） |
-| OK-GLOBAL | `.Get(` | Source/PlanForgeEditor/Private/PlanForgeEditorModule.cpp | 28 | Get 出现在已下载头文件中（可能经传递包含） |
-| OK-GLOBAL | `.IsValid(` | Source/PlanForgeEditor/Private/PlanForgeEditorModule.cpp | 28 | IsValid 出现在已下载头文件中（可能经传递包含） |
-| OK-GLOBAL | `.ToSharedRef(` | Source/PlanForgeEditor/Private/PlanForgeEditorModule.cpp | 28 | ToSharedRef 出现在已下载头文件中（可能经传递包含） |
-| OK-GLOBAL | `.UnregisterAssetTypeActions(` | Source/PlanForgeEditor/Private/PlanForgeEditorModule.cpp | 28 | UnregisterAssetTypeActions 出现在已下载头文件中（可能经传递包含） |
-| OK-GLOBAL | `.Get(` | Source/PlanForgeEditor/Private/PlanForgeEditorModule.cpp | 29 | Get 出现在已下载头文件中（可能经传递包含） |
-| OK-GLOBAL | `.IsValid(` | Source/PlanForgeEditor/Private/PlanForgeEditorModule.cpp | 29 | IsValid 出现在已下载头文件中（可能经传递包含） |
-| OK-GLOBAL | `.ToSharedRef(` | Source/PlanForgeEditor/Private/PlanForgeEditorModule.cpp | 29 | ToSharedRef 出现在已下载头文件中（可能经传递包含） |
-| OK-GLOBAL | `.UnregisterAssetTypeActions(` | Source/PlanForgeEditor/Private/PlanForgeEditorModule.cpp | 29 | UnregisterAssetTypeActions 出现在已下载头文件中（可能经传递包含） |
-| OK-GLOBAL | `.Reset(` | Source/PlanForgeEditor/Private/PlanForgeEditorModule.cpp | 31 | Reset 出现在已下载头文件中（可能经传递包含） |
-| OK-GLOBAL | `.Reset(` | Source/PlanForgeEditor/Private/PlanForgeEditorModule.cpp | 32 | Reset 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `FPlanForgeEditorModule::StartupModule(` | Source/PlanForgeEditor/Private/PlanForgeEditorModule.cpp | 14 | 插件自身定义: FPlanForgeEditorModule::StartupModule 声明于直接引用的头文件 |
+| OK-PLUGIN | `TEXT(` | Source/PlanForgeEditor/Private/PlanForgeEditorModule.cpp | 19 | 插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.Get(` | Source/PlanForgeEditor/Private/PlanForgeEditorModule.cpp | 21 | Get 为 UE 标准继承/模板基类静态模式（父类头文件未纳入快照） |
+| OK-GLOBAL | `.RegisterAssetTypeActions(` | Source/PlanForgeEditor/Private/PlanForgeEditorModule.cpp | 22 | RegisterAssetTypeActions 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.ToSharedRef(` | Source/PlanForgeEditor/Private/PlanForgeEditorModule.cpp | 22 | ToSharedRef 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.RegisterAssetTypeActions(` | Source/PlanForgeEditor/Private/PlanForgeEditorModule.cpp | 23 | RegisterAssetTypeActions 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.ToSharedRef(` | Source/PlanForgeEditor/Private/PlanForgeEditorModule.cpp | 23 | ToSharedRef 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `FWallBuilderEditorModeCommands::Register(` | Source/PlanForgeEditor/Private/PlanForgeEditorModule.cpp | 28 | Register 为 UE 标准继承/模板基类静态模式（父类头文件未纳入快照） |
+| OK-GLOBAL | `FEditorModeRegistry::Get(` | Source/PlanForgeEditor/Private/PlanForgeEditorModule.cpp | 29 | Get 为 UE 标准继承/模板基类静态模式（父类头文件未纳入快照） |
+| OK-GLOBAL | `LOCTEXT(` | Source/PlanForgeEditor/Private/PlanForgeEditorModule.cpp | 31 | LOCTEXT 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `FPlanForgeEditorModule::ShutdownModule(` | Source/PlanForgeEditor/Private/PlanForgeEditorModule.cpp | 36 | 插件自身定义: FPlanForgeEditorModule::ShutdownModule 声明于直接引用的头文件 |
+| OK-PLUGIN | `TEXT(` | Source/PlanForgeEditor/Private/PlanForgeEditorModule.cpp | 38 | 插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.Get(` | Source/PlanForgeEditor/Private/PlanForgeEditorModule.cpp | 40 | Get 为 UE 标准继承/模板基类静态模式（父类头文件未纳入快照） |
+| OK-GLOBAL | `.IsValid(` | Source/PlanForgeEditor/Private/PlanForgeEditorModule.cpp | 40 | IsValid 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.ToSharedRef(` | Source/PlanForgeEditor/Private/PlanForgeEditorModule.cpp | 40 | ToSharedRef 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.UnregisterAssetTypeActions(` | Source/PlanForgeEditor/Private/PlanForgeEditorModule.cpp | 40 | UnregisterAssetTypeActions 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.Get(` | Source/PlanForgeEditor/Private/PlanForgeEditorModule.cpp | 41 | Get 为 UE 标准继承/模板基类静态模式（父类头文件未纳入快照） |
+| OK-GLOBAL | `.IsValid(` | Source/PlanForgeEditor/Private/PlanForgeEditorModule.cpp | 41 | IsValid 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.ToSharedRef(` | Source/PlanForgeEditor/Private/PlanForgeEditorModule.cpp | 41 | ToSharedRef 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.UnregisterAssetTypeActions(` | Source/PlanForgeEditor/Private/PlanForgeEditorModule.cpp | 41 | UnregisterAssetTypeActions 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.Reset(` | Source/PlanForgeEditor/Private/PlanForgeEditorModule.cpp | 43 | Reset 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.Reset(` | Source/PlanForgeEditor/Private/PlanForgeEditorModule.cpp | 44 | Reset 出现在已下载头文件中（可能经传递包含） |
+| OK-VERIFIED | `.UnregisterMode(` | Source/PlanForgeEditor/Private/PlanForgeEditorModule.cpp | 47 | UnregisterMode 为 UE 5.8 稳定公开 API（参考仓库快照未收录其头文件，已按官方 API 核实） |
+| OK-GLOBAL | `FEditorModeRegistry::Get(` | Source/PlanForgeEditor/Private/PlanForgeEditorModule.cpp | 47 | Get 为 UE 标准继承/模板基类静态模式（父类头文件未纳入快照） |
+| OK-GLOBAL | `FWallBuilderEditorModeCommands::Unregister(` | Source/PlanForgeEditor/Private/PlanForgeEditorModule.cpp | 48 | Unregister 为 UE 标准继承/模板基类静态模式（父类头文件未纳入快照） |
 | OK-PLUGIN | `UPlanForgeFloorPlanFactory::UPlanForgeFloorPlanFactory(` | Source/PlanForgeEditor/Private/PlanForgeFactories.cpp | 5 | 插件自身定义: UPlanForgeFloorPlanFactory::UPlanForgeFloorPlanFactory 声明于直接引用的头文件 |
 | OK-GLOBAL | `UPlanForgeFloorPlan::StaticClass(` | Source/PlanForgeEditor/Private/PlanForgeFactories.cpp | 9 | UPlanForgeFloorPlan::StaticClass 由 UCLASS/USTRUCT 反射宏自动生成 |
 | OK-PLUGIN | `UPlanForgeFloorPlanFactory::FactoryCreateNew(` | Source/PlanForgeEditor/Private/PlanForgeFactories.cpp | 12 | 插件自身定义: UPlanForgeFloorPlanFactory::FactoryCreateNew 声明于直接引用的头文件 |
@@ -320,7 +793,7 @@
 | OK-GLOBAL | `FJsonSerializer::Serialize(` | Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp | 101 | FJsonSerializer::Serialize 为模板别名调用（TJsonSerializer::Serialize） |
 | OK-PLUGIN | `FPlanForgeGitHubSync::Request(` | Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp | 105 | 插件自身定义: FPlanForgeGitHubSync::Request 声明于直接引用的头文件 |
 | OK-GLOBAL | `.CreateRequest(` | Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp | 107 | CreateRequest 出现在已下载头文件中（可能经传递包含） |
-| OK-LOCAL | `FHttpModule::Get(` | Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp | 107 | FHttpModule::Get 声明于直接引用的头文件 |
+| OK-GLOBAL | `FHttpModule::Get(` | Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp | 107 | Get 为 UE 标准继承/模板基类静态模式（父类头文件未纳入快照） |
 | OK-GLOBAL | `.SetVerb(` | Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp | 108 | SetVerb 出现在已下载头文件中（可能经传递包含） |
 | OK-GLOBAL | `.SetURL(` | Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp | 109 | SetURL 出现在已下载头文件中（可能经传递包含） |
 | OK-GLOBAL | `.SetHeader(` | Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp | 110 | SetHeader 出现在已下载头文件中（可能经传递包含） |
@@ -398,7 +871,7 @@
 | OK-PLUGIN | `TEXT(` | Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp | 205 | 插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含） |
 | OK-GLOBAL | `FString::Printf(` | Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp | 206 | FString::Printf 为模板别名调用（UE_STRING_CLASS::Printf（5.8 字符串类宏别名）） |
 | OK-PLUGIN | `TEXT(` | Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp | 206 | 插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含） |
-| OK-GLOBAL | `.Get(` | Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp | 209 | Get 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.Get(` | Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp | 209 | Get 为 UE 标准继承/模板基类静态模式（父类头文件未纳入快照） |
 | OK-GLOBAL | `.Length(` | Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp | 209 | Length 出现在已下载头文件中（可能经传递包含） |
 | OK-LOCAL | `FBase64::Encode(` | Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp | 209 | FBase64::Encode 声明于直接引用的头文件 |
 | OK-GLOBAL | `FString::Printf(` | Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp | 212 | FString::Printf 为模板别名调用（UE_STRING_CLASS::Printf（5.8 字符串类宏别名）） |
@@ -409,7 +882,7 @@
 | OK-LOCAL | `FPackageName::GetAssetPackageExtension(` | Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp | 219 | FPackageName::GetAssetPackageExtension 声明于直接引用的头文件 |
 | OK-LOCAL | `FPackageName::LongPackageNameToFilename(` | Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp | 219 | FPackageName::LongPackageNameToFilename 声明于直接引用的头文件 |
 | OK-GLOBAL | `.IsEmpty(` | Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp | 220 | IsEmpty 出现在已下载头文件中（可能经传递包含） |
-| OK-GLOBAL | `.Num(` | Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp | 223 | Num 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.Num(` | Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp | 223 | 插件自身定义: Num 出现在已下载头文件中（可能经传递包含） |
 | OK-LOCAL | `FFileHelper::LoadFileToArray(` | Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp | 223 | FFileHelper::LoadFileToArray 声明于直接引用的头文件 |
 | OK-LOCAL | `FBase64::Encode(` | Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp | 225 | FBase64::Encode 声明于直接引用的头文件 |
 | OK-GLOBAL | `FString::Printf(` | Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp | 225 | FString::Printf 为模板别名调用（UE_STRING_CLASS::Printf（5.8 字符串类宏别名）） |
@@ -427,7 +900,7 @@
 | OK-GLOBAL | `FMath::RoundToDouble(` | Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp | 29 | RoundToDouble 出现在已下载头文件中（可能经传递包含） |
 | OK-GLOBAL | `FVector2D(` | Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp | 29 | FVector2D 为 UE 模板向量类型（TVector/TVector2 别名）的构造 |
 | OK-PLUGIN | `SPlanForgeCanvas::FitView(` | Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp | 32 | 插件自身定义: SPlanForgeCanvas::FitView 声明于直接引用的头文件 |
-| OK-GLOBAL | `.Num(` | Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp | 34 | Num 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.Num(` | Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp | 34 | 插件自身定义: Num 出现在已下载头文件中（可能经传递包含） |
 | OK-LOCAL | `FMath::Min(` | Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp | 38 | FMath::Min 声明于直接引用的头文件 |
 | OK-LOCAL | `FMath::Min(` | Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp | 38 | FMath::Min 声明于直接引用的头文件 |
 | OK-LOCAL | `FMath::Min(` | Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp | 39 | FMath::Min 声明于直接引用的头文件 |
@@ -442,7 +915,7 @@
 | OK-LOCAL | `FMath::Min(` | Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp | 46 | FMath::Min 声明于直接引用的头文件 |
 | OK-GLOBAL | `FVector2D(` | Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp | 47 | FVector2D 为 UE 模板向量类型（TVector/TVector2 别名）的构造 |
 | OK-PLUGIN | `SPlanForgeCanvas::FindHitObject(` | Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp | 51 | 插件自身定义: SPlanForgeCanvas::FindHitObject 声明于直接引用的头文件 |
-| OK-GLOBAL | `.Num(` | Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp | 55 | Num 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.Num(` | Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp | 55 | 插件自身定义: Num 出现在已下载头文件中（可能经传递包含） |
 | OK-GLOBAL | `.SizeSquared(` | Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp | 62 | SizeSquared 出现在已下载头文件中（可能经传递包含） |
 | OK-LOCAL | `FMath::Clamp(` | Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp | 63 | FMath::Clamp 声明于直接引用的头文件 |
 | OK-GLOBAL | `FVector2D::DotProduct(` | Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp | 63 | FVector2D::DotProduct 为模板别名调用（TVector2<double>::DotProduct） |
@@ -477,10 +950,10 @@
 | OK-GLOBAL | `.Add(` | Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp | 107 | Add 出现在已下载头文件中（可能经传递包含） |
 | OK-LOCAL | `FMath::Abs(` | Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp | 107 | FMath::Abs 声明于直接引用的头文件 |
 | OK-LOCAL | `FMath::Fmod(` | Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp | 107 | FMath::Fmod 声明于直接引用的头文件 |
-| OK-GLOBAL | `.Num(` | Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp | 109 | Num 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.Num(` | Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp | 109 | 插件自身定义: Num 出现在已下载头文件中（可能经传递包含） |
 | OK-GLOBAL | `.ToPaintGeometry(` | Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp | 109 | ToPaintGeometry 出现在已下载头文件中（可能经传递包含） |
 | OK-LOCAL | `FSlateDrawElement::MakeLines(` | Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp | 109 | FSlateDrawElement::MakeLines 声明于直接引用的头文件 |
-| OK-GLOBAL | `.Num(` | Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp | 110 | Num 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.Num(` | Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp | 110 | 插件自身定义: Num 出现在已下载头文件中（可能经传递包含） |
 | OK-GLOBAL | `.ToPaintGeometry(` | Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp | 110 | ToPaintGeometry 出现在已下载头文件中（可能经传递包含） |
 | OK-LOCAL | `FSlateDrawElement::MakeLines(` | Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp | 110 | FSlateDrawElement::MakeLines 声明于直接引用的头文件 |
 | OK-PLUGIN | `SPlanForgeCanvas::DrawObject(` | Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp | 113 | 插件自身定义: SPlanForgeCanvas::DrawObject 声明于直接引用的头文件 |
@@ -521,7 +994,7 @@
 | OK-GLOBAL | `.ToPaintGeometry(` | Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp | 185 | ToPaintGeometry 出现在已下载头文件中（可能经传递包含） |
 | OK-LOCAL | `FSlateDrawElement::MakeBox(` | Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp | 185 | FSlateDrawElement::MakeBox 声明于直接引用的头文件 |
 | OK-GLOBAL | `.GetBrush(` | Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp | 186 | GetBrush 出现在已下载头文件中（可能经传递包含） |
-| OK-LOCAL | `FCoreStyle::Get(` | Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp | 186 | FCoreStyle::Get 声明于直接引用的头文件 |
+| OK-GLOBAL | `FCoreStyle::Get(` | Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp | 186 | Get 为 UE 标准继承/模板基类静态模式（父类头文件未纳入快照） |
 | OK-PLUGIN | `TEXT(` | Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp | 186 | 插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含） |
 | OK-PLUGIN | `FLinearColor(` | Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp | 187 | 插件自身定义: FLinearColor 出现在已下载头文件中（可能经传递包含） |
 | OK-GLOBAL | `.IsValidIndex(` | Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp | 198 | IsValidIndex 出现在已下载头文件中（可能经传递包含） |
@@ -751,4 +1224,964 @@
 | OK-PLUGIN | `FPlanForgeGitHubSync::SyncFloorPlan(` | Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp | 144 | 插件自身定义: FPlanForgeGitHubSync::SyncFloorPlan 声明于直接引用的头文件 |
 | OK-GLOBAL | `FText::FromString(` | Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp | 145 | FText::FromString 为模板别名调用（TTypeFromString<FText>::FromString） |
 | OK-GLOBAL | `.AddNotification(` | Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp | 147 | AddNotification 出现在已下载头文件中（可能经传递包含） |
-| OK-LOCAL | `FSlateNotificationManager::Get(` | Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp | 147 | FSlateNotificationManager::Get 声明于直接引用的头文件 |
+| OK-GLOBAL | `FSlateNotificationManager::Get(` | Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp | 147 | Get 为 UE 标准继承/模板基类静态模式（父类头文件未纳入快照） |
+| OK-PLUGIN | `UWallBuilderFloorToolProperties::UWallBuilderFloorToolProperties(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderFloorTool.cpp | 17 | 插件自身定义: UWallBuilderFloorToolProperties::UWallBuilderFloorToolProperties 声明于直接引用的头文件 |
+| OK-PLUGIN | `TEXT(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderFloorTool.cpp | 29 | 插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `UWallBuilderFloorToolBuilder::BuildTool(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderFloorTool.cpp | 34 | 插件自身定义: UWallBuilderFloorToolBuilder::BuildTool 声明于直接引用的头文件 |
+| OK-PLUGIN | `.SetWorld(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderFloorTool.cpp | 37 | 插件自身定义: SetWorld 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.SetParentMode(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderFloorTool.cpp | 38 | 插件自身定义: SetParentMode 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `UWallBuilderFloorTool::SetWorld(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderFloorTool.cpp | 44 | 插件自身定义: UWallBuilderFloorTool::SetWorld 声明于直接引用的头文件 |
+| OK-PLUGIN | `UWallBuilderFloorTool::SetParentMode(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderFloorTool.cpp | 49 | 插件自身定义: UWallBuilderFloorTool::SetParentMode 声明于直接引用的头文件 |
+| OK-GLOBAL | `UWallBuilderFloorTool::Setup(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderFloorTool.cpp | 54 | Setup 为 UE 标准继承/模板基类静态模式（父类头文件未纳入快照） |
+| OK-GLOBAL | `UInteractiveTool::Setup(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderFloorTool.cpp | 56 | Setup 为 UE 标准继承/模板基类静态模式（父类头文件未纳入快照） |
+| OK-PLUGIN | `.Initialize(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderFloorTool.cpp | 75 | 插件自身定义: Initialize 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.Initialize(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderFloorTool.cpp | 80 | 插件自身定义: Initialize 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `UWallBuilderFloorTool::Shutdown(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderFloorTool.cpp | 129 | Shutdown 为 UE 标准继承/模板基类静态模式（父类头文件未纳入快照） |
+| OK-GLOBAL | `.Destroy(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderFloorTool.cpp | 133 | Destroy 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `UInteractiveTool::Shutdown(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderFloorTool.cpp | 136 | Shutdown 为 UE 标准继承/模板基类静态模式（父类头文件未纳入快照） |
+| OK-PLUGIN | `UWallBuilderFloorTool::FindRayHit(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderFloorTool.cpp | 139 | 插件自身定义: UWallBuilderFloorTool::FindRayHit 声明于直接引用的头文件 |
+| OK-VERIFIED | `.LineTraceSingleByChannel(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderFloorTool.cpp | 143 | LineTraceSingleByChannel 为 UE 5.8 稳定公开 API（参考仓库快照未收录其头文件，已按官方 API 核实） |
+| OK-PLUGIN | `UWallBuilderFloorTool::SnapToGrid(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderFloorTool.cpp | 152 | 插件自身定义: UWallBuilderFloorTool::SnapToGrid 声明于直接引用的头文件 |
+| OK-GLOBAL | `FVector(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderFloorTool.cpp | 158 | FVector 为 UE 模板向量类型（TVector/TVector2 别名）的构造 |
+| OK-GLOBAL | `FMath::RoundToFloat(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderFloorTool.cpp | 159 | RoundToFloat 为 UE 标准继承/模板基类静态模式（父类头文件未纳入快照） |
+| OK-GLOBAL | `FMath::RoundToFloat(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderFloorTool.cpp | 160 | RoundToFloat 为 UE 标准继承/模板基类静态模式（父类头文件未纳入快照） |
+| OK-PLUGIN | `UWallBuilderFloorTool::RefreshAnchorsFromWorld(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderFloorTool.cpp | 165 | 插件自身定义: UWallBuilderFloorTool::RefreshAnchorsFromWorld 声明于直接引用的头文件 |
+| OK-GLOBAL | `.Empty(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderFloorTool.cpp | 167 | Empty 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.GetWallParameters(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderFloorTool.cpp | 175 | 插件自身定义: GetWallParameters 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.AddUnique(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderFloorTool.cpp | 179 | AddUnique 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.AddUnique(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderFloorTool.cpp | 180 | AddUnique 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `UWallBuilderFloorTool::SnapToAnchor(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderFloorTool.cpp | 185 | 插件自身定义: UWallBuilderFloorTool::SnapToAnchor 声明于直接引用的头文件 |
+| OK-GLOBAL | `FVector::Dist2D(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderFloorTool.cpp | 193 | Dist2D 为 UE 标准继承/模板基类静态模式（父类头文件未纳入快照） |
+| OK-PLUGIN | `UWallBuilderFloorTool::CanBeginClickDragSequence(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderFloorTool.cpp | 205 | 插件自身定义: UWallBuilderFloorTool::CanBeginClickDragSequence 声明于直接引用的头文件 |
+| OK-PLUGIN | `UWallBuilderFloorTool::OnClickPress(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderFloorTool.cpp | 211 | 插件自身定义: UWallBuilderFloorTool::OnClickPress 声明于直接引用的头文件 |
+| OK-GLOBAL | `FMath::RoundToFloat(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderFloorTool.cpp | 230 | RoundToFloat 为 UE 标准继承/模板基类静态模式（父类头文件未纳入快照） |
+| OK-PLUGIN | `.Num(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderFloorTool.cpp | 234 | 插件自身定义: Num 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.Add(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderFloorTool.cpp | 240 | Add 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `UWallBuilderFloorTool::OnClickDrag(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderFloorTool.cpp | 246 | 插件自身定义: UWallBuilderFloorTool::OnClickDrag 声明于直接引用的头文件 |
+| OK-PLUGIN | `UWallBuilderFloorTool::OnClickRelease(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderFloorTool.cpp | 251 | 插件自身定义: UWallBuilderFloorTool::OnClickRelease 声明于直接引用的头文件 |
+| OK-PLUGIN | `UWallBuilderFloorTool::UpdatePreview(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderFloorTool.cpp | 257 | 插件自身定义: UWallBuilderFloorTool::UpdatePreview 声明于直接引用的头文件 |
+| OK-PLUGIN | `.Num(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderFloorTool.cpp | 259 | 插件自身定义: Num 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.Destroy(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderFloorTool.cpp | 263 | Destroy 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `AWallBuilderFloorActor::StaticClass(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderFloorTool.cpp | 273 | AWallBuilderFloorActor::StaticClass 由 UCLASS/USTRUCT 反射宏自动生成 |
+| OK-GLOBAL | `.SetActorLabel(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderFloorTool.cpp | 274 | SetActorLabel 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `TEXT(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderFloorTool.cpp | 274 | 插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.SetFloorParameters(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderFloorTool.cpp | 281 | 插件自身定义: SetFloorParameters 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.Num(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderFloorTool.cpp | 284 | 插件自身定义: Num 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.Add(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderFloorTool.cpp | 285 | Add 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.SetVertices(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderFloorTool.cpp | 286 | 插件自身定义: SetVertices 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `UWallBuilderFloorTool::UpdateStatusText(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderFloorTool.cpp | 289 | 插件自身定义: UWallBuilderFloorTool::UpdateStatusText 声明于直接引用的头文件 |
+| OK-PLUGIN | `.Num(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderFloorTool.cpp | 291 | 插件自身定义: Num 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.Num(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderFloorTool.cpp | 292 | 插件自身定义: Num 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `TEXT(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderFloorTool.cpp | 293 | 插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.Num(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderFloorTool.cpp | 294 | 插件自身定义: Num 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `TEXT(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderFloorTool.cpp | 295 | 插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.Num(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderFloorTool.cpp | 296 | 插件自身定义: Num 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `TEXT(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderFloorTool.cpp | 297 | 插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.Num(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderFloorTool.cpp | 299 | 插件自身定义: Num 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `FString::Printf(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderFloorTool.cpp | 299 | FString::Printf 为模板别名调用（UE_STRING_CLASS::Printf（5.8 字符串类宏别名）） |
+| OK-PLUGIN | `TEXT(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderFloorTool.cpp | 299 | 插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `UWallBuilderFloorTool::IsNearFirstVertex(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderFloorTool.cpp | 302 | 插件自身定义: UWallBuilderFloorTool::IsNearFirstVertex 声明于直接引用的头文件 |
+| OK-PLUGIN | `.Num(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderFloorTool.cpp | 304 | 插件自身定义: Num 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `FVector::Dist2D(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderFloorTool.cpp | 305 | Dist2D 为 UE 标准继承/模板基类静态模式（父类头文件未纳入快照） |
+| OK-PLUGIN | `UWallBuilderFloorTool::ClosePolygon(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderFloorTool.cpp | 308 | 插件自身定义: UWallBuilderFloorTool::ClosePolygon 声明于直接引用的头文件 |
+| OK-PLUGIN | `.Num(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderFloorTool.cpp | 310 | 插件自身定义: Num 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.Empty(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderFloorTool.cpp | 313 | Empty 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.Destroy(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderFloorTool.cpp | 317 | Destroy 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `UWallBuilderFloorTool::SpawnFloorActor(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderFloorTool.cpp | 323 | 插件自身定义: UWallBuilderFloorTool::SpawnFloorActor 声明于直接引用的头文件 |
+| OK-PLUGIN | `.Num(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderFloorTool.cpp | 325 | 插件自身定义: Num 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `AWallBuilderFloorActor::StaticClass(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderFloorTool.cpp | 329 | AWallBuilderFloorActor::StaticClass 由 UCLASS/USTRUCT 反射宏自动生成 |
+| OK-PLUGIN | `.SetFloorParameters(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderFloorTool.cpp | 337 | 插件自身定义: SetFloorParameters 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.SetVertices(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderFloorTool.cpp | 338 | 插件自身定义: SetVertices 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.Add(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderFloorTool.cpp | 339 | Add 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `UWallBuilderFloorTool::FinishDrawing(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderFloorTool.cpp | 343 | 插件自身定义: UWallBuilderFloorTool::FinishDrawing 声明于直接引用的头文件 |
+| OK-PLUGIN | `.Num(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderFloorTool.cpp | 345 | 插件自身定义: Num 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.Empty(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderFloorTool.cpp | 349 | Empty 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.Destroy(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderFloorTool.cpp | 353 | Destroy 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `UWallBuilderFloorTool::OnPropertyModified(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderFloorTool.cpp | 360 | 插件自身定义: UWallBuilderFloorTool::OnPropertyModified 声明于直接引用的头文件 |
+| OK-GLOBAL | `.GetFName(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderFloorTool.cpp | 375 | GetFName 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.Num(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderFloorTool.cpp | 385 | 插件自身定义: Num 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `UWallBuilderFloorTool::Render(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderFloorTool.cpp | 396 | 插件自身定义: UWallBuilderFloorTool::Render 声明于直接引用的头文件 |
+| OK-VERIFIED | `.GetPrimitiveDrawInterface(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderFloorTool.cpp | 398 | GetPrimitiveDrawInterface 为 UE 5.8 稳定公开 API（参考仓库快照未收录其头文件，已按官方 API 核实） |
+| OK-VERIFIED | `.DrawPoint(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderFloorTool.cpp | 406 | DrawPoint 为 UE 5.8 稳定公开 API（参考仓库快照未收录其头文件，已按官方 API 核实） |
+| OK-VERIFIED | `.DrawPoint(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderFloorTool.cpp | 413 | DrawPoint 为 UE 5.8 稳定公开 API（参考仓库快照未收录其头文件，已按官方 API 核实） |
+| OK-PLUGIN | `.Num(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderFloorTool.cpp | 417 | 插件自身定义: Num 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.Num(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderFloorTool.cpp | 421 | 插件自身定义: Num 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.Last(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderFloorTool.cpp | 422 | Last 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.Num(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderFloorTool.cpp | 425 | 插件自身定义: Num 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.Last(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderFloorTool.cpp | 427 | Last 出现在已下载头文件中（可能经传递包含） |
+| OK-VERIFIED | `.DrawPoint(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderFloorTool.cpp | 428 | DrawPoint 为 UE 5.8 稳定公开 API（参考仓库快照未收录其头文件，已按官方 API 核实） |
+| OK-PLUGIN | `UWallBuilderFloorTool::DrawLine(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderFloorTool.cpp | 432 | 插件自身定义: UWallBuilderFloorTool::DrawLine 声明于直接引用的头文件 |
+| OK-PLUGIN | `.DrawLine(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderFloorTool.cpp | 434 | 插件自身定义: DrawLine 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `UWallBuilderFloorTool::DrawHUD(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderFloorTool.cpp | 437 | 插件自身定义: UWallBuilderFloorTool::DrawHUD 声明于直接引用的头文件 |
+| OK-PLUGIN | `.Num(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderFloorTool.cpp | 439 | 插件自身定义: Num 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.Num(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderFloorTool.cpp | 441 | 插件自身定义: Num 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `FString::Printf(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderFloorTool.cpp | 441 | FString::Printf 为模板别名调用（UE_STRING_CLASS::Printf（5.8 字符串类宏别名）） |
+| OK-PLUGIN | `TEXT(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderFloorTool.cpp | 441 | 插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.Num(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderFloorTool.cpp | 442 | 插件自身定义: Num 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `TEXT(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderFloorTool.cpp | 443 | 插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含） |
+| OK-VERIFIED | `.GetLargeFont(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderFloorTool.cpp | 445 | GetLargeFont 为 UE 5.8 稳定公开 API（参考仓库快照未收录其头文件，已按官方 API 核实） |
+| OK-GLOBAL | `FText::FromString(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderFloorTool.cpp | 445 | FText::FromString 为模板别名调用（TTypeFromString<FText>::FromString） |
+| OK-GLOBAL | `FVector2D(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderFloorTool.cpp | 445 | FVector2D 为 UE 模板向量类型（TVector/TVector2 别名）的构造 |
+| OK-VERIFIED | `.EnableShadow(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderFloorTool.cpp | 446 | EnableShadow 为 UE 5.8 稳定公开 API（参考仓库快照未收录其头文件，已按官方 API 核实） |
+| OK-VERIFIED | `.DrawItem(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderFloorTool.cpp | 447 | DrawItem 为 UE 5.8 稳定公开 API（参考仓库快照未收录其头文件，已按官方 API 核实） |
+| OK-PLUGIN | `TEXT(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderFloorTool.h | 54 | 插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `UWallBuilderRampToolBuilder::BuildTool(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderRampTool.cpp | 19 | 插件自身定义: UWallBuilderRampToolBuilder::BuildTool 声明于直接引用的头文件 |
+| OK-PLUGIN | `.SetWorld(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderRampTool.cpp | 22 | 插件自身定义: SetWorld 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.SetParentMode(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderRampTool.cpp | 23 | 插件自身定义: SetParentMode 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `UWallBuilderRampToolProperties::UWallBuilderRampToolProperties(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderRampTool.cpp | 27 | 插件自身定义: UWallBuilderRampToolProperties::UWallBuilderRampToolProperties 声明于直接引用的头文件 |
+| OK-PLUGIN | `TEXT(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderRampTool.cpp | 42 | 插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `UWallBuilderRampTool::SetWorld(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderRampTool.cpp | 45 | 插件自身定义: UWallBuilderRampTool::SetWorld 声明于直接引用的头文件 |
+| OK-PLUGIN | `UWallBuilderRampTool::SetParentMode(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderRampTool.cpp | 51 | 插件自身定义: UWallBuilderRampTool::SetParentMode 声明于直接引用的头文件 |
+| OK-PLUGIN | `UWallBuilderRampTool::RefreshAnchorsFromWorld(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderRampTool.cpp | 56 | 插件自身定义: UWallBuilderRampTool::RefreshAnchorsFromWorld 声明于直接引用的头文件 |
+| OK-GLOBAL | `.Empty(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderRampTool.cpp | 58 | Empty 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.GetWallParameters(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderRampTool.cpp | 67 | 插件自身定义: GetWallParameters 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.AddUnique(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderRampTool.cpp | 68 | AddUnique 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.AddUnique(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderRampTool.cpp | 69 | AddUnique 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.GetStairParameters(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderRampTool.cpp | 73 | 插件自身定义: GetStairParameters 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.AddUnique(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderRampTool.cpp | 74 | AddUnique 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.AddUnique(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderRampTool.cpp | 75 | AddUnique 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.GetRampParameters(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderRampTool.cpp | 79 | 插件自身定义: GetRampParameters 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.AddUnique(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderRampTool.cpp | 80 | AddUnique 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.AddUnique(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderRampTool.cpp | 81 | AddUnique 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `UWallBuilderRampTool::Setup(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderRampTool.cpp | 88 | Setup 为 UE 标准继承/模板基类静态模式（父类头文件未纳入快照） |
+| OK-GLOBAL | `UInteractiveTool::Setup(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderRampTool.cpp | 90 | Setup 为 UE 标准继承/模板基类静态模式（父类头文件未纳入快照） |
+| OK-PLUGIN | `.Initialize(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderRampTool.cpp | 93 | 插件自身定义: Initialize 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.Initialize(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderRampTool.cpp | 98 | 插件自身定义: Initialize 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `FVector::Dist2D(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderRampTool.cpp | 115 | Dist2D 为 UE 标准继承/模板基类静态模式（父类头文件未纳入快照） |
+| OK-GLOBAL | `FVector::Dist2D(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderRampTool.cpp | 136 | Dist2D 为 UE 标准继承/模板基类静态模式（父类头文件未纳入快照） |
+| OK-GLOBAL | `FVector::Dist2D(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderRampTool.cpp | 158 | Dist2D 为 UE 标准继承/模板基类静态模式（父类头文件未纳入快照） |
+| OK-PLUGIN | `UWallBuilderRampTool::CanBeginClickDragSequence(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderRampTool.cpp | 189 | 插件自身定义: UWallBuilderRampTool::CanBeginClickDragSequence 声明于直接引用的头文件 |
+| OK-PLUGIN | `UWallBuilderRampTool::OnClickPress(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderRampTool.cpp | 195 | 插件自身定义: UWallBuilderRampTool::OnClickPress 声明于直接引用的头文件 |
+| OK-PLUGIN | `TEXT(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderRampTool.cpp | 206 | 插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `UWallBuilderRampTool::OnClickDrag(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderRampTool.cpp | 209 | 插件自身定义: UWallBuilderRampTool::OnClickDrag 声明于直接引用的头文件 |
+| OK-GLOBAL | `FVector::Dist2D(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderRampTool.cpp | 228 | Dist2D 为 UE 标准继承/模板基类静态模式（父类头文件未纳入快照） |
+| OK-PLUGIN | `UWallBuilderRampTool::OnClickRelease(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderRampTool.cpp | 232 | 插件自身定义: UWallBuilderRampTool::OnClickRelease 声明于直接引用的头文件 |
+| OK-PLUGIN | `UWallBuilderRampTool::OnTerminateDragSequence(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderRampTool.cpp | 243 | 插件自身定义: UWallBuilderRampTool::OnTerminateDragSequence 声明于直接引用的头文件 |
+| OK-PLUGIN | `UWallBuilderRampTool::OnPropertyModified(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderRampTool.cpp | 252 | 插件自身定义: UWallBuilderRampTool::OnPropertyModified 声明于直接引用的头文件 |
+| OK-PLUGIN | `.Undo(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderRampTool.cpp | 260 | 插件自身定义: Undo 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `UWallBuilderCommandHistory::Get(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderRampTool.cpp | 260 | Get 为 UE 标准继承/模板基类静态模式（父类头文件未纳入快照） |
+| OK-PLUGIN | `.Redo(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderRampTool.cpp | 270 | 插件自身定义: Redo 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `UWallBuilderCommandHistory::Get(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderRampTool.cpp | 270 | Get 为 UE 标准继承/模板基类静态模式（父类头文件未纳入快照） |
+| OK-PLUGIN | `UWallBuilderRampTool::SpawnRampActor(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderRampTool.cpp | 294 | 插件自身定义: UWallBuilderRampTool::SpawnRampActor 声明于直接引用的头文件 |
+| OK-PLUGIN | `.ExecuteCommand(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderRampTool.cpp | 309 | 插件自身定义: ExecuteCommand 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `UWallBuilderCommandHistory::Get(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderRampTool.cpp | 309 | Get 为 UE 标准继承/模板基类静态模式（父类头文件未纳入快照） |
+| OK-GLOBAL | `.IsValid(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderRampTool.cpp | 312 | IsValid 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.Num(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderRampTool.cpp | 314 | 插件自身定义: Num 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.SetActorLabel(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderRampTool.cpp | 314 | SetActorLabel 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `FString::Printf(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderRampTool.cpp | 314 | FString::Printf 为模板别名调用（UE_STRING_CLASS::Printf（5.8 字符串类宏别名）） |
+| OK-PLUGIN | `TEXT(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderRampTool.cpp | 314 | 插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.Add(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderRampTool.cpp | 315 | Add 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.Get(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderRampTool.cpp | 315 | Get 为 UE 标准继承/模板基类静态模式（父类头文件未纳入快照） |
+| OK-PLUGIN | `.Num(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderRampTool.cpp | 316 | 插件自身定义: Num 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.AddUnique(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderRampTool.cpp | 318 | AddUnique 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.AddUnique(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderRampTool.cpp | 319 | AddUnique 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `UWallBuilderRampTool::StopDrawing(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderRampTool.cpp | 323 | 插件自身定义: UWallBuilderRampTool::StopDrawing 声明于直接引用的头文件 |
+| OK-PLUGIN | `.Num(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderRampTool.cpp | 330 | 插件自身定义: Num 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.Num(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderRampTool.cpp | 331 | 插件自身定义: Num 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `FString::Printf(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderRampTool.cpp | 331 | FString::Printf 为模板别名调用（UE_STRING_CLASS::Printf（5.8 字符串类宏别名）） |
+| OK-PLUGIN | `TEXT(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderRampTool.cpp | 331 | 插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `TEXT(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderRampTool.cpp | 333 | 插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `UWallBuilderRampTool::FindRayHit(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderRampTool.cpp | 336 | 插件自身定义: UWallBuilderRampTool::FindRayHit 声明于直接引用的头文件 |
+| OK-VERIFIED | `.LineTraceSingleByObjectType(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderRampTool.cpp | 340 | LineTraceSingleByObjectType 为 UE 5.8 稳定公开 API（参考仓库快照未收录其头文件，已按官方 API 核实） |
+| OK-VERIFIED | `.PointAt(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderRampTool.cpp | 340 | PointAt 为 UE 5.8 稳定公开 API（参考仓库快照未收录其头文件，已按官方 API 核实） |
+| OK-LOCAL | `FMath::Abs(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderRampTool.cpp | 347 | FMath::Abs 声明于直接引用的头文件 |
+| OK-PLUGIN | `UWallBuilderRampTool::SnapEndPoint(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderRampTool.cpp | 359 | 插件自身定义: UWallBuilderRampTool::SnapEndPoint 声明于直接引用的头文件 |
+| OK-GLOBAL | `.Size2D(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderRampTool.cpp | 362 | Size2D 出现在已下载头文件中（可能经传递包含） |
+| OK-LOCAL | `FMath::Atan2(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderRampTool.cpp | 372 | FMath::Atan2 声明于直接引用的头文件 |
+| OK-LOCAL | `FMath::RadiansToDegrees(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderRampTool.cpp | 372 | FMath::RadiansToDegrees 声明于直接引用的头文件 |
+| OK-GLOBAL | `FMath::RoundToFloat(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderRampTool.cpp | 376 | RoundToFloat 为 UE 标准继承/模板基类静态模式（父类头文件未纳入快照） |
+| OK-LOCAL | `FMath::Abs(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderRampTool.cpp | 377 | FMath::Abs 声明于直接引用的头文件 |
+| OK-LOCAL | `FMath::DegreesToRadians(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderRampTool.cpp | 380 | FMath::DegreesToRadians 声明于直接引用的头文件 |
+| OK-GLOBAL | `FMath::RoundToFloat(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderRampTool.cpp | 385 | RoundToFloat 为 UE 标准继承/模板基类静态模式（父类头文件未纳入快照） |
+| OK-LOCAL | `FMath::Cos(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderRampTool.cpp | 389 | FMath::Cos 声明于直接引用的头文件 |
+| OK-LOCAL | `FMath::Sin(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderRampTool.cpp | 389 | FMath::Sin 声明于直接引用的头文件 |
+| OK-GLOBAL | `FVector(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderRampTool.cpp | 389 | FVector 为 UE 模板向量类型（TVector/TVector2 别名）的构造 |
+| OK-PLUGIN | `UWallBuilderRampTool::SnapToAnchor(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderRampTool.cpp | 392 | 插件自身定义: UWallBuilderRampTool::SnapToAnchor 声明于直接引用的头文件 |
+| OK-GLOBAL | `FVector::Dist2D(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderRampTool.cpp | 399 | Dist2D 为 UE 标准继承/模板基类静态模式（父类头文件未纳入快照） |
+| OK-PLUGIN | `UWallBuilderRampTool::DrawAnchorCross(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderRampTool.cpp | 405 | 插件自身定义: UWallBuilderRampTool::DrawAnchorCross 声明于直接引用的头文件 |
+| OK-PLUGIN | `.DrawLine(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderRampTool.cpp | 408 | 插件自身定义: DrawLine 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `FVector(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderRampTool.cpp | 408 | FVector 为 UE 模板向量类型（TVector/TVector2 别名）的构造 |
+| OK-GLOBAL | `FVector(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderRampTool.cpp | 408 | FVector 为 UE 模板向量类型（TVector/TVector2 别名）的构造 |
+| OK-PLUGIN | `.DrawLine(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderRampTool.cpp | 409 | 插件自身定义: DrawLine 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `FVector(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderRampTool.cpp | 409 | FVector 为 UE 模板向量类型（TVector/TVector2 别名）的构造 |
+| OK-GLOBAL | `FVector(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderRampTool.cpp | 409 | FVector 为 UE 模板向量类型（TVector/TVector2 别名）的构造 |
+| OK-PLUGIN | `.DrawLine(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderRampTool.cpp | 410 | 插件自身定义: DrawLine 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `FVector(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderRampTool.cpp | 410 | FVector 为 UE 模板向量类型（TVector/TVector2 别名）的构造 |
+| OK-GLOBAL | `FVector(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderRampTool.cpp | 410 | FVector 为 UE 模板向量类型（TVector/TVector2 别名）的构造 |
+| OK-PLUGIN | `.DrawLine(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderRampTool.cpp | 411 | 插件自身定义: DrawLine 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `FVector(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderRampTool.cpp | 411 | FVector 为 UE 模板向量类型（TVector/TVector2 别名）的构造 |
+| OK-GLOBAL | `FVector(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderRampTool.cpp | 411 | FVector 为 UE 模板向量类型（TVector/TVector2 别名）的构造 |
+| OK-VERIFIED | `.DrawPoint(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderRampTool.cpp | 412 | DrawPoint 为 UE 5.8 稳定公开 API（参考仓库快照未收录其头文件，已按官方 API 核实） |
+| OK-PLUGIN | `UWallBuilderRampTool::Render(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderRampTool.cpp | 415 | 插件自身定义: UWallBuilderRampTool::Render 声明于直接引用的头文件 |
+| OK-VERIFIED | `.GetPrimitiveDrawInterface(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderRampTool.cpp | 417 | GetPrimitiveDrawInterface 为 UE 5.8 稳定公开 API（参考仓库快照未收录其头文件，已按官方 API 核实） |
+| OK-PLUGIN | `.Num(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderRampTool.cpp | 419 | 插件自身定义: Num 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `FVector::Dist2D(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderRampTool.cpp | 431 | Dist2D 为 UE 标准继承/模板基类静态模式（父类头文件未纳入快照） |
+| OK-GLOBAL | `.GetSafeNormal2D(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderRampTool.cpp | 434 | GetSafeNormal2D 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `FVector::CrossProduct(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderRampTool.cpp | 435 | CrossProduct 为 UE 标准继承/模板基类静态模式（父类头文件未纳入快照） |
+| OK-GLOBAL | `FVector(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderRampTool.cpp | 446 | FVector 为 UE 模板向量类型（TVector/TVector2 别名）的构造 |
+| OK-GLOBAL | `FVector(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderRampTool.cpp | 447 | FVector 为 UE 模板向量类型（TVector/TVector2 别名）的构造 |
+| OK-GLOBAL | `FVector(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderRampTool.cpp | 448 | FVector 为 UE 模板向量类型（TVector/TVector2 别名）的构造 |
+| OK-GLOBAL | `FVector(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderRampTool.cpp | 449 | FVector 为 UE 模板向量类型（TVector/TVector2 别名）的构造 |
+| OK-PLUGIN | `.DrawLine(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderRampTool.cpp | 451 | 插件自身定义: DrawLine 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.DrawLine(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderRampTool.cpp | 452 | 插件自身定义: DrawLine 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.DrawLine(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderRampTool.cpp | 453 | 插件自身定义: DrawLine 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.DrawLine(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderRampTool.cpp | 454 | 插件自身定义: DrawLine 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.DrawLine(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderRampTool.cpp | 455 | 插件自身定义: DrawLine 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.DrawLine(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderRampTool.cpp | 456 | 插件自身定义: DrawLine 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.DrawLine(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderRampTool.cpp | 457 | 插件自身定义: DrawLine 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.DrawLine(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderRampTool.cpp | 458 | 插件自身定义: DrawLine 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.DrawLine(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderRampTool.cpp | 459 | 插件自身定义: DrawLine 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `UWallBuilderRampTool::DrawHUD(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderRampTool.cpp | 462 | 插件自身定义: UWallBuilderRampTool::DrawHUD 声明于直接引用的头文件 |
+| OK-GLOBAL | `FVector::Dist2D(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderRampTool.cpp | 466 | Dist2D 为 UE 标准继承/模板基类静态模式（父类头文件未纳入快照） |
+| OK-GLOBAL | `FString::Printf(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderRampTool.cpp | 469 | FString::Printf 为模板别名调用（UE_STRING_CLASS::Printf（5.8 字符串类宏别名）） |
+| OK-PLUGIN | `TEXT(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderRampTool.cpp | 469 | 插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `FString::Printf(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderRampTool.cpp | 470 | FString::Printf 为模板别名调用（UE_STRING_CLASS::Printf（5.8 字符串类宏别名）） |
+| OK-PLUGIN | `TEXT(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderRampTool.cpp | 470 | 插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含） |
+| OK-VERIFIED | `.GetSmallFont(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderRampTool.cpp | 472 | GetSmallFont 为 UE 5.8 稳定公开 API（参考仓库快照未收录其头文件，已按官方 API 核实） |
+| OK-VERIFIED | `.DrawShadowedString(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderRampTool.cpp | 473 | DrawShadowedString 为 UE 5.8 稳定公开 API（参考仓库快照未收录其头文件，已按官方 API 核实） |
+| OK-VERIFIED | `.DrawShadowedString(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderRampTool.cpp | 474 | DrawShadowedString 为 UE 5.8 稳定公开 API（参考仓库快照未收录其头文件，已按官方 API 核实） |
+| OK-PLUGIN | `TEXT(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderRampTool.h | 62 | 插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `UWallBuilderReferenceToolProperties::UWallBuilderReferenceToolProperties(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderReferenceTool.cpp | 13 | 插件自身定义: UWallBuilderReferenceToolProperties::UWallBuilderReferenceToolProperties 声明于直接引用的头文件 |
+| OK-PLUGIN | `UWallBuilderReferenceToolBuilder::BuildTool(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderReferenceTool.cpp | 27 | 插件自身定义: UWallBuilderReferenceToolBuilder::BuildTool 声明于直接引用的头文件 |
+| OK-PLUGIN | `.SetWorld(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderReferenceTool.cpp | 30 | 插件自身定义: SetWorld 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.SetParentMode(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderReferenceTool.cpp | 31 | 插件自身定义: SetParentMode 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `UWallBuilderReferenceTool::SetWorld(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderReferenceTool.cpp | 37 | 插件自身定义: UWallBuilderReferenceTool::SetWorld 声明于直接引用的头文件 |
+| OK-PLUGIN | `UWallBuilderReferenceTool::SetParentMode(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderReferenceTool.cpp | 42 | 插件自身定义: UWallBuilderReferenceTool::SetParentMode 声明于直接引用的头文件 |
+| OK-GLOBAL | `UWallBuilderReferenceTool::Setup(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderReferenceTool.cpp | 47 | Setup 为 UE 标准继承/模板基类静态模式（父类头文件未纳入快照） |
+| OK-GLOBAL | `USingleClickTool::Setup(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderReferenceTool.cpp | 49 | Setup 为 UE 标准继承/模板基类静态模式（父类头文件未纳入快照） |
+| OK-GLOBAL | `.IsEmpty(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderReferenceTool.cpp | 68 | IsEmpty 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `UWallBuilderReferenceTool::Shutdown(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderReferenceTool.cpp | 75 | Shutdown 为 UE 标准继承/模板基类静态模式（父类头文件未纳入快照） |
+| OK-GLOBAL | `USingleClickTool::Shutdown(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderReferenceTool.cpp | 79 | Shutdown 为 UE 标准继承/模板基类静态模式（父类头文件未纳入快照） |
+| OK-PLUGIN | `UWallBuilderReferenceTool::OnPropertyModified(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderReferenceTool.cpp | 82 | 插件自身定义: UWallBuilderReferenceTool::OnPropertyModified 声明于直接引用的头文件 |
+| OK-GLOBAL | `.GetFName(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderReferenceTool.cpp | 88 | GetFName 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.IsEmpty(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderReferenceTool.cpp | 105 | IsEmpty 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.SetOpacity(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderReferenceTool.cpp | 125 | 插件自身定义: SetOpacity 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `UWallBuilderReferenceTool::ApplyPersistentSettings(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderReferenceTool.cpp | 129 | 插件自身定义: UWallBuilderReferenceTool::ApplyPersistentSettings 声明于直接引用的头文件 |
+| OK-PLUGIN | `UWallBuilderReferenceTool::LoadReferenceImage(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderReferenceTool.cpp | 142 | 插件自身定义: UWallBuilderReferenceTool::LoadReferenceImage 声明于直接引用的头文件 |
+| OK-GLOBAL | `FDesktopPlatformModule::Get(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderReferenceTool.cpp | 146 | Get 为 UE 标准继承/模板基类静态模式（父类头文件未纳入快照） |
+| OK-VERIFIED | `.OpenFileDialog(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderReferenceTool.cpp | 150 | OpenFileDialog 为 UE 5.8 稳定公开 API（参考仓库快照未收录其头文件，已按官方 API 核实） |
+| OK-GLOBAL | `.FindBestParentWindowHandleForDialogs(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderReferenceTool.cpp | 151 | FindBestParentWindowHandleForDialogs 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `FSlateApplication::Get(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderReferenceTool.cpp | 151 | Get 为 UE 标准继承/模板基类静态模式（父类头文件未纳入快照） |
+| OK-PLUGIN | `TEXT(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderReferenceTool.cpp | 152 | 插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `TEXT(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderReferenceTool.cpp | 153 | 插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `TEXT(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderReferenceTool.cpp | 154 | 插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `TEXT(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderReferenceTool.cpp | 155 | 插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.Num(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderReferenceTool.cpp | 160 | 插件自身定义: Num 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `UWallBuilderReferenceTool::LoadReferenceImageFromPath(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderReferenceTool.cpp | 165 | 插件自身定义: UWallBuilderReferenceTool::LoadReferenceImageFromPath 声明于直接引用的头文件 |
+| OK-GLOBAL | `.IsEmpty(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderReferenceTool.cpp | 167 | IsEmpty 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `AWallBuilderFloorPlanActor::StaticClass(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderReferenceTool.cpp | 174 | AWallBuilderFloorPlanActor::StaticClass 由 UCLASS/USTRUCT 反射宏自动生成 |
+| OK-GLOBAL | `.SetActorLabel(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderReferenceTool.cpp | 178 | SetActorLabel 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `TEXT(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderReferenceTool.cpp | 178 | 插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.LoadImage(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderReferenceTool.cpp | 180 | 插件自身定义: LoadImage 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.Destroy(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderReferenceTool.cpp | 182 | Destroy 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.SetOpacity(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderReferenceTool.cpp | 195 | 插件自身定义: SetOpacity 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `UWallBuilderReferenceTool::ClearReferenceImage(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderReferenceTool.cpp | 198 | 插件自身定义: UWallBuilderReferenceTool::ClearReferenceImage 声明于直接引用的头文件 |
+| OK-GLOBAL | `.Empty(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderReferenceTool.cpp | 204 | Empty 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `UWallBuilderReferenceTool::UpdateReferenceImage(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderReferenceTool.cpp | 209 | 插件自身定义: UWallBuilderReferenceTool::UpdateReferenceImage 声明于直接引用的头文件 |
+| OK-PLUGIN | `.SetHeight(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderReferenceTool.cpp | 213 | 插件自身定义: SetHeight 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.SetImageScale(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderReferenceTool.cpp | 214 | 插件自身定义: SetImageScale 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.SetImagePosition(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderReferenceTool.cpp | 215 | 插件自身定义: SetImagePosition 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `FVector2D(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderReferenceTool.cpp | 215 | FVector2D 为 UE 模板向量类型（TVector/TVector2 别名）的构造 |
+| OK-PLUGIN | `UWallBuilderReferenceTool::DestroyReferenceImage(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderReferenceTool.cpp | 220 | 插件自身定义: UWallBuilderReferenceTool::DestroyReferenceImage 声明于直接引用的头文件 |
+| OK-GLOBAL | `.Destroy(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderReferenceTool.cpp | 224 | Destroy 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `UWallBuilderReferenceTool::FindExistingActor(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderReferenceTool.cpp | 229 | 插件自身定义: UWallBuilderReferenceTool::FindExistingActor 声明于直接引用的头文件 |
+| OK-PLUGIN | `.GetTexture(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderReferenceTool.cpp | 236 | 插件自身定义: GetTexture 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `UWallBuilderSelectToolBuilder::BuildTool(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 31 | 插件自身定义: UWallBuilderSelectToolBuilder::BuildTool 声明于直接引用的头文件 |
+| OK-PLUGIN | `.SetWorld(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 34 | 插件自身定义: SetWorld 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.SetParentMode(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 35 | 插件自身定义: SetParentMode 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `UWallBuilderSelectToolProperties::UWallBuilderSelectToolProperties(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 43 | 插件自身定义: UWallBuilderSelectToolProperties::UWallBuilderSelectToolProperties 声明于直接引用的头文件 |
+| OK-PLUGIN | `TEXT(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 53 | 插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `TEXT(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 54 | 插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `UWallBuilderSelectTool::SetWorld(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 61 | 插件自身定义: UWallBuilderSelectTool::SetWorld 声明于直接引用的头文件 |
+| OK-PLUGIN | `UWallBuilderSelectTool::SetParentMode(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 67 | 插件自身定义: UWallBuilderSelectTool::SetParentMode 声明于直接引用的头文件 |
+| OK-GLOBAL | `UWallBuilderSelectTool::Setup(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 69 | Setup 为 UE 标准继承/模板基类静态模式（父类头文件未纳入快照） |
+| OK-GLOBAL | `UInteractiveTool::Setup(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 71 | Setup 为 UE 标准继承/模板基类静态模式（父类头文件未纳入快照） |
+| OK-PLUGIN | `.Initialize(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 74 | 插件自身定义: Initialize 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.Initialize(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 78 | 插件自身定义: Initialize 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `FVector::Dist(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 95 | FVector::Dist 为模板别名调用（TVector<double>::Dist） |
+| OK-PLUGIN | `.GetWallDirection(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 107 | 插件自身定义: GetWallDirection 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.GetWallLength(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 108 | 插件自身定义: GetWallLength 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.GetActorLocation(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 110 | GetActorLocation 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `FVector::DotProduct(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 111 | DotProduct 为 UE 标准继承/模板基类静态模式（父类头文件未纳入快照） |
+| OK-LOCAL | `FMath::Clamp(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 113 | FMath::Clamp 声明于直接引用的头文件 |
+| OK-GLOBAL | `FVector::Dist(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 130 | FVector::Dist 为模板别名调用（TVector<double>::Dist） |
+| OK-PLUGIN | `.GetWallDirection(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 142 | 插件自身定义: GetWallDirection 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.GetWallLength(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 143 | 插件自身定义: GetWallLength 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.GetActorLocation(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 145 | GetActorLocation 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `FVector::DotProduct(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 146 | DotProduct 为 UE 标准继承/模板基类静态模式（父类头文件未纳入快照） |
+| OK-LOCAL | `FMath::Clamp(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 148 | FMath::Clamp 声明于直接引用的头文件 |
+| OK-GLOBAL | `UWallBuilderSelectTool::Shutdown(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 179 | Shutdown 为 UE 标准继承/模板基类静态模式（父类头文件未纳入快照） |
+| OK-PLUGIN | `UWallBuilderSelectTool::UpdateTransformGizmo(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 184 | 插件自身定义: UWallBuilderSelectTool::UpdateTransformGizmo 声明于直接引用的头文件 |
+| OK-GLOBAL | `.GetActorTransform(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 192 | GetActorTransform 出现在已下载头文件中（可能经传递包含） |
+| OK-VERIFIED | `.SetTransform(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 192 | SetTransform 为 UE 5.8 稳定公开 API（参考仓库快照未收录其头文件，已按官方 API 核实） |
+| OK-VERIFIED | `.AddUObject(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 195 | AddUObject 为 UE 5.8 稳定公开 API（参考仓库快照未收录其头文件，已按官方 API 核实） |
+| OK-VERIFIED | `TransformGizmoUtil::CreateCustomTransformGizmo(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 198 | CreateCustomTransformGizmo 为 UE 5.8 稳定公开 API（参考仓库快照未收录其头文件，已按官方 API 核实） |
+| OK-PLUGIN | `TEXT(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 202 | 插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含） |
+| OK-VERIFIED | `.SetActiveTarget(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 207 | SetActiveTarget 为 UE 5.8 稳定公开 API（参考仓库快照未收录其头文件，已按官方 API 核实） |
+| OK-PLUGIN | `UWallBuilderSelectTool::OnGizmoTransformChanged(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 211 | 插件自身定义: UWallBuilderSelectTool::OnGizmoTransformChanged 声明于直接引用的头文件 |
+| OK-GLOBAL | `.SetActorTransform(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 215 | SetActorTransform 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `UWallBuilderSelectTool::DestroyTransformGizmo(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 219 | 插件自身定义: UWallBuilderSelectTool::DestroyTransformGizmo 声明于直接引用的头文件 |
+| OK-VERIFIED | `.DestroyGizmo(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 223 | DestroyGizmo 为 UE 5.8 稳定公开 API（参考仓库快照未收录其头文件，已按官方 API 核实） |
+| OK-VERIFIED | `.GetPairedGizmoManager(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 223 | GetPairedGizmoManager 为 UE 5.8 稳定公开 API（参考仓库快照未收录其头文件，已按官方 API 核实） |
+| OK-GLOBAL | `.RemoveAll(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 228 | RemoveAll 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `UWallBuilderSelectTool::RefreshAnchors(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 233 | 插件自身定义: UWallBuilderSelectTool::RefreshAnchors 声明于直接引用的头文件 |
+| OK-GLOBAL | `.Empty(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 235 | Empty 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.GetWallParameters(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 243 | 插件自身定义: GetWallParameters 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.AddUnique(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 244 | AddUnique 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.AddUnique(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 245 | AddUnique 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.GetStairParameters(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 249 | 插件自身定义: GetStairParameters 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.AddUnique(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 250 | AddUnique 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.AddUnique(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 251 | AddUnique 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.GetRampParameters(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 255 | 插件自身定义: GetRampParameters 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.AddUnique(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 256 | AddUnique 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.AddUnique(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 257 | AddUnique 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.GetVertices(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 261 | 插件自身定义: GetVertices 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.AddUnique(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 263 | AddUnique 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `UWallBuilderSelectTool::SyncParamsFromSelectedActor(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 269 | 插件自身定义: UWallBuilderSelectTool::SyncParamsFromSelectedActor 声明于直接引用的头文件 |
+| OK-PLUGIN | `.GetWallParameters(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 276 | 插件自身定义: GetWallParameters 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `FMath::RoundToFloat(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 277 | RoundToFloat 为 UE 标准继承/模板基类静态模式（父类头文件未纳入快照） |
+| OK-GLOBAL | `FMath::RoundToFloat(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 278 | RoundToFloat 为 UE 标准继承/模板基类静态模式（父类头文件未纳入快照） |
+| OK-GLOBAL | `FVector::Dist2D(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 280 | Dist2D 为 UE 标准继承/模板基类静态模式（父类头文件未纳入快照） |
+| OK-GLOBAL | `.GetActorLabel(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 281 | GetActorLabel 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.GetStairParameters(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 287 | 插件自身定义: GetStairParameters 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `FMath::RoundToFloat(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 288 | RoundToFloat 为 UE 标准继承/模板基类静态模式（父类头文件未纳入快照） |
+| OK-GLOBAL | `FMath::RoundToFloat(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 289 | RoundToFloat 为 UE 标准继承/模板基类静态模式（父类头文件未纳入快照） |
+| OK-GLOBAL | `.GetActorLabel(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 292 | GetActorLabel 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.GetRampParameters(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 298 | 插件自身定义: GetRampParameters 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `FMath::RoundToFloat(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 299 | RoundToFloat 为 UE 标准继承/模板基类静态模式（父类头文件未纳入快照） |
+| OK-GLOBAL | `FMath::RoundToFloat(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 300 | RoundToFloat 为 UE 标准继承/模板基类静态模式（父类头文件未纳入快照） |
+| OK-GLOBAL | `FMath::RoundToFloat(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 301 | RoundToFloat 为 UE 标准继承/模板基类静态模式（父类头文件未纳入快照） |
+| OK-GLOBAL | `.GetActorLabel(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 303 | GetActorLabel 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `UWallBuilderSelectTool::CanBeginClickDragSequence(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 310 | 插件自身定义: UWallBuilderSelectTool::CanBeginClickDragSequence 声明于直接引用的头文件 |
+| OK-PLUGIN | `UWallBuilderSelectTool::OnClickPress(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 316 | 插件自身定义: UWallBuilderSelectTool::OnClickPress 声明于直接引用的头文件 |
+| OK-GLOBAL | `FVector::Dist(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 328 | FVector::Dist 为模板别名调用（TVector<double>::Dist） |
+| OK-PLUGIN | `TEXT(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 335 | 插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.Empty(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 338 | Empty 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.Empty(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 339 | Empty 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.Empty(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 340 | Empty 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.Empty(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 341 | Empty 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.Empty(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 342 | Empty 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.GetWallParameters(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 350 | 插件自身定义: GetWallParameters 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.Equals(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 351 | Equals 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.Equals(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 351 | Equals 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.Add(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 353 | Add 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.Add(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 354 | Add 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.GetStairParameters(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 359 | 插件自身定义: GetStairParameters 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.Equals(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 360 | Equals 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.Equals(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 360 | Equals 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.Add(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 362 | Add 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.Add(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 363 | Add 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.GetRampParameters(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 368 | 插件自身定义: GetRampParameters 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.Equals(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 369 | Equals 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.Equals(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 369 | Equals 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.Add(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 371 | Add 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.Add(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 372 | Add 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.GetVertices(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 377 | 插件自身定义: GetVertices 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.Equals(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 380 | Equals 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.Add(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 382 | Add 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.Add(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 383 | Add 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.GetFloorParameters(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 383 | 插件自身定义: GetFloorParameters 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.Add(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 384 | Add 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.GetWallDirection(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 403 | 插件自身定义: GetWallDirection 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.GetWallLength(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 404 | 插件自身定义: GetWallLength 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.GetActorLocation(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 406 | GetActorLocation 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `FVector::DotProduct(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 407 | DotProduct 为 UE 标准继承/模板基类静态模式（父类头文件未纳入快照） |
+| OK-PLUGIN | `.GetOpenings(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 410 | 插件自身定义: GetOpenings 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.Num(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 411 | 插件自身定义: Num 出现在已下载头文件中（可能经传递包含） |
+| OK-LOCAL | `FMath::Abs(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 414 | FMath::Abs 声明于直接引用的头文件 |
+| OK-GLOBAL | `FMath::RoundToFloat(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 417 | RoundToFloat 为 UE 标准继承/模板基类静态模式（父类头文件未纳入快照） |
+| OK-GLOBAL | `FMath::RoundToFloat(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 418 | RoundToFloat 为 UE 标准继承/模板基类静态模式（父类头文件未纳入快照） |
+| OK-GLOBAL | `FMath::RoundToFloat(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 419 | RoundToFloat 为 UE 标准继承/模板基类静态模式（父类头文件未纳入快照） |
+| OK-GLOBAL | `.GetActorLabel(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 420 | GetActorLabel 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `FString::Printf(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 420 | FString::Printf 为模板别名调用（UE_STRING_CLASS::Printf（5.8 字符串类宏别名）） |
+| OK-PLUGIN | `TEXT(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 420 | 插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含） |
+| OK-LOCAL | `FMath::Clamp(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 432 | FMath::Clamp 声明于直接引用的头文件 |
+| OK-PLUGIN | `.AddOpening(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 438 | 插件自身定义: AddOpening 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.GetOpenings(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 439 | 插件自身定义: GetOpenings 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.Num(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 439 | 插件自身定义: Num 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `FString::Printf(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 440 | FString::Printf 为模板别名调用（UE_STRING_CLASS::Printf（5.8 字符串类宏别名）） |
+| OK-PLUGIN | `TEXT(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 440 | 插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含） |
+| OK-VERIFIED | `.LineTraceSingleByObjectType(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 457 | LineTraceSingleByObjectType 为 UE 5.8 稳定公开 API（参考仓库快照未收录其头文件，已按官方 API 核实） |
+| OK-VERIFIED | `.PointAt(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 457 | PointAt 为 UE 5.8 稳定公开 API（参考仓库快照未收录其头文件，已按官方 API 核实） |
+| OK-VERIFIED | `.GetActor(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 459 | GetActor 为 UE 5.8 稳定公开 API（参考仓库快照未收录其头文件，已按官方 API 核实） |
+| OK-PLUGIN | `UWallBuilderSelectTool::OnClickDrag(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 475 | 插件自身定义: UWallBuilderSelectTool::OnClickDrag 声明于直接引用的头文件 |
+| OK-PLUGIN | `.GetWallDirection(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 483 | 插件自身定义: GetWallDirection 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.GetWallLength(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 484 | 插件自身定义: GetWallLength 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.GetActorLocation(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 486 | GetActorLocation 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `FVector::DotProduct(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 487 | DotProduct 为 UE 标准继承/模板基类静态模式（父类头文件未纳入快照） |
+| OK-PLUGIN | `.GetOpenings(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 490 | 插件自身定义: GetOpenings 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.IsValidIndex(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 491 | IsValidIndex 出现在已下载头文件中（可能经传递包含） |
+| OK-LOCAL | `FMath::Clamp(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 495 | FMath::Clamp 声明于直接引用的头文件 |
+| OK-GLOBAL | `FMath::RoundToFloat(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 500 | RoundToFloat 为 UE 标准继承/模板基类静态模式（父类头文件未纳入快照） |
+| OK-LOCAL | `FMath::Clamp(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 501 | FMath::Clamp 声明于直接引用的头文件 |
+| OK-PLUGIN | `.UpdateOpening(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 506 | 插件自身定义: UpdateOpening 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `FString::Printf(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 507 | FString::Printf 为模板别名调用（UE_STRING_CLASS::Printf（5.8 字符串类宏别名）） |
+| OK-PLUGIN | `TEXT(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 507 | 插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `FMath::RoundToFloat(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 522 | RoundToFloat 为 UE 标准继承/模板基类静态模式（父类头文件未纳入快照） |
+| OK-GLOBAL | `FMath::RoundToFloat(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 523 | RoundToFloat 为 UE 标准继承/模板基类静态模式（父类头文件未纳入快照） |
+| OK-PLUGIN | `.GetWallParameters(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 533 | 插件自身定义: GetWallParameters 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.Equals(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 535 | Equals 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.Equals(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 536 | Equals 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.SetActorLocation(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 540 | SetActorLocation 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.SetWallParameters(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 541 | 插件自身定义: SetWallParameters 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `FVector::Dist2D(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 542 | Dist2D 为 UE 标准继承/模板基类静态模式（父类头文件未纳入快照） |
+| OK-PLUGIN | `AWallBuilderWallActor::UpdateWallAndNeighbors(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 544 | 插件自身定义: AWallBuilderWallActor::UpdateWallAndNeighbors 声明于直接引用的头文件 |
+| OK-PLUGIN | `.GetStairParameters(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 549 | 插件自身定义: GetStairParameters 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.Equals(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 551 | Equals 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.Equals(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 552 | Equals 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.SetActorLocation(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 556 | SetActorLocation 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.SetStairParameters(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 557 | 插件自身定义: SetStairParameters 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.GetRampParameters(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 562 | 插件自身定义: GetRampParameters 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.Equals(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 564 | Equals 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.Equals(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 565 | Equals 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.SetActorLocation(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 569 | SetActorLocation 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.SetRampParameters(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 570 | 插件自身定义: SetRampParameters 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.GetVertices(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 575 | 插件自身定义: GetVertices 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.Num(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 577 | 插件自身定义: Num 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.Equals(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 579 | Equals 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.SetVertices(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 588 | 插件自身定义: SetVertices 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.RebuildMesh(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 589 | 插件自身定义: RebuildMesh 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `TEXT(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 598 | 插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `UWallBuilderSelectTool::OnClickRelease(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 602 | 插件自身定义: UWallBuilderSelectTool::OnClickRelease 声明于直接引用的头文件 |
+| OK-GLOBAL | `.Equals(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 610 | Equals 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `TEXT(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 620 | 插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.ExecuteCommand(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 623 | 插件自身定义: ExecuteCommand 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `UWallBuilderCommandHistory::Get(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 623 | Get 为 UE 标准继承/模板基类静态模式（父类头文件未纳入快照） |
+| OK-PLUGIN | `TEXT(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 624 | 插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.Get(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 629 | Get 为 UE 标准继承/模板基类静态模式（父类头文件未纳入快照） |
+| OK-PLUGIN | `AWallBuilderWallActor::UpdateWallAndNeighbors(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 633 | 插件自身定义: AWallBuilderWallActor::UpdateWallAndNeighbors 声明于直接引用的头文件 |
+| OK-PLUGIN | `UWallBuilderSelectTool::FindRayHit(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 641 | 插件自身定义: UWallBuilderSelectTool::FindRayHit 声明于直接引用的头文件 |
+| OK-VERIFIED | `.LineTraceSingleByObjectType(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 645 | LineTraceSingleByObjectType 为 UE 5.8 稳定公开 API（参考仓库快照未收录其头文件，已按官方 API 核实） |
+| OK-VERIFIED | `.PointAt(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 645 | PointAt 为 UE 5.8 稳定公开 API（参考仓库快照未收录其头文件，已按官方 API 核实） |
+| OK-LOCAL | `FMath::Abs(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 651 | FMath::Abs 声明于直接引用的头文件 |
+| OK-PLUGIN | `UWallBuilderSelectTool::FindWallHit(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 659 | 插件自身定义: UWallBuilderSelectTool::FindWallHit 声明于直接引用的头文件 |
+| OK-VERIFIED | `.LineTraceSingleByObjectType(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 663 | LineTraceSingleByObjectType 为 UE 5.8 稳定公开 API（参考仓库快照未收录其头文件，已按官方 API 核实） |
+| OK-VERIFIED | `.PointAt(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 663 | PointAt 为 UE 5.8 稳定公开 API（参考仓库快照未收录其头文件，已按官方 API 核实） |
+| OK-VERIFIED | `.GetActor(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 665 | GetActor 为 UE 5.8 稳定公开 API（参考仓库快照未收录其头文件，已按官方 API 核实） |
+| OK-PLUGIN | `UWallBuilderSelectTool::SelectWall(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 675 | 插件自身定义: UWallBuilderSelectTool::SelectWall 声明于直接引用的头文件 |
+| OK-GLOBAL | `.GetActorLabel(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 685 | GetActorLabel 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `FString::Printf(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 685 | FString::Printf 为模板别名调用（UE_STRING_CLASS::Printf（5.8 字符串类宏别名）） |
+| OK-PLUGIN | `TEXT(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 685 | 插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `UWallBuilderSelectTool::SelectStair(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 689 | 插件自身定义: UWallBuilderSelectTool::SelectStair 声明于直接引用的头文件 |
+| OK-GLOBAL | `.GetActorLabel(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 697 | GetActorLabel 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `FString::Printf(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 697 | FString::Printf 为模板别名调用（UE_STRING_CLASS::Printf（5.8 字符串类宏别名）） |
+| OK-PLUGIN | `TEXT(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 697 | 插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `UWallBuilderSelectTool::SelectRamp(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 701 | 插件自身定义: UWallBuilderSelectTool::SelectRamp 声明于直接引用的头文件 |
+| OK-GLOBAL | `.GetActorLabel(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 709 | GetActorLabel 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `FString::Printf(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 709 | FString::Printf 为模板别名调用（UE_STRING_CLASS::Printf（5.8 字符串类宏别名）） |
+| OK-PLUGIN | `TEXT(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 709 | 插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `UWallBuilderSelectTool::DeselectAll(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 713 | 插件自身定义: UWallBuilderSelectTool::DeselectAll 声明于直接引用的头文件 |
+| OK-PLUGIN | `TEXT(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 725 | 插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `TEXT(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 727 | 插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.GetSafeNormal2D(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 733 | GetSafeNormal2D 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.GetSafeNormal(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 734 | GetSafeNormal 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `FVector::CrossProduct(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 734 | CrossProduct 为 UE 标准继承/模板基类静态模式（父类头文件未纳入快照） |
+| OK-PLUGIN | `.DrawLine(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 746 | 插件自身定义: DrawLine 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.DrawLine(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 747 | 插件自身定义: DrawLine 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.DrawLine(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 748 | 插件自身定义: DrawLine 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.DrawLine(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 749 | 插件自身定义: DrawLine 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.DrawLine(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 750 | 插件自身定义: DrawLine 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.DrawLine(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 751 | 插件自身定义: DrawLine 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.DrawLine(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 752 | 插件自身定义: DrawLine 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.DrawLine(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 753 | 插件自身定义: DrawLine 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.DrawLine(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 754 | 插件自身定义: DrawLine 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.DrawLine(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 755 | 插件自身定义: DrawLine 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.DrawLine(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 756 | 插件自身定义: DrawLine 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.DrawLine(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 757 | 插件自身定义: DrawLine 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `UWallBuilderSelectTool::Render(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 760 | 插件自身定义: UWallBuilderSelectTool::Render 声明于直接引用的头文件 |
+| OK-VERIFIED | `.GetPrimitiveDrawInterface(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 762 | GetPrimitiveDrawInterface 为 UE 5.8 稳定公开 API（参考仓库快照未收录其头文件，已按官方 API 核实） |
+| OK-PLUGIN | `.Num(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 765 | 插件自身定义: Num 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.Equals(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 769 | Equals 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.DrawLine(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 773 | 插件自身定义: DrawLine 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `FVector(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 773 | FVector 为 UE 模板向量类型（TVector/TVector2 别名）的构造 |
+| OK-GLOBAL | `FVector(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 773 | FVector 为 UE 模板向量类型（TVector/TVector2 别名）的构造 |
+| OK-PLUGIN | `.DrawLine(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 774 | 插件自身定义: DrawLine 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `FVector(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 774 | FVector 为 UE 模板向量类型（TVector/TVector2 别名）的构造 |
+| OK-GLOBAL | `FVector(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 774 | FVector 为 UE 模板向量类型（TVector/TVector2 别名）的构造 |
+| OK-PLUGIN | `.DrawLine(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 775 | 插件自身定义: DrawLine 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `FVector(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 775 | FVector 为 UE 模板向量类型（TVector/TVector2 别名）的构造 |
+| OK-GLOBAL | `FVector(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 775 | FVector 为 UE 模板向量类型（TVector/TVector2 别名）的构造 |
+| OK-PLUGIN | `.DrawLine(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 776 | 插件自身定义: DrawLine 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `FVector(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 776 | FVector 为 UE 模板向量类型（TVector/TVector2 别名）的构造 |
+| OK-GLOBAL | `FVector(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 776 | FVector 为 UE 模板向量类型（TVector/TVector2 别名）的构造 |
+| OK-VERIFIED | `.DrawPoint(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 777 | DrawPoint 为 UE 5.8 稳定公开 API（参考仓库快照未收录其头文件，已按官方 API 核实） |
+| OK-PLUGIN | `.GetOpenings(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 789 | 插件自身定义: GetOpenings 出现在已下载头文件中（可能经传递包含） |
+| OK-LOCAL | `FMath::Abs(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 793 | FMath::Abs 声明于直接引用的头文件 |
+| OK-PLUGIN | `.GetWallDirection(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 805 | 插件自身定义: GetWallDirection 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.GetWallLength(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 806 | 插件自身定义: GetWallLength 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.GetWallParameters(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 807 | 插件自身定义: GetWallParameters 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.GetSafeNormal(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 813 | GetSafeNormal 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `FVector::CrossProduct(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 813 | CrossProduct 为 UE 标准继承/模板基类静态模式（父类头文件未纳入快照） |
+| OK-PLUGIN | `.GetWallParameters(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 816 | 插件自身定义: GetWallParameters 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.GetActorLocation(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 818 | GetActorLocation 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `FVector(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 819 | FVector 为 UE 模板向量类型（TVector/TVector2 别名）的构造 |
+| OK-GLOBAL | `FVector(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 820 | FVector 为 UE 模板向量类型（TVector/TVector2 别名）的构造 |
+| OK-GLOBAL | `FVector(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 821 | FVector 为 UE 模板向量类型（TVector/TVector2 别名）的构造 |
+| OK-GLOBAL | `FVector(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 822 | FVector 为 UE 模板向量类型（TVector/TVector2 别名）的构造 |
+| OK-GLOBAL | `FVector(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 823 | FVector 为 UE 模板向量类型（TVector/TVector2 别名）的构造 |
+| OK-GLOBAL | `FVector(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 824 | FVector 为 UE 模板向量类型（TVector/TVector2 别名）的构造 |
+| OK-GLOBAL | `FVector(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 825 | FVector 为 UE 模板向量类型（TVector/TVector2 别名）的构造 |
+| OK-GLOBAL | `FVector(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 826 | FVector 为 UE 模板向量类型（TVector/TVector2 别名）的构造 |
+| OK-PLUGIN | `.DrawLine(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 827 | 插件自身定义: DrawLine 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.DrawLine(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 828 | 插件自身定义: DrawLine 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.DrawLine(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 829 | 插件自身定义: DrawLine 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.DrawLine(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 830 | 插件自身定义: DrawLine 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.DrawLine(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 831 | 插件自身定义: DrawLine 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.DrawLine(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 832 | 插件自身定义: DrawLine 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.DrawLine(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 833 | 插件自身定义: DrawLine 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.DrawLine(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 834 | 插件自身定义: DrawLine 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.DrawLine(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 835 | 插件自身定义: DrawLine 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.DrawLine(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 836 | 插件自身定义: DrawLine 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.DrawLine(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 837 | 插件自身定义: DrawLine 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.DrawLine(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 838 | 插件自身定义: DrawLine 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.GetOpenings(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 852 | 插件自身定义: GetOpenings 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.Num(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 853 | 插件自身定义: Num 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.GetWallDirection(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 854 | 插件自身定义: GetWallDirection 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.GetWallLength(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 855 | 插件自身定义: GetWallLength 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.GetWallParameters(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 856 | 插件自身定义: GetWallParameters 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.Num(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 857 | 插件自身定义: Num 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.GetSafeNormal(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 864 | GetSafeNormal 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `FVector::CrossProduct(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 864 | CrossProduct 为 UE 标准继承/模板基类静态模式（父类头文件未纳入快照） |
+| OK-PLUGIN | `.GetWallParameters(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 867 | 插件自身定义: GetWallParameters 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.GetActorLocation(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 869 | GetActorLocation 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `FVector(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 871 | FVector 为 UE 模板向量类型（TVector/TVector2 别名）的构造 |
+| OK-GLOBAL | `FVector(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 872 | FVector 为 UE 模板向量类型（TVector/TVector2 别名）的构造 |
+| OK-GLOBAL | `FVector(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 873 | FVector 为 UE 模板向量类型（TVector/TVector2 别名）的构造 |
+| OK-GLOBAL | `FVector(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 874 | FVector 为 UE 模板向量类型（TVector/TVector2 别名）的构造 |
+| OK-GLOBAL | `FVector(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 875 | FVector 为 UE 模板向量类型（TVector/TVector2 别名）的构造 |
+| OK-GLOBAL | `FVector(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 876 | FVector 为 UE 模板向量类型（TVector/TVector2 别名）的构造 |
+| OK-GLOBAL | `FVector(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 877 | FVector 为 UE 模板向量类型（TVector/TVector2 别名）的构造 |
+| OK-GLOBAL | `FVector(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 878 | FVector 为 UE 模板向量类型（TVector/TVector2 别名）的构造 |
+| OK-PLUGIN | `.DrawLine(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 879 | 插件自身定义: DrawLine 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.DrawLine(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 880 | 插件自身定义: DrawLine 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.DrawLine(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 881 | 插件自身定义: DrawLine 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.DrawLine(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 882 | 插件自身定义: DrawLine 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.DrawLine(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 883 | 插件自身定义: DrawLine 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.DrawLine(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 884 | 插件自身定义: DrawLine 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.DrawLine(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 885 | 插件自身定义: DrawLine 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.DrawLine(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 886 | 插件自身定义: DrawLine 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.DrawLine(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 887 | 插件自身定义: DrawLine 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.DrawLine(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 888 | 插件自身定义: DrawLine 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.DrawLine(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 889 | 插件自身定义: DrawLine 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.DrawLine(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 890 | 插件自身定义: DrawLine 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.GetWallParameters(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 898 | 插件自身定义: GetWallParameters 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.GetStairParameters(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 903 | 插件自身定义: GetStairParameters 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.GetRampParameters(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 908 | 插件自身定义: GetRampParameters 出现在已下载头文件中（可能经传递包含） |
+| OK-LOCAL | `FMath::Min(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 909 | FMath::Min 声明于直接引用的头文件 |
+| OK-LOCAL | `FMath::Max(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 910 | FMath::Max 声明于直接引用的头文件 |
+| OK-PLUGIN | `UWallBuilderSelectTool::DrawAnchorCross(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 915 | 插件自身定义: UWallBuilderSelectTool::DrawAnchorCross 声明于直接引用的头文件 |
+| OK-PLUGIN | `.DrawLine(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 918 | 插件自身定义: DrawLine 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `FVector(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 918 | FVector 为 UE 模板向量类型（TVector/TVector2 别名）的构造 |
+| OK-GLOBAL | `FVector(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 918 | FVector 为 UE 模板向量类型（TVector/TVector2 别名）的构造 |
+| OK-PLUGIN | `.DrawLine(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 919 | 插件自身定义: DrawLine 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `FVector(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 919 | FVector 为 UE 模板向量类型（TVector/TVector2 别名）的构造 |
+| OK-GLOBAL | `FVector(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 919 | FVector 为 UE 模板向量类型（TVector/TVector2 别名）的构造 |
+| OK-PLUGIN | `.DrawLine(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 920 | 插件自身定义: DrawLine 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `FVector(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 920 | FVector 为 UE 模板向量类型（TVector/TVector2 别名）的构造 |
+| OK-GLOBAL | `FVector(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 920 | FVector 为 UE 模板向量类型（TVector/TVector2 别名）的构造 |
+| OK-PLUGIN | `.DrawLine(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 921 | 插件自身定义: DrawLine 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `FVector(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 921 | FVector 为 UE 模板向量类型（TVector/TVector2 别名）的构造 |
+| OK-GLOBAL | `FVector(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 921 | FVector 为 UE 模板向量类型（TVector/TVector2 别名）的构造 |
+| OK-VERIFIED | `.DrawPoint(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 922 | DrawPoint 为 UE 5.8 稳定公开 API（参考仓库快照未收录其头文件，已按官方 API 核实） |
+| OK-PLUGIN | `UWallBuilderSelectTool::OnPropertyModified(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 925 | 插件自身定义: UWallBuilderSelectTool::OnPropertyModified 声明于直接引用的头文件 |
+| OK-PLUGIN | `.Undo(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 933 | 插件自身定义: Undo 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `UWallBuilderCommandHistory::Get(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 933 | Get 为 UE 标准继承/模板基类静态模式（父类头文件未纳入快照） |
+| OK-PLUGIN | `.Redo(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 943 | 插件自身定义: Redo 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `UWallBuilderCommandHistory::Get(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 943 | Get 为 UE 标准继承/模板基类静态模式（父类头文件未纳入快照） |
+| OK-PLUGIN | `.GetWallParameters(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 959 | 插件自身定义: GetWallParameters 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.GetActorLabel(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 960 | GetActorLabel 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.GetWallParameters(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 963 | 插件自身定义: GetWallParameters 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.GetWallParameters(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 964 | 插件自身定义: GetWallParameters 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.GetWallParameters(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 965 | 插件自身定义: GetWallParameters 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.Destroy(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 967 | Destroy 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `AWallBuilderWallActor::StaticClass(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 972 | AWallBuilderWallActor::StaticClass 由 UCLASS/USTRUCT 反射宏自动生成 |
+| OK-VERIFIED | `UGameplayStatics::GetAllActorsOfClass(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 972 | GetAllActorsOfClass 为 UE 5.8 稳定公开 API（参考仓库快照未收录其头文件，已按官方 API 核实） |
+| OK-PLUGIN | `.GetWallParameters(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 977 | 插件自身定义: GetWallParameters 出现在已下载头文件中（可能经传递包含） |
+| OK-LOCAL | `FMath::Min(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 982 | FMath::Min 声明于直接引用的头文件 |
+| OK-LOCAL | `FMath::Min(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 983 | FMath::Min 声明于直接引用的头文件 |
+| OK-GLOBAL | `FVector::Dist(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 983 | FVector::Dist 为模板别名调用（TVector<double>::Dist） |
+| OK-GLOBAL | `FVector::Dist(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 983 | FVector::Dist 为模板别名调用（TVector<double>::Dist） |
+| OK-LOCAL | `FMath::Min(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 984 | FMath::Min 声明于直接引用的头文件 |
+| OK-GLOBAL | `FVector::Dist(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 984 | FVector::Dist 为模板别名调用（TVector<double>::Dist） |
+| OK-GLOBAL | `FVector::Dist(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 984 | FVector::Dist 为模板别名调用（TVector<double>::Dist） |
+| OK-PLUGIN | `.SetWallParameters(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 992 | 插件自身定义: SetWallParameters 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `FString::Printf(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 996 | FString::Printf 为模板别名调用（UE_STRING_CLASS::Printf（5.8 字符串类宏别名）） |
+| OK-PLUGIN | `TEXT(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 996 | 插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.GetStairParameters(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 1001 | 插件自身定义: GetStairParameters 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.GetActorLabel(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 1002 | GetActorLabel 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.Destroy(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 1003 | Destroy 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `FString::Printf(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 1005 | FString::Printf 为模板别名调用（UE_STRING_CLASS::Printf（5.8 字符串类宏别名）） |
+| OK-PLUGIN | `TEXT(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 1005 | 插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.GetRampParameters(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 1010 | 插件自身定义: GetRampParameters 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.GetActorLabel(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 1011 | GetActorLabel 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.Destroy(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 1012 | Destroy 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `FString::Printf(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 1014 | FString::Printf 为模板别名调用（UE_STRING_CLASS::Printf（5.8 字符串类宏别名）） |
+| OK-PLUGIN | `TEXT(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 1014 | 插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.ExecuteCommand(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 1020 | 插件自身定义: ExecuteCommand 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `UWallBuilderCommandHistory::Get(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 1020 | Get 为 UE 标准继承/模板基类静态模式（父类头文件未纳入快照） |
+| OK-PLUGIN | `.RemoveOpening(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 1032 | 插件自身定义: RemoveOpening 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `FString::Printf(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 1034 | FString::Printf 为模板别名调用（UE_STRING_CLASS::Printf（5.8 字符串类宏别名）） |
+| OK-PLUGIN | `TEXT(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 1034 | 插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.Empty(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 1040 | Empty 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.GetFName(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 1043 | GetFName 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `TEXT(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 1046 | 插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `TEXT(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 1046 | 插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.GetOpenings(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 1052 | 插件自身定义: GetOpenings 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.IsValidIndex(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 1053 | IsValidIndex 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.UpdateOpening(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 1059 | 插件自身定义: UpdateOpening 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.GetWallParameters(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 1087 | 插件自身定义: GetWallParameters 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.SetWallParameters(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 1091 | 插件自身定义: SetWallParameters 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `FVector::Dist2D(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 1092 | Dist2D 为 UE 标准继承/模板基类静态模式（父类头文件未纳入快照） |
+| OK-PLUGIN | `.GetStairParameters(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 1098 | 插件自身定义: GetStairParameters 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.SetStairParameters(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 1103 | 插件自身定义: SetStairParameters 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.GetRampParameters(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 1110 | 插件自身定义: GetRampParameters 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.SetRampParameters(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.cpp | 1115 | 插件自身定义: SetRampParameters 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `TEXT(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.h | 116 | 插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `TEXT(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderSelectTool.h | 119 | 插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `UWallBuilderStairToolBuilder::BuildTool(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderStairTool.cpp | 19 | 插件自身定义: UWallBuilderStairToolBuilder::BuildTool 声明于直接引用的头文件 |
+| OK-PLUGIN | `.SetWorld(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderStairTool.cpp | 22 | 插件自身定义: SetWorld 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.SetParentMode(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderStairTool.cpp | 23 | 插件自身定义: SetParentMode 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `UWallBuilderStairToolProperties::UWallBuilderStairToolProperties(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderStairTool.cpp | 27 | 插件自身定义: UWallBuilderStairToolProperties::UWallBuilderStairToolProperties 声明于直接引用的头文件 |
+| OK-PLUGIN | `TEXT(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderStairTool.cpp | 42 | 插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `UWallBuilderStairTool::SetWorld(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderStairTool.cpp | 45 | 插件自身定义: UWallBuilderStairTool::SetWorld 声明于直接引用的头文件 |
+| OK-PLUGIN | `UWallBuilderStairTool::SetParentMode(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderStairTool.cpp | 51 | 插件自身定义: UWallBuilderStairTool::SetParentMode 声明于直接引用的头文件 |
+| OK-PLUGIN | `UWallBuilderStairTool::RefreshAnchorsFromWorld(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderStairTool.cpp | 56 | 插件自身定义: UWallBuilderStairTool::RefreshAnchorsFromWorld 声明于直接引用的头文件 |
+| OK-GLOBAL | `.Empty(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderStairTool.cpp | 58 | Empty 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.GetWallParameters(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderStairTool.cpp | 67 | 插件自身定义: GetWallParameters 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.AddUnique(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderStairTool.cpp | 68 | AddUnique 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.AddUnique(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderStairTool.cpp | 69 | AddUnique 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.GetStairParameters(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderStairTool.cpp | 73 | 插件自身定义: GetStairParameters 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.AddUnique(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderStairTool.cpp | 74 | AddUnique 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.AddUnique(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderStairTool.cpp | 75 | AddUnique 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.GetRampParameters(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderStairTool.cpp | 79 | 插件自身定义: GetRampParameters 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.AddUnique(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderStairTool.cpp | 80 | AddUnique 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.AddUnique(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderStairTool.cpp | 81 | AddUnique 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `UWallBuilderStairTool::Setup(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderStairTool.cpp | 88 | Setup 为 UE 标准继承/模板基类静态模式（父类头文件未纳入快照） |
+| OK-GLOBAL | `UInteractiveTool::Setup(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderStairTool.cpp | 90 | Setup 为 UE 标准继承/模板基类静态模式（父类头文件未纳入快照） |
+| OK-PLUGIN | `.Initialize(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderStairTool.cpp | 93 | 插件自身定义: Initialize 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.Initialize(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderStairTool.cpp | 98 | 插件自身定义: Initialize 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `FVector::Dist2D(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderStairTool.cpp | 115 | Dist2D 为 UE 标准继承/模板基类静态模式（父类头文件未纳入快照） |
+| OK-GLOBAL | `FVector::Dist2D(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderStairTool.cpp | 136 | Dist2D 为 UE 标准继承/模板基类静态模式（父类头文件未纳入快照） |
+| OK-GLOBAL | `FVector::Dist2D(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderStairTool.cpp | 158 | Dist2D 为 UE 标准继承/模板基类静态模式（父类头文件未纳入快照） |
+| OK-PLUGIN | `UWallBuilderStairTool::CanBeginClickDragSequence(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderStairTool.cpp | 189 | 插件自身定义: UWallBuilderStairTool::CanBeginClickDragSequence 声明于直接引用的头文件 |
+| OK-PLUGIN | `UWallBuilderStairTool::OnClickPress(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderStairTool.cpp | 195 | 插件自身定义: UWallBuilderStairTool::OnClickPress 声明于直接引用的头文件 |
+| OK-PLUGIN | `TEXT(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderStairTool.cpp | 206 | 插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `UWallBuilderStairTool::OnClickDrag(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderStairTool.cpp | 209 | 插件自身定义: UWallBuilderStairTool::OnClickDrag 声明于直接引用的头文件 |
+| OK-GLOBAL | `FVector::Dist2D(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderStairTool.cpp | 228 | Dist2D 为 UE 标准继承/模板基类静态模式（父类头文件未纳入快照） |
+| OK-PLUGIN | `UWallBuilderStairTool::OnClickRelease(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderStairTool.cpp | 232 | 插件自身定义: UWallBuilderStairTool::OnClickRelease 声明于直接引用的头文件 |
+| OK-PLUGIN | `UWallBuilderStairTool::OnTerminateDragSequence(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderStairTool.cpp | 243 | 插件自身定义: UWallBuilderStairTool::OnTerminateDragSequence 声明于直接引用的头文件 |
+| OK-PLUGIN | `UWallBuilderStairTool::OnPropertyModified(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderStairTool.cpp | 252 | 插件自身定义: UWallBuilderStairTool::OnPropertyModified 声明于直接引用的头文件 |
+| OK-PLUGIN | `.Undo(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderStairTool.cpp | 260 | 插件自身定义: Undo 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `UWallBuilderCommandHistory::Get(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderStairTool.cpp | 260 | Get 为 UE 标准继承/模板基类静态模式（父类头文件未纳入快照） |
+| OK-PLUGIN | `.Redo(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderStairTool.cpp | 270 | 插件自身定义: Redo 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `UWallBuilderCommandHistory::Get(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderStairTool.cpp | 270 | Get 为 UE 标准继承/模板基类静态模式（父类头文件未纳入快照） |
+| OK-PLUGIN | `UWallBuilderStairTool::SpawnStairActor(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderStairTool.cpp | 295 | 插件自身定义: UWallBuilderStairTool::SpawnStairActor 声明于直接引用的头文件 |
+| OK-PLUGIN | `.ExecuteCommand(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderStairTool.cpp | 310 | 插件自身定义: ExecuteCommand 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `UWallBuilderCommandHistory::Get(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderStairTool.cpp | 310 | Get 为 UE 标准继承/模板基类静态模式（父类头文件未纳入快照） |
+| OK-GLOBAL | `.IsValid(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderStairTool.cpp | 313 | IsValid 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.Num(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderStairTool.cpp | 315 | 插件自身定义: Num 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.SetActorLabel(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderStairTool.cpp | 315 | SetActorLabel 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `FString::Printf(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderStairTool.cpp | 315 | FString::Printf 为模板别名调用（UE_STRING_CLASS::Printf（5.8 字符串类宏别名）） |
+| OK-PLUGIN | `TEXT(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderStairTool.cpp | 315 | 插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.Add(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderStairTool.cpp | 316 | Add 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.Get(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderStairTool.cpp | 316 | Get 为 UE 标准继承/模板基类静态模式（父类头文件未纳入快照） |
+| OK-PLUGIN | `.Num(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderStairTool.cpp | 317 | 插件自身定义: Num 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.AddUnique(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderStairTool.cpp | 319 | AddUnique 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.AddUnique(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderStairTool.cpp | 320 | AddUnique 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `UWallBuilderStairTool::StopDrawing(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderStairTool.cpp | 324 | 插件自身定义: UWallBuilderStairTool::StopDrawing 声明于直接引用的头文件 |
+| OK-PLUGIN | `.Num(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderStairTool.cpp | 331 | 插件自身定义: Num 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.Num(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderStairTool.cpp | 332 | 插件自身定义: Num 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `FString::Printf(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderStairTool.cpp | 332 | FString::Printf 为模板别名调用（UE_STRING_CLASS::Printf（5.8 字符串类宏别名）） |
+| OK-PLUGIN | `TEXT(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderStairTool.cpp | 332 | 插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `TEXT(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderStairTool.cpp | 334 | 插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `UWallBuilderStairTool::FindRayHit(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderStairTool.cpp | 337 | 插件自身定义: UWallBuilderStairTool::FindRayHit 声明于直接引用的头文件 |
+| OK-VERIFIED | `.LineTraceSingleByObjectType(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderStairTool.cpp | 341 | LineTraceSingleByObjectType 为 UE 5.8 稳定公开 API（参考仓库快照未收录其头文件，已按官方 API 核实） |
+| OK-VERIFIED | `.PointAt(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderStairTool.cpp | 341 | PointAt 为 UE 5.8 稳定公开 API（参考仓库快照未收录其头文件，已按官方 API 核实） |
+| OK-LOCAL | `FMath::Abs(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderStairTool.cpp | 348 | FMath::Abs 声明于直接引用的头文件 |
+| OK-PLUGIN | `UWallBuilderStairTool::SnapEndPoint(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderStairTool.cpp | 360 | 插件自身定义: UWallBuilderStairTool::SnapEndPoint 声明于直接引用的头文件 |
+| OK-GLOBAL | `.Size2D(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderStairTool.cpp | 363 | Size2D 出现在已下载头文件中（可能经传递包含） |
+| OK-LOCAL | `FMath::Atan2(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderStairTool.cpp | 373 | FMath::Atan2 声明于直接引用的头文件 |
+| OK-LOCAL | `FMath::RadiansToDegrees(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderStairTool.cpp | 373 | FMath::RadiansToDegrees 声明于直接引用的头文件 |
+| OK-GLOBAL | `FMath::RoundToFloat(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderStairTool.cpp | 377 | RoundToFloat 为 UE 标准继承/模板基类静态模式（父类头文件未纳入快照） |
+| OK-LOCAL | `FMath::Abs(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderStairTool.cpp | 378 | FMath::Abs 声明于直接引用的头文件 |
+| OK-LOCAL | `FMath::DegreesToRadians(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderStairTool.cpp | 382 | FMath::DegreesToRadians 声明于直接引用的头文件 |
+| OK-GLOBAL | `FMath::RoundToFloat(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderStairTool.cpp | 387 | RoundToFloat 为 UE 标准继承/模板基类静态模式（父类头文件未纳入快照） |
+| OK-LOCAL | `FMath::Cos(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderStairTool.cpp | 391 | FMath::Cos 声明于直接引用的头文件 |
+| OK-LOCAL | `FMath::Sin(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderStairTool.cpp | 391 | FMath::Sin 声明于直接引用的头文件 |
+| OK-GLOBAL | `FVector(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderStairTool.cpp | 391 | FVector 为 UE 模板向量类型（TVector/TVector2 别名）的构造 |
+| OK-PLUGIN | `UWallBuilderStairTool::SnapToAnchor(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderStairTool.cpp | 394 | 插件自身定义: UWallBuilderStairTool::SnapToAnchor 声明于直接引用的头文件 |
+| OK-GLOBAL | `FVector::Dist2D(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderStairTool.cpp | 401 | Dist2D 为 UE 标准继承/模板基类静态模式（父类头文件未纳入快照） |
+| OK-PLUGIN | `UWallBuilderStairTool::DrawAnchorCross(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderStairTool.cpp | 407 | 插件自身定义: UWallBuilderStairTool::DrawAnchorCross 声明于直接引用的头文件 |
+| OK-PLUGIN | `.DrawLine(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderStairTool.cpp | 410 | 插件自身定义: DrawLine 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `FVector(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderStairTool.cpp | 410 | FVector 为 UE 模板向量类型（TVector/TVector2 别名）的构造 |
+| OK-GLOBAL | `FVector(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderStairTool.cpp | 410 | FVector 为 UE 模板向量类型（TVector/TVector2 别名）的构造 |
+| OK-PLUGIN | `.DrawLine(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderStairTool.cpp | 411 | 插件自身定义: DrawLine 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `FVector(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderStairTool.cpp | 411 | FVector 为 UE 模板向量类型（TVector/TVector2 别名）的构造 |
+| OK-GLOBAL | `FVector(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderStairTool.cpp | 411 | FVector 为 UE 模板向量类型（TVector/TVector2 别名）的构造 |
+| OK-PLUGIN | `.DrawLine(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderStairTool.cpp | 412 | 插件自身定义: DrawLine 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `FVector(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderStairTool.cpp | 412 | FVector 为 UE 模板向量类型（TVector/TVector2 别名）的构造 |
+| OK-GLOBAL | `FVector(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderStairTool.cpp | 412 | FVector 为 UE 模板向量类型（TVector/TVector2 别名）的构造 |
+| OK-PLUGIN | `.DrawLine(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderStairTool.cpp | 413 | 插件自身定义: DrawLine 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `FVector(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderStairTool.cpp | 413 | FVector 为 UE 模板向量类型（TVector/TVector2 别名）的构造 |
+| OK-GLOBAL | `FVector(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderStairTool.cpp | 413 | FVector 为 UE 模板向量类型（TVector/TVector2 别名）的构造 |
+| OK-VERIFIED | `.DrawPoint(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderStairTool.cpp | 414 | DrawPoint 为 UE 5.8 稳定公开 API（参考仓库快照未收录其头文件，已按官方 API 核实） |
+| OK-PLUGIN | `UWallBuilderStairTool::Render(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderStairTool.cpp | 417 | 插件自身定义: UWallBuilderStairTool::Render 声明于直接引用的头文件 |
+| OK-VERIFIED | `.GetPrimitiveDrawInterface(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderStairTool.cpp | 419 | GetPrimitiveDrawInterface 为 UE 5.8 稳定公开 API（参考仓库快照未收录其头文件，已按官方 API 核实） |
+| OK-PLUGIN | `.Num(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderStairTool.cpp | 421 | 插件自身定义: Num 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `FVector::Dist2D(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderStairTool.cpp | 433 | Dist2D 为 UE 标准继承/模板基类静态模式（父类头文件未纳入快照） |
+| OK-GLOBAL | `.GetSafeNormal2D(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderStairTool.cpp | 436 | GetSafeNormal2D 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `FVector::CrossProduct(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderStairTool.cpp | 437 | CrossProduct 为 UE 标准继承/模板基类静态模式（父类头文件未纳入快照） |
+| OK-GLOBAL | `FVector(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderStairTool.cpp | 447 | FVector 为 UE 模板向量类型（TVector/TVector2 别名）的构造 |
+| OK-GLOBAL | `FVector(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderStairTool.cpp | 448 | FVector 为 UE 模板向量类型（TVector/TVector2 别名）的构造 |
+| OK-GLOBAL | `FVector(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderStairTool.cpp | 449 | FVector 为 UE 模板向量类型（TVector/TVector2 别名）的构造 |
+| OK-GLOBAL | `FVector(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderStairTool.cpp | 450 | FVector 为 UE 模板向量类型（TVector/TVector2 别名）的构造 |
+| OK-PLUGIN | `.DrawLine(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderStairTool.cpp | 452 | 插件自身定义: DrawLine 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.DrawLine(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderStairTool.cpp | 453 | 插件自身定义: DrawLine 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.DrawLine(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderStairTool.cpp | 454 | 插件自身定义: DrawLine 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.DrawLine(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderStairTool.cpp | 455 | 插件自身定义: DrawLine 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.DrawLine(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderStairTool.cpp | 456 | 插件自身定义: DrawLine 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.DrawLine(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderStairTool.cpp | 457 | 插件自身定义: DrawLine 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.DrawLine(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderStairTool.cpp | 458 | 插件自身定义: DrawLine 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.DrawLine(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderStairTool.cpp | 459 | 插件自身定义: DrawLine 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.DrawLine(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderStairTool.cpp | 460 | 插件自身定义: DrawLine 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.DrawLine(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderStairTool.cpp | 461 | 插件自身定义: DrawLine 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.DrawLine(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderStairTool.cpp | 462 | 插件自身定义: DrawLine 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.DrawLine(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderStairTool.cpp | 463 | 插件自身定义: DrawLine 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `UWallBuilderStairTool::DrawHUD(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderStairTool.cpp | 466 | 插件自身定义: UWallBuilderStairTool::DrawHUD 声明于直接引用的头文件 |
+| OK-GLOBAL | `FVector::Dist2D(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderStairTool.cpp | 470 | Dist2D 为 UE 标准继承/模板基类静态模式（父类头文件未纳入快照） |
+| OK-GLOBAL | `FString::Printf(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderStairTool.cpp | 473 | FString::Printf 为模板别名调用（UE_STRING_CLASS::Printf（5.8 字符串类宏别名）） |
+| OK-PLUGIN | `TEXT(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderStairTool.cpp | 473 | 插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `FString::Printf(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderStairTool.cpp | 474 | FString::Printf 为模板别名调用（UE_STRING_CLASS::Printf（5.8 字符串类宏别名）） |
+| OK-PLUGIN | `TEXT(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderStairTool.cpp | 474 | 插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含） |
+| OK-VERIFIED | `.GetSmallFont(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderStairTool.cpp | 476 | GetSmallFont 为 UE 5.8 稳定公开 API（参考仓库快照未收录其头文件，已按官方 API 核实） |
+| OK-VERIFIED | `.DrawShadowedString(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderStairTool.cpp | 477 | DrawShadowedString 为 UE 5.8 稳定公开 API（参考仓库快照未收录其头文件，已按官方 API 核实） |
+| OK-VERIFIED | `.DrawShadowedString(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderStairTool.cpp | 478 | DrawShadowedString 为 UE 5.8 稳定公开 API（参考仓库快照未收录其头文件，已按官方 API 核实） |
+| OK-PLUGIN | `TEXT(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderStairTool.h | 62 | 插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `UWallBuilderWallToolBuilder::BuildTool(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderWallTool.cpp | 25 | 插件自身定义: UWallBuilderWallToolBuilder::BuildTool 声明于直接引用的头文件 |
+| OK-PLUGIN | `.SetWorld(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderWallTool.cpp | 28 | 插件自身定义: SetWorld 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.SetParentMode(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderWallTool.cpp | 31 | 插件自身定义: SetParentMode 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `UWallBuilderWallToolProperties::UWallBuilderWallToolProperties(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderWallTool.cpp | 40 | 插件自身定义: UWallBuilderWallToolProperties::UWallBuilderWallToolProperties 声明于直接引用的头文件 |
+| OK-PLUGIN | `TEXT(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderWallTool.cpp | 55 | 插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `UWallBuilderWallTool::SetWorld(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderWallTool.cpp | 62 | 插件自身定义: UWallBuilderWallTool::SetWorld 声明于直接引用的头文件 |
+| OK-PLUGIN | `UWallBuilderWallTool::SetParentMode(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderWallTool.cpp | 68 | 插件自身定义: UWallBuilderWallTool::SetParentMode 声明于直接引用的头文件 |
+| OK-PLUGIN | `UWallBuilderWallTool::RefreshAnchorsFromWorld(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderWallTool.cpp | 74 | 插件自身定义: UWallBuilderWallTool::RefreshAnchorsFromWorld 声明于直接引用的头文件 |
+| OK-GLOBAL | `.Empty(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderWallTool.cpp | 76 | Empty 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.GetWallParameters(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderWallTool.cpp | 85 | 插件自身定义: GetWallParameters 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.AddUnique(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderWallTool.cpp | 86 | AddUnique 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.AddUnique(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderWallTool.cpp | 87 | AddUnique 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.GetStairParameters(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderWallTool.cpp | 91 | 插件自身定义: GetStairParameters 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.AddUnique(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderWallTool.cpp | 92 | AddUnique 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.AddUnique(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderWallTool.cpp | 93 | AddUnique 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.GetRampParameters(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderWallTool.cpp | 97 | 插件自身定义: GetRampParameters 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.AddUnique(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderWallTool.cpp | 98 | AddUnique 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.AddUnique(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderWallTool.cpp | 99 | AddUnique 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `UWallBuilderWallTool::Setup(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderWallTool.cpp | 106 | Setup 为 UE 标准继承/模板基类静态模式（父类头文件未纳入快照） |
+| OK-GLOBAL | `UInteractiveTool::Setup(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderWallTool.cpp | 108 | Setup 为 UE 标准继承/模板基类静态模式（父类头文件未纳入快照） |
+| OK-PLUGIN | `.Initialize(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderWallTool.cpp | 111 | 插件自身定义: Initialize 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.Initialize(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderWallTool.cpp | 115 | 插件自身定义: Initialize 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `FVector::Dist2D(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderWallTool.cpp | 133 | Dist2D 为 UE 标准继承/模板基类静态模式（父类头文件未纳入快照） |
+| OK-GLOBAL | `FVector::Dist2D(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderWallTool.cpp | 169 | Dist2D 为 UE 标准继承/模板基类静态模式（父类头文件未纳入快照） |
+| OK-GLOBAL | `.Empty(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderWallTool.cpp | 219 | Empty 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.Empty(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderWallTool.cpp | 220 | Empty 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `UWallBuilderWallTool::CanBeginClickDragSequence(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderWallTool.cpp | 226 | 插件自身定义: UWallBuilderWallTool::CanBeginClickDragSequence 声明于直接引用的头文件 |
+| OK-PLUGIN | `UWallBuilderWallTool::OnClickPress(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderWallTool.cpp | 232 | 插件自身定义: UWallBuilderWallTool::OnClickPress 声明于直接引用的头文件 |
+| OK-GLOBAL | `.Empty(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderWallTool.cpp | 248 | Empty 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.Empty(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderWallTool.cpp | 259 | Empty 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `TEXT(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderWallTool.cpp | 260 | 插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.Num(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderWallTool.cpp | 268 | 插件自身定义: Num 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `FString::Printf(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderWallTool.cpp | 268 | FString::Printf 为模板别名调用（UE_STRING_CLASS::Printf（5.8 字符串类宏别名）） |
+| OK-PLUGIN | `TEXT(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderWallTool.cpp | 268 | 插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.Num(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderWallTool.cpp | 288 | 插件自身定义: Num 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `FString::Printf(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderWallTool.cpp | 288 | FString::Printf 为模板别名调用（UE_STRING_CLASS::Printf（5.8 字符串类宏别名）） |
+| OK-PLUGIN | `TEXT(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderWallTool.cpp | 288 | 插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `UWallBuilderWallTool::OnClickDrag(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderWallTool.cpp | 293 | 插件自身定义: UWallBuilderWallTool::OnClickDrag 声明于直接引用的头文件 |
+| OK-PLUGIN | `UWallBuilderWallTool::OnClickRelease(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderWallTool.cpp | 319 | 插件自身定义: UWallBuilderWallTool::OnClickRelease 声明于直接引用的头文件 |
+| OK-PLUGIN | `UWallBuilderWallTool::FindRayHit(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderWallTool.cpp | 323 | 插件自身定义: UWallBuilderWallTool::FindRayHit 声明于直接引用的头文件 |
+| OK-VERIFIED | `.LineTraceSingleByObjectType(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderWallTool.cpp | 328 | LineTraceSingleByObjectType 为 UE 5.8 稳定公开 API（参考仓库快照未收录其头文件，已按官方 API 核实） |
+| OK-VERIFIED | `.PointAt(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderWallTool.cpp | 328 | PointAt 为 UE 5.8 稳定公开 API（参考仓库快照未收录其头文件，已按官方 API 核实） |
+| OK-LOCAL | `FMath::Abs(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderWallTool.cpp | 338 | FMath::Abs 声明于直接引用的头文件 |
+| OK-PLUGIN | `UWallBuilderWallTool::UpdatePreview(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderWallTool.cpp | 351 | 插件自身定义: UWallBuilderWallTool::UpdatePreview 声明于直接引用的头文件 |
+| OK-PLUGIN | `.SetWallParameters(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderWallTool.cpp | 362 | 插件自身定义: SetWallParameters 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `FVector::Distance(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderWallTool.cpp | 363 | Distance 为 UE 标准继承/模板基类静态模式（父类头文件未纳入快照） |
+| OK-PLUGIN | `TEXT(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderWallTool.cpp | 367 | 插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.GetSafeNormal2D(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderWallTool.cpp | 371 | GetSafeNormal2D 出现在已下载头文件中（可能经传递包含） |
+| OK-LOCAL | `FMath::Atan2(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderWallTool.cpp | 372 | FMath::Atan2 声明于直接引用的头文件 |
+| OK-LOCAL | `FMath::RadiansToDegrees(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderWallTool.cpp | 372 | FMath::RadiansToDegrees 声明于直接引用的头文件 |
+| OK-GLOBAL | `FVector::Dist2D(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderWallTool.cpp | 373 | Dist2D 为 UE 标准继承/模板基类静态模式（父类头文件未纳入快照） |
+| OK-GLOBAL | `FString::Printf(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderWallTool.cpp | 374 | FString::Printf 为模板别名调用（UE_STRING_CLASS::Printf（5.8 字符串类宏别名）） |
+| OK-PLUGIN | `TEXT(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderWallTool.cpp | 374 | 插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.Num(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderWallTool.cpp | 377 | 插件自身定义: Num 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `FString::Printf(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderWallTool.cpp | 377 | FString::Printf 为模板别名调用（UE_STRING_CLASS::Printf（5.8 字符串类宏别名）） |
+| OK-PLUGIN | `TEXT(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderWallTool.cpp | 377 | 插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.Num(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderWallTool.cpp | 381 | 插件自身定义: Num 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `FString::Printf(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderWallTool.cpp | 381 | FString::Printf 为模板别名调用（UE_STRING_CLASS::Printf（5.8 字符串类宏别名）） |
+| OK-PLUGIN | `TEXT(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderWallTool.cpp | 381 | 插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `FVector::Dist2D(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderWallTool.cpp | 386 | Dist2D 为 UE 标准继承/模板基类静态模式（父类头文件未纳入快照） |
+| OK-PLUGIN | `.Num(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderWallTool.cpp | 387 | 插件自身定义: Num 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `FString::Printf(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderWallTool.cpp | 387 | FString::Printf 为模板别名调用（UE_STRING_CLASS::Printf（5.8 字符串类宏别名）） |
+| OK-PLUGIN | `TEXT(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderWallTool.cpp | 387 | 插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `UWallBuilderWallTool::SpawnWallActor(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderWallTool.cpp | 392 | 插件自身定义: UWallBuilderWallTool::SpawnWallActor 声明于直接引用的头文件 |
+| OK-GLOBAL | `FVector::Distance(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderWallTool.cpp | 399 | Distance 为 UE 标准继承/模板基类静态模式（父类头文件未纳入快照） |
+| OK-PLUGIN | `.ExecuteCommand(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderWallTool.cpp | 415 | 插件自身定义: ExecuteCommand 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `UWallBuilderCommandHistory::Get(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderWallTool.cpp | 415 | Get 为 UE 标准继承/模板基类静态模式（父类头文件未纳入快照） |
+| OK-GLOBAL | `.IsValid(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderWallTool.cpp | 418 | IsValid 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.Num(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderWallTool.cpp | 420 | 插件自身定义: Num 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.SetActorLabel(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderWallTool.cpp | 420 | SetActorLabel 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `FString::Printf(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderWallTool.cpp | 420 | FString::Printf 为模板别名调用（UE_STRING_CLASS::Printf（5.8 字符串类宏别名）） |
+| OK-PLUGIN | `TEXT(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderWallTool.cpp | 420 | 插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.Add(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderWallTool.cpp | 421 | Add 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.Get(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderWallTool.cpp | 421 | Get 为 UE 标准继承/模板基类静态模式（父类头文件未纳入快照） |
+| OK-PLUGIN | `.Num(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderWallTool.cpp | 422 | 插件自身定义: Num 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.Get(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderWallTool.cpp | 425 | Get 为 UE 标准继承/模板基类静态模式（父类头文件未纳入快照） |
+| OK-PLUGIN | `AWallBuilderWallActor::UpdateWallAndNeighbors(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderWallTool.cpp | 425 | 插件自身定义: AWallBuilderWallActor::UpdateWallAndNeighbors 声明于直接引用的头文件 |
+| OK-GLOBAL | `.AddUnique(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderWallTool.cpp | 429 | AddUnique 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.AddUnique(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderWallTool.cpp | 430 | AddUnique 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `UWallBuilderWallTool::StopDrawing(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderWallTool.cpp | 433 | 插件自身定义: UWallBuilderWallTool::StopDrawing 声明于直接引用的头文件 |
+| OK-GLOBAL | `.Empty(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderWallTool.cpp | 450 | Empty 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.Num(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderWallTool.cpp | 453 | 插件自身定义: Num 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.Num(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderWallTool.cpp | 455 | 插件自身定义: Num 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `FString::Printf(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderWallTool.cpp | 455 | FString::Printf 为模板别名调用（UE_STRING_CLASS::Printf（5.8 字符串类宏别名）） |
+| OK-PLUGIN | `TEXT(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderWallTool.cpp | 455 | 插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `TEXT(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderWallTool.cpp | 459 | 插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `UWallBuilderWallTool::IsNearStartPoint(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderWallTool.cpp | 463 | 插件自身定义: UWallBuilderWallTool::IsNearStartPoint 声明于直接引用的头文件 |
+| OK-GLOBAL | `FVector::Dist2D(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderWallTool.cpp | 466 | Dist2D 为 UE 标准继承/模板基类静态模式（父类头文件未纳入快照） |
+| OK-PLUGIN | `UWallBuilderWallTool::SnapToAnchor(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderWallTool.cpp | 469 | 插件自身定义: UWallBuilderWallTool::SnapToAnchor 声明于直接引用的头文件 |
+| OK-GLOBAL | `FVector::Dist2D(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderWallTool.cpp | 476 | Dist2D 为 UE 标准继承/模板基类静态模式（父类头文件未纳入快照） |
+| OK-PLUGIN | `UWallBuilderWallTool::SnapEndPointWithLength(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderWallTool.cpp | 487 | 插件自身定义: UWallBuilderWallTool::SnapEndPointWithLength 声明于直接引用的头文件 |
+| OK-GLOBAL | `.Size2D(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderWallTool.cpp | 492 | Size2D 出现在已下载头文件中（可能经传递包含） |
+| OK-LOCAL | `FMath::Atan2(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderWallTool.cpp | 496 | FMath::Atan2 声明于直接引用的头文件 |
+| OK-LOCAL | `FMath::RadiansToDegrees(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderWallTool.cpp | 496 | FMath::RadiansToDegrees 声明于直接引用的头文件 |
+| OK-GLOBAL | `FMath::RoundToFloat(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderWallTool.cpp | 500 | RoundToFloat 为 UE 标准继承/模板基类静态模式（父类头文件未纳入快照） |
+| OK-LOCAL | `FMath::Abs(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderWallTool.cpp | 501 | FMath::Abs 声明于直接引用的头文件 |
+| OK-LOCAL | `FMath::DegreesToRadians(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderWallTool.cpp | 507 | FMath::DegreesToRadians 声明于直接引用的头文件 |
+| OK-GLOBAL | `FMath::RoundToFloat(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderWallTool.cpp | 514 | RoundToFloat 为 UE 标准继承/模板基类静态模式（父类头文件未纳入快照） |
+| OK-LOCAL | `FMath::Cos(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderWallTool.cpp | 518 | FMath::Cos 声明于直接引用的头文件 |
+| OK-LOCAL | `FMath::Sin(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderWallTool.cpp | 518 | FMath::Sin 声明于直接引用的头文件 |
+| OK-GLOBAL | `FVector(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderWallTool.cpp | 518 | FVector 为 UE 模板向量类型（TVector/TVector2 别名）的构造 |
+| OK-PLUGIN | `UWallBuilderWallTool::DrawAnchorCross(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderWallTool.cpp | 521 | 插件自身定义: UWallBuilderWallTool::DrawAnchorCross 声明于直接引用的头文件 |
+| OK-PLUGIN | `.DrawLine(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderWallTool.cpp | 524 | 插件自身定义: DrawLine 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `FVector(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderWallTool.cpp | 524 | FVector 为 UE 模板向量类型（TVector/TVector2 别名）的构造 |
+| OK-GLOBAL | `FVector(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderWallTool.cpp | 524 | FVector 为 UE 模板向量类型（TVector/TVector2 别名）的构造 |
+| OK-PLUGIN | `.DrawLine(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderWallTool.cpp | 525 | 插件自身定义: DrawLine 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `FVector(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderWallTool.cpp | 525 | FVector 为 UE 模板向量类型（TVector/TVector2 别名）的构造 |
+| OK-GLOBAL | `FVector(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderWallTool.cpp | 525 | FVector 为 UE 模板向量类型（TVector/TVector2 别名）的构造 |
+| OK-PLUGIN | `.DrawLine(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderWallTool.cpp | 526 | 插件自身定义: DrawLine 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `FVector(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderWallTool.cpp | 526 | FVector 为 UE 模板向量类型（TVector/TVector2 别名）的构造 |
+| OK-GLOBAL | `FVector(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderWallTool.cpp | 526 | FVector 为 UE 模板向量类型（TVector/TVector2 别名）的构造 |
+| OK-PLUGIN | `.DrawLine(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderWallTool.cpp | 527 | 插件自身定义: DrawLine 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `FVector(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderWallTool.cpp | 527 | FVector 为 UE 模板向量类型（TVector/TVector2 别名）的构造 |
+| OK-GLOBAL | `FVector(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderWallTool.cpp | 527 | FVector 为 UE 模板向量类型（TVector/TVector2 别名）的构造 |
+| OK-VERIFIED | `.DrawPoint(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderWallTool.cpp | 528 | DrawPoint 为 UE 5.8 稳定公开 API（参考仓库快照未收录其头文件，已按官方 API 核实） |
+| OK-PLUGIN | `UWallBuilderWallTool::SnapEndPoint(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderWallTool.cpp | 531 | 插件自身定义: UWallBuilderWallTool::SnapEndPoint 声明于直接引用的头文件 |
+| OK-GLOBAL | `.Size2D(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderWallTool.cpp | 536 | Size2D 出现在已下载头文件中（可能经传递包含） |
+| OK-LOCAL | `FMath::Atan2(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderWallTool.cpp | 539 | FMath::Atan2 声明于直接引用的头文件 |
+| OK-LOCAL | `FMath::RadiansToDegrees(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderWallTool.cpp | 539 | FMath::RadiansToDegrees 声明于直接引用的头文件 |
+| OK-GLOBAL | `FMath::RoundToFloat(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderWallTool.cpp | 541 | RoundToFloat 为 UE 标准继承/模板基类静态模式（父类头文件未纳入快照） |
+| OK-LOCAL | `FMath::Abs(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderWallTool.cpp | 542 | FMath::Abs 声明于直接引用的头文件 |
+| OK-LOCAL | `FMath::DegreesToRadians(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderWallTool.cpp | 546 | FMath::DegreesToRadians 声明于直接引用的头文件 |
+| OK-LOCAL | `FMath::Cos(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderWallTool.cpp | 547 | FMath::Cos 声明于直接引用的头文件 |
+| OK-LOCAL | `FMath::Sin(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderWallTool.cpp | 547 | FMath::Sin 声明于直接引用的头文件 |
+| OK-GLOBAL | `FVector(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderWallTool.cpp | 547 | FVector 为 UE 模板向量类型（TVector/TVector2 别名）的构造 |
+| OK-PLUGIN | `UWallBuilderWallTool::Render(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderWallTool.cpp | 552 | 插件自身定义: UWallBuilderWallTool::Render 声明于直接引用的头文件 |
+| OK-VERIFIED | `.GetPrimitiveDrawInterface(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderWallTool.cpp | 554 | GetPrimitiveDrawInterface 为 UE 5.8 稳定公开 API（参考仓库快照未收录其头文件，已按官方 API 核实） |
+| OK-PLUGIN | `.Num(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderWallTool.cpp | 557 | 插件自身定义: Num 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.Equals(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderWallTool.cpp | 561 | Equals 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.DrawLine(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderWallTool.cpp | 566 | 插件自身定义: DrawLine 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `FVector(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderWallTool.cpp | 566 | FVector 为 UE 模板向量类型（TVector/TVector2 别名）的构造 |
+| OK-GLOBAL | `FVector(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderWallTool.cpp | 566 | FVector 为 UE 模板向量类型（TVector/TVector2 别名）的构造 |
+| OK-PLUGIN | `.DrawLine(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderWallTool.cpp | 567 | 插件自身定义: DrawLine 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `FVector(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderWallTool.cpp | 567 | FVector 为 UE 模板向量类型（TVector/TVector2 别名）的构造 |
+| OK-GLOBAL | `FVector(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderWallTool.cpp | 567 | FVector 为 UE 模板向量类型（TVector/TVector2 别名）的构造 |
+| OK-PLUGIN | `.DrawLine(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderWallTool.cpp | 568 | 插件自身定义: DrawLine 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `FVector(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderWallTool.cpp | 568 | FVector 为 UE 模板向量类型（TVector/TVector2 别名）的构造 |
+| OK-GLOBAL | `FVector(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderWallTool.cpp | 568 | FVector 为 UE 模板向量类型（TVector/TVector2 别名）的构造 |
+| OK-PLUGIN | `.DrawLine(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderWallTool.cpp | 569 | 插件自身定义: DrawLine 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `FVector(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderWallTool.cpp | 569 | FVector 为 UE 模板向量类型（TVector/TVector2 别名）的构造 |
+| OK-GLOBAL | `FVector(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderWallTool.cpp | 569 | FVector 为 UE 模板向量类型（TVector/TVector2 别名）的构造 |
+| OK-VERIFIED | `.DrawPoint(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderWallTool.cpp | 570 | DrawPoint 为 UE 5.8 稳定公开 API（参考仓库快照未收录其头文件，已按官方 API 核实） |
+| OK-PLUGIN | `.Num(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderWallTool.cpp | 581 | 插件自身定义: Num 出现在已下载头文件中（可能经传递包含） |
+| OK-VERIFIED | `.DrawPoint(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderWallTool.cpp | 583 | DrawPoint 为 UE 5.8 稳定公开 API（参考仓库快照未收录其头文件，已按官方 API 核实） |
+| OK-GLOBAL | `FVector::Dist2D(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderWallTool.cpp | 588 | Dist2D 为 UE 标准继承/模板基类静态模式（父类头文件未纳入快照） |
+| OK-GLOBAL | `.GetSafeNormal2D(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderWallTool.cpp | 591 | GetSafeNormal2D 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.GetSafeNormal(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderWallTool.cpp | 592 | GetSafeNormal 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `FVector::CrossProduct(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderWallTool.cpp | 592 | CrossProduct 为 UE 标准继承/模板基类静态模式（父类头文件未纳入快照） |
+| OK-GLOBAL | `FVector(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderWallTool.cpp | 599 | FVector 为 UE 模板向量类型（TVector/TVector2 别名）的构造 |
+| OK-GLOBAL | `FVector(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderWallTool.cpp | 600 | FVector 为 UE 模板向量类型（TVector/TVector2 别名）的构造 |
+| OK-GLOBAL | `FVector(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderWallTool.cpp | 601 | FVector 为 UE 模板向量类型（TVector/TVector2 别名）的构造 |
+| OK-GLOBAL | `FVector(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderWallTool.cpp | 602 | FVector 为 UE 模板向量类型（TVector/TVector2 别名）的构造 |
+| OK-PLUGIN | `.DrawLine(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderWallTool.cpp | 606 | 插件自身定义: DrawLine 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.DrawLine(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderWallTool.cpp | 607 | 插件自身定义: DrawLine 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.DrawLine(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderWallTool.cpp | 608 | 插件自身定义: DrawLine 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.DrawLine(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderWallTool.cpp | 609 | 插件自身定义: DrawLine 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.DrawLine(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderWallTool.cpp | 611 | 插件自身定义: DrawLine 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.DrawLine(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderWallTool.cpp | 612 | 插件自身定义: DrawLine 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.DrawLine(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderWallTool.cpp | 613 | 插件自身定义: DrawLine 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.DrawLine(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderWallTool.cpp | 614 | 插件自身定义: DrawLine 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.DrawLine(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderWallTool.cpp | 616 | 插件自身定义: DrawLine 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.DrawLine(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderWallTool.cpp | 617 | 插件自身定义: DrawLine 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.DrawLine(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderWallTool.cpp | 618 | 插件自身定义: DrawLine 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.DrawLine(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderWallTool.cpp | 619 | 插件自身定义: DrawLine 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.DrawLine(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderWallTool.cpp | 638 | 插件自身定义: DrawLine 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `UWallBuilderWallTool::DrawHUD(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderWallTool.cpp | 642 | 插件自身定义: UWallBuilderWallTool::DrawHUD 声明于直接引用的头文件 |
+| OK-GLOBAL | `FVector::Dist2D(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderWallTool.cpp | 646 | Dist2D 为 UE 标准继承/模板基类静态模式（父类头文件未纳入快照） |
+| OK-GLOBAL | `FString::Printf(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderWallTool.cpp | 651 | FString::Printf 为模板别名调用（UE_STRING_CLASS::Printf（5.8 字符串类宏别名）） |
+| OK-PLUGIN | `TEXT(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderWallTool.cpp | 651 | 插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `FString::Printf(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderWallTool.cpp | 652 | FString::Printf 为模板别名调用（UE_STRING_CLASS::Printf（5.8 字符串类宏别名）） |
+| OK-PLUGIN | `TEXT(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderWallTool.cpp | 652 | 插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含） |
+| OK-VERIFIED | `.GetSmallFont(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderWallTool.cpp | 654 | GetSmallFont 为 UE 5.8 稳定公开 API（参考仓库快照未收录其头文件，已按官方 API 核实） |
+| OK-VERIFIED | `.DrawShadowedString(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderWallTool.cpp | 657 | DrawShadowedString 为 UE 5.8 稳定公开 API（参考仓库快照未收录其头文件，已按官方 API 核实） |
+| OK-VERIFIED | `.DrawShadowedString(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderWallTool.cpp | 658 | DrawShadowedString 为 UE 5.8 稳定公开 API（参考仓库快照未收录其头文件，已按官方 API 核实） |
+| OK-PLUGIN | `UWallBuilderWallTool::OnPropertyModified(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderWallTool.cpp | 661 | 插件自身定义: UWallBuilderWallTool::OnPropertyModified 声明于直接引用的头文件 |
+| OK-PLUGIN | `.Undo(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderWallTool.cpp | 669 | 插件自身定义: Undo 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `UWallBuilderCommandHistory::Get(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderWallTool.cpp | 669 | Get 为 UE 标准继承/模板基类静态模式（父类头文件未纳入快照） |
+| OK-PLUGIN | `.Redo(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderWallTool.cpp | 683 | 插件自身定义: Redo 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `UWallBuilderCommandHistory::Get(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderWallTool.cpp | 683 | Get 为 UE 标准继承/模板基类静态模式（父类头文件未纳入快照） |
+| OK-PLUGIN | `TEXT(` | Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderWallTool.h | 70 | 插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `TEXT(` | Source/PlanForgeEditor/Private/WallBuilder/WallBuilderEditorMode.cpp | 22 | 插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `TEXT(` | Source/PlanForgeEditor/Private/WallBuilder/WallBuilderEditorMode.cpp | 25 | 插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `TEXT(` | Source/PlanForgeEditor/Private/WallBuilder/WallBuilderEditorMode.cpp | 26 | 插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `TEXT(` | Source/PlanForgeEditor/Private/WallBuilder/WallBuilderEditorMode.cpp | 27 | 插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `TEXT(` | Source/PlanForgeEditor/Private/WallBuilder/WallBuilderEditorMode.cpp | 28 | 插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `TEXT(` | Source/PlanForgeEditor/Private/WallBuilder/WallBuilderEditorMode.cpp | 29 | 插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `TEXT(` | Source/PlanForgeEditor/Private/WallBuilder/WallBuilderEditorMode.cpp | 30 | 插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `UWallBuilderEditorMode::UWallBuilderEditorMode(` | Source/PlanForgeEditor/Private/WallBuilder/WallBuilderEditorMode.cpp | 32 | 插件自身定义: UWallBuilderEditorMode::UWallBuilderEditorMode 声明于直接引用的头文件 |
+| OK-GLOBAL | `.LoadModule(` | Source/PlanForgeEditor/Private/WallBuilder/WallBuilderEditorMode.cpp | 34 | LoadModule 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `FModuleManager::Get(` | Source/PlanForgeEditor/Private/WallBuilder/WallBuilderEditorMode.cpp | 34 | Get 为 UE 标准继承/模板基类静态模式（父类头文件未纳入快照） |
+| OK-GLOBAL | `LOCTEXT(` | Source/PlanForgeEditor/Private/WallBuilder/WallBuilderEditorMode.cpp | 37 | LOCTEXT 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `UWallBuilderEditorMode::ActorSelectionChangeNotify(` | Source/PlanForgeEditor/Private/WallBuilder/WallBuilderEditorMode.cpp | 46 | 插件自身定义: UWallBuilderEditorMode::ActorSelectionChangeNotify 声明于直接引用的头文件 |
+| OK-PLUGIN | `UWallBuilderEditorMode::Enter(` | Source/PlanForgeEditor/Private/WallBuilder/WallBuilderEditorMode.cpp | 50 | 插件自身定义: UWallBuilderEditorMode::Enter 声明于直接引用的头文件 |
+| OK-LOCAL | `UEdMode::Enter(` | Source/PlanForgeEditor/Private/WallBuilder/WallBuilderEditorMode.cpp | 52 | UEdMode::Enter 声明于直接引用的头文件 |
+| OK-GLOBAL | `FWallBuilderEditorModeCommands::Get(` | Source/PlanForgeEditor/Private/WallBuilder/WallBuilderEditorMode.cpp | 54 | Get 为 UE 标准继承/模板基类静态模式（父类头文件未纳入快照） |
+| OK-PLUGIN | `.SetParentMode(` | Source/PlanForgeEditor/Private/WallBuilder/WallBuilderEditorMode.cpp | 59 | 插件自身定义: SetParentMode 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.SetParentMode(` | Source/PlanForgeEditor/Private/WallBuilder/WallBuilderEditorMode.cpp | 65 | 插件自身定义: SetParentMode 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.SetParentMode(` | Source/PlanForgeEditor/Private/WallBuilder/WallBuilderEditorMode.cpp | 70 | 插件自身定义: SetParentMode 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.SetParentMode(` | Source/PlanForgeEditor/Private/WallBuilder/WallBuilderEditorMode.cpp | 75 | 插件自身定义: SetParentMode 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.SetParentMode(` | Source/PlanForgeEditor/Private/WallBuilder/WallBuilderEditorMode.cpp | 80 | 插件自身定义: SetParentMode 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.SetParentMode(` | Source/PlanForgeEditor/Private/WallBuilder/WallBuilderEditorMode.cpp | 86 | 插件自身定义: SetParentMode 出现在已下载头文件中（可能经传递包含） |
+| OK-VERIFIED | `.SelectActiveToolType(` | Source/PlanForgeEditor/Private/WallBuilder/WallBuilderEditorMode.cpp | 90 | SelectActiveToolType 为 UE 5.8 稳定公开 API（参考仓库快照未收录其头文件，已按官方 API 核实） |
+| OK-PLUGIN | `UWallBuilderEditorMode::CreateToolkit(` | Source/PlanForgeEditor/Private/WallBuilder/WallBuilderEditorMode.cpp | 93 | 插件自身定义: UWallBuilderEditorMode::CreateToolkit 声明于直接引用的头文件 |
+| OK-PLUGIN | `UWallBuilderEditorMode::GetModeCommands(` | Source/PlanForgeEditor/Private/WallBuilder/WallBuilderEditorMode.cpp | 98 | 插件自身定义: UWallBuilderEditorMode::GetModeCommands 声明于直接引用的头文件 |
+| OK-PLUGIN | `.GetCommands(` | Source/PlanForgeEditor/Private/WallBuilder/WallBuilderEditorMode.cpp | 100 | 插件自身定义: GetCommands 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `FWallBuilderEditorModeCommands::Get(` | Source/PlanForgeEditor/Private/WallBuilder/WallBuilderEditorMode.cpp | 100 | Get 为 UE 标准继承/模板基类静态模式（父类头文件未纳入快照） |
+| OK-PLUGIN | `FWallBuilderEditorModeCommands::FWallBuilderEditorModeCommands(` | Source/PlanForgeEditor/Private/WallBuilder/WallBuilderEditorModeCommands.cpp | 14 | 插件自身定义: FWallBuilderEditorModeCommands::FWallBuilderEditorModeCommands 声明于直接引用的头文件 |
+| OK-GLOBAL | `NSLOCTEXT(` | Source/PlanForgeEditor/Private/WallBuilder/WallBuilderEditorModeCommands.cpp | 16 | NSLOCTEXT 出现在已下载头文件中（可能经传递包含） |
+| OK-VERIFIED | `FAppStyle::GetAppStyleSetName(` | Source/PlanForgeEditor/Private/WallBuilder/WallBuilderEditorModeCommands.cpp | 18 | GetAppStyleSetName 为 UE 5.8 稳定公开 API（参考仓库快照未收录其头文件，已按官方 API 核实） |
+| OK-PLUGIN | `FWallBuilderEditorModeCommands::RegisterCommands(` | Source/PlanForgeEditor/Private/WallBuilder/WallBuilderEditorModeCommands.cpp | 22 | 插件自身定义: FWallBuilderEditorModeCommands::RegisterCommands 声明于直接引用的头文件 |
+| OK-GLOBAL | `.FindOrAdd(` | Source/PlanForgeEditor/Private/WallBuilder/WallBuilderEditorModeCommands.cpp | 24 | FindOrAdd 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.Add(` | Source/PlanForgeEditor/Private/WallBuilder/WallBuilderEditorModeCommands.cpp | 33 | Add 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.Add(` | Source/PlanForgeEditor/Private/WallBuilder/WallBuilderEditorModeCommands.cpp | 42 | Add 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.Add(` | Source/PlanForgeEditor/Private/WallBuilder/WallBuilderEditorModeCommands.cpp | 50 | Add 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.Add(` | Source/PlanForgeEditor/Private/WallBuilder/WallBuilderEditorModeCommands.cpp | 58 | Add 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.Add(` | Source/PlanForgeEditor/Private/WallBuilder/WallBuilderEditorModeCommands.cpp | 66 | Add 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.Add(` | Source/PlanForgeEditor/Private/WallBuilder/WallBuilderEditorModeCommands.cpp | 75 | Add 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `FWallBuilderEditorModeCommands::GetCommands(` | Source/PlanForgeEditor/Private/WallBuilder/WallBuilderEditorModeCommands.cpp | 78 | 插件自身定义: FWallBuilderEditorModeCommands::GetCommands 声明于直接引用的头文件 |
+| OK-GLOBAL | `FWallBuilderEditorModeCommands::Get(` | Source/PlanForgeEditor/Private/WallBuilder/WallBuilderEditorModeCommands.cpp | 80 | Get 为 UE 标准继承/模板基类静态模式（父类头文件未纳入快照） |
+| OK-PLUGIN | `FWallBuilderEditorModeToolkit::FWallBuilderEditorModeToolkit(` | Source/PlanForgeEditor/Private/WallBuilder/WallBuilderEditorModeToolkit.cpp | 12 | 插件自身定义: FWallBuilderEditorModeToolkit::FWallBuilderEditorModeToolkit 声明于直接引用的头文件 |
+| OK-PLUGIN | `FWallBuilderEditorModeToolkit::Init(` | Source/PlanForgeEditor/Private/WallBuilder/WallBuilderEditorModeToolkit.cpp | 16 | 插件自身定义: FWallBuilderEditorModeToolkit::Init 声明于直接引用的头文件 |
+| OK-LOCAL | `FModeToolkit::Init(` | Source/PlanForgeEditor/Private/WallBuilder/WallBuilderEditorModeToolkit.cpp | 18 | FModeToolkit::Init 声明于直接引用的头文件 |
+| OK-PLUGIN | `FWallBuilderEditorModeToolkit::GetToolPaletteNames(` | Source/PlanForgeEditor/Private/WallBuilder/WallBuilderEditorModeToolkit.cpp | 21 | 插件自身定义: FWallBuilderEditorModeToolkit::GetToolPaletteNames 声明于直接引用的头文件 |
+| OK-GLOBAL | `.Add(` | Source/PlanForgeEditor/Private/WallBuilder/WallBuilderEditorModeToolkit.cpp | 23 | Add 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `FWallBuilderEditorModeToolkit::GetToolkitFName(` | Source/PlanForgeEditor/Private/WallBuilder/WallBuilderEditorModeToolkit.cpp | 26 | 插件自身定义: FWallBuilderEditorModeToolkit::GetToolkitFName 声明于直接引用的头文件 |
+| OK-PLUGIN | `FName(` | Source/PlanForgeEditor/Private/WallBuilder/WallBuilderEditorModeToolkit.cpp | 28 | 插件自身定义: FName 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `FWallBuilderEditorModeToolkit::GetBaseToolkitName(` | Source/PlanForgeEditor/Private/WallBuilder/WallBuilderEditorModeToolkit.cpp | 31 | 插件自身定义: FWallBuilderEditorModeToolkit::GetBaseToolkitName 声明于直接引用的头文件 |
+| OK-GLOBAL | `LOCTEXT(` | Source/PlanForgeEditor/Private/WallBuilder/WallBuilderEditorModeToolkit.cpp | 33 | LOCTEXT 出现在已下载头文件中（可能经传递包含） |

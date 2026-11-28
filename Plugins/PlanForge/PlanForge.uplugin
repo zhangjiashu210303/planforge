@@ -1,10 +1,10 @@
 {
   "FileVersion": 3,
-  "Version": 1,
-  "VersionName": "1.0.0",
+  "Version": 2,
+  "VersionName": "2.0.0",
   "EngineVersion": "5.8.0",
   "FriendlyName": "PlanForge",
-  "Description": "UE 5.8 平面建筑图编辑器：自定义平面图资产、建筑模块资产、Slate 独立编辑器、场景自动建模与 GitHub 同步。",
+  "Description": "UE 5.8 平面建筑图编辑器：自定义平面图资产、建筑模块资产、Slate 独立编辑器、场景自动建模与 GitHub 同步。已完整并入 WallBuilder 的选择/墙/楼板/楼梯/斜坡/参考图工具，全部使用静态网格体。",
   "Category": "Editor",
   "CreatedBy": "zhangjiashu210303",
   "DocsURL": "https://zhangjiashu210303.github.io/planforge/",
