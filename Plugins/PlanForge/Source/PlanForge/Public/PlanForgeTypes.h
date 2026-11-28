@@ -111,4 +111,12 @@ struct PLANFORGE_API FPlanForgeModuleEntry
 
     /** 模块基准长度（米），用于把墙段长度换算为实例缩放。 */
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "PlanForge") double BaseLength = 1.0;
+
+    /**
+     * 该网格在 100% 缩放时的实际尺寸（厘米）。拼搭时 目标尺寸/BaseSize 得到实例缩放，
+     * 使引擎 Cube(100cm) 与自定义 OBJ(如墙 100x24x300cm) 都能正确缩放。
+     * 默认 100cm 立方体；导入脚本会按网格包围盒自动写入。
+     */
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "PlanForge|Mesh")
+    FVector BaseSize = FVector(100, 100, 100);
 };

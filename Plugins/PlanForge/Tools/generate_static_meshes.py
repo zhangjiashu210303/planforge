@@ -12,6 +12,10 @@ OUT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
                    "Content", "PlanForge", "Meshes", "Source")
 
 
+# 生成时记录每个网格的包围盒尺寸（厘米），供 UE 导入脚本写入 BaseSize。
+MESH_SIZES = {}
+
+
 class Mesh:
     def __init__(self):
         self.v = []   # 顶点
@@ -55,13 +59,24 @@ class Mesh:
         for f in faces:
             self.f.append(tuple(base + i for i in f))
 
-    def save(self, name):
+    def save(self, name, center_pivot=True):
         os.makedirs(OUT, exist_ok=True)
         path = os.path.join(OUT, name + ".obj")
+        verts = list(self.v)
+        if center_pivot and verts:
+            # 把顶点平移到以包围盒中心为原点，统一 pivot（与 BuildingActor 的 Location.Z 计算一致）。
+            xs = [v[0] for v in verts]; ys = [v[1] for v in verts]; zs = [v[2] for v in verts]
+            cx = (min(xs) + max(xs)) * 0.5
+            cy = (min(ys) + max(ys)) * 0.5
+            cz = (min(zs) + max(zs)) * 0.5
+            verts = [(x - cx, y - cy, z - cz) for x, y, z in verts]
+            MESH_SIZES[name] = [round(max(xs) - min(xs), 3),
+                                round(max(ys) - min(ys), 3),
+                                round(max(zs) - min(zs), 3)]
         with open(path, "w", encoding="utf-8") as fp:
-            fp.write("# PlanForge static mesh source, Z-up, cm\n")
+            fp.write("# PlanForge static mesh source, Z-up, cm, centered pivot\n")
             fp.write("o {}\n".format(name))
-            for x, y, z in self.v:
+            for x, y, z in verts:
                 fp.write("v {:.3f} {:.3f} {:.3f}\n".format(x, y, z))
             for face in self.f:
                 fp.write("f " + " ".join(str(i + 1) for i in face) + "\n")
@@ -131,6 +146,10 @@ def build_all():
 
 if __name__ == "__main__":
     files = build_all()
+    import json
+    with open(os.path.join(OUT, "mesh_sizes.json"), "w", encoding="utf-8") as fp:
+        json.dump(MESH_SIZES, fp, indent=2)
     print("Generated {} static mesh sources in {}".format(len(files), OUT))
     for f in files:
         print("  ", os.path.basename(f))
+    print("BaseSize manifest:", MESH_SIZES)

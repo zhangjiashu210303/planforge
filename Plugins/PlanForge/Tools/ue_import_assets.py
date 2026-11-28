@@ -180,6 +180,8 @@ def create_default_module(meshes, mat_assets):
         if mat_asset:
             e.set_editor_property("material", mat_asset)
         e.set_editor_property("base_length", 1.0)
+        # 先给 Cube 默认值；下方按 mesh_sizes.json 覆盖为网格真实尺寸
+        e.set_editor_property("base_size", unreal.Vector(100, 100, 100))
         entries.append(e)
     mod.set_editor_property("entries", entries)
 
@@ -189,6 +191,27 @@ def create_default_module(meshes, mat_assets):
         log("auto registered meshes: " + str(n))
     except Exception as e:
         log("auto_register_meshes not available: " + str(e))
+
+    # 写入每个网格的真实基准尺寸 BaseSize，保证拼搭缩放正确。
+    size_path = os.path.join(MESH_SRC, "mesh_sizes.json")
+    sizes = {}
+    if os.path.exists(size_path):
+        with open(size_path, encoding="utf-8") as fp:
+            sizes = json.load(fp)
+    current = list(mod.get_editor_property("entries"))
+    changed = 0
+    for e in current:
+        mesh = e.get_editor_property("static_mesh")
+        if mesh:
+            dims = sizes.get(mesh.get_name())
+            if dims:
+                e.set_editor_property("base_size", unreal.Vector(dims[0], dims[1], dims[2]))
+                changed += 1
+        else:
+            # 未登记网格的条目保持 Cube 默认 100cm
+            e.set_editor_property("base_size", unreal.Vector(100, 100, 100))
+    mod.set_editor_property("entries", current)
+    log("base sizes applied: " + str(changed))
 
     unreal.EditorAssetLibrary.save_loaded_asset(mod)
     log("default module asset saved: " + mod_path)

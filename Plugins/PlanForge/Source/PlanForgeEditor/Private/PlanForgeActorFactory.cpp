@@ -34,11 +34,14 @@ bool UPlanForgeActorFactory::PostSpawnActor(UObject* Asset, AActor* NewActor)
         return false;
     }
     Building->FloorPlan = FloorPlan;
-    Building->ModuleAsset = FloorPlan->ModuleAsset.LoadSynchronous();
-    if (Building->ModuleAsset)
+    UPlanForgeBuildingModule* Module = FloorPlan->ModuleAsset.LoadSynchronous();
+    if (!Module)
     {
-        Building->HeightOverride = FloorPlan->Height;
+        // 平面图未指定模块资产时，创建一个带 Cube 兜底的默认模块，保证拖入即可拼搭。
+        Module = NewObject<UPlanForgeBuildingModule>(Building, TEXT("PF_DefaultRuntimeModule"));
     }
+    Building->ModuleAsset = Module;
+    Building->HeightOverride = FloorPlan->Height;
     Building->RebuildBuilding();
     return true;
 }

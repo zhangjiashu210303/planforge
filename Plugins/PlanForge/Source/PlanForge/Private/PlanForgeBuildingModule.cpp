@@ -1,6 +1,16 @@
 #include "PlanForgeBuildingModule.h"
 #include "Engine/StaticMesh.h"
 #include "Materials/MaterialInterface.h"
+#include "UObject/SoftObjectPath.h"
+
+namespace
+{
+    /** 引擎自带基础立方体：100x100x100cm，pivot 在中心。作为所有模块的默认兜底网格。 */
+    TSoftObjectPtr<UStaticMesh> GetFallbackMesh()
+    {
+        return TSoftObjectPtr<UStaticMesh>(FSoftObjectPath(TEXT("/Engine/BasicShapes/Cube.Cube")));
+    }
+}
 
 UPlanForgeBuildingModule::UPlanForgeBuildingModule()
 {
@@ -20,6 +30,8 @@ UPlanForgeBuildingModule::UPlanForgeBuildingModule()
         E.Key = D.Key;
         E.DisplayName = D.Name;
         E.BaseLength = D.Base;
+        E.StaticMesh = GetFallbackMesh();   // 默认绑定 Cube，保证拖入即可拼搭
+        E.BaseSize = FVector(100, 100, 100);
         Entries.Add(E);
     }
 }

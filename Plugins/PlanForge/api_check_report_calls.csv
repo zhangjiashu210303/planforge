@@ -23,92 +23,94 @@ OK-GLOBAL,.DestroyComponent(,Source/PlanForge/Private/PlanForgeBuildingActor.cpp
 OK-GLOBAL,.Reset(,Source/PlanForge/Private/PlanForgeBuildingActor.cpp,87,Reset 出现在已下载头文件中（可能经传递包含）
 OK-GLOBAL,.DestroyComponent(,Source/PlanForge/Private/PlanForgeBuildingActor.cpp,92,DestroyComponent 出现在已下载头文件中（可能经传递包含）
 OK-GLOBAL,.Reset(,Source/PlanForge/Private/PlanForgeBuildingActor.cpp,95,Reset 出现在已下载头文件中（可能经传递包含）
-OK-LOCAL,FMath::Max(,Source/PlanForge/Private/PlanForgeBuildingActor.cpp,105,FMath::Max 声明于直接引用的头文件
-OK-GLOBAL,.GetPathName(,Source/PlanForge/Private/PlanForgeBuildingActor.cpp,117,GetPathName 出现在已下载头文件中（可能经传递包含）
-OK-GLOBAL,.GetPathName(,Source/PlanForge/Private/PlanForgeBuildingActor.cpp,117,GetPathName 出现在已下载头文件中（可能经传递包含）
-OK-PLUGIN,TEXT(,Source/PlanForge/Private/PlanForgeBuildingActor.cpp,117,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
-OK-PLUGIN,TEXT(,Source/PlanForge/Private/PlanForgeBuildingActor.cpp,117,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
-OK-GLOBAL,.Find(,Source/PlanForge/Private/PlanForgeBuildingActor.cpp,118,Find 出现在已下载头文件中（可能经传递包含）
-OK-PLUGIN,.GetName(,Source/PlanForge/Private/PlanForgeBuildingActor.cpp,122,插件自身定义: GetName 出现在已下载头文件中（可能经传递包含）
-OK-PLUGIN,.Num(,Source/PlanForge/Private/PlanForgeBuildingActor.cpp,122,插件自身定义: Num 出现在已下载头文件中（可能经传递包含）
-OK-PLUGIN,FName(,Source/PlanForge/Private/PlanForgeBuildingActor.cpp,122,插件自身定义: FName 出现在已下载头文件中（可能经传递包含）
-OK-GLOBAL,FString::Printf(,Source/PlanForge/Private/PlanForgeBuildingActor.cpp,122,FString::Printf 为模板别名调用（UE_STRING_CLASS::Printf（5.8 字符串类宏别名））
-OK-PLUGIN,TEXT(,Source/PlanForge/Private/PlanForgeBuildingActor.cpp,122,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
-OK-GLOBAL,.SetStaticMesh(,Source/PlanForge/Private/PlanForgeBuildingActor.cpp,124,SetStaticMesh 出现在已下载头文件中（可能经传递包含）
-OK-GLOBAL,.SetMaterial(,Source/PlanForge/Private/PlanForgeBuildingActor.cpp,127,SetMaterial 出现在已下载头文件中（可能经传递包含）
-OK-GLOBAL,.SetMobility(,Source/PlanForge/Private/PlanForgeBuildingActor.cpp,129,SetMobility 出现在已下载头文件中（可能经传递包含）
-OK-GLOBAL,.SetupAttachment(,Source/PlanForge/Private/PlanForgeBuildingActor.cpp,130,SetupAttachment 出现在已下载头文件中（可能经传递包含）
-OK-GLOBAL,.RegisterComponent(,Source/PlanForge/Private/PlanForgeBuildingActor.cpp,131,RegisterComponent 出现在已下载头文件中（可能经传递包含）
-OK-GLOBAL,.Add(,Source/PlanForge/Private/PlanForgeBuildingActor.cpp,133,Add 出现在已下载头文件中（可能经传递包含）
+OK-LOCAL,FMath::Max(,Source/PlanForge/Private/PlanForgeBuildingActor.cpp,106,FMath::Max 声明于直接引用的头文件
+OK-GLOBAL,.GetPathName(,Source/PlanForge/Private/PlanForgeBuildingActor.cpp,118,GetPathName 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,.GetPathName(,Source/PlanForge/Private/PlanForgeBuildingActor.cpp,118,GetPathName 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,TEXT(,Source/PlanForge/Private/PlanForgeBuildingActor.cpp,118,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,TEXT(,Source/PlanForge/Private/PlanForgeBuildingActor.cpp,118,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,.Find(,Source/PlanForge/Private/PlanForgeBuildingActor.cpp,119,Find 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,.GetName(,Source/PlanForge/Private/PlanForgeBuildingActor.cpp,123,插件自身定义: GetName 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,.Num(,Source/PlanForge/Private/PlanForgeBuildingActor.cpp,123,插件自身定义: Num 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,FName(,Source/PlanForge/Private/PlanForgeBuildingActor.cpp,123,插件自身定义: FName 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,FString::Printf(,Source/PlanForge/Private/PlanForgeBuildingActor.cpp,123,FString::Printf 为模板别名调用（UE_STRING_CLASS::Printf（5.8 字符串类宏别名））
+OK-PLUGIN,TEXT(,Source/PlanForge/Private/PlanForgeBuildingActor.cpp,123,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,.SetStaticMesh(,Source/PlanForge/Private/PlanForgeBuildingActor.cpp,125,SetStaticMesh 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,.SetMaterial(,Source/PlanForge/Private/PlanForgeBuildingActor.cpp,128,SetMaterial 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,.SetMobility(,Source/PlanForge/Private/PlanForgeBuildingActor.cpp,130,SetMobility 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,.SetupAttachment(,Source/PlanForge/Private/PlanForgeBuildingActor.cpp,131,SetupAttachment 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,.RegisterComponent(,Source/PlanForge/Private/PlanForgeBuildingActor.cpp,132,RegisterComponent 出现在已下载头文件中（可能经传递包含）
 OK-GLOBAL,.Add(,Source/PlanForge/Private/PlanForgeBuildingActor.cpp,134,Add 出现在已下载头文件中（可能经传递包含）
-OK-PLUGIN,.FindEntry(,Source/PlanForge/Private/PlanForgeBuildingActor.cpp,145,插件自身定义: FindEntry 出现在已下载头文件中（可能经传递包含）
-OK-GLOBAL,FVector::Dist(,Source/PlanForge/Private/PlanForgeBuildingActor.cpp,162,FVector::Dist 为模板别名调用（TVector<double>::Dist）
-OK-GLOBAL,FVector(,Source/PlanForge/Private/PlanForgeBuildingActor.cpp,163,FVector 为 UE 模板向量类型（TVector/TVector2 别名）的构造
-OK-LOCAL,FMath::Atan2(,Source/PlanForge/Private/PlanForgeBuildingActor.cpp,164,FMath::Atan2 声明于直接引用的头文件
-OK-LOCAL,FMath::RadiansToDegrees(,Source/PlanForge/Private/PlanForgeBuildingActor.cpp,164,FMath::RadiansToDegrees 声明于直接引用的头文件
-OK-GLOBAL,FRotator(,Source/PlanForge/Private/PlanForgeBuildingActor.cpp,164,FRotator 出现在已下载头文件中（可能经传递包含）
-OK-LOCAL,FMath::Max(,Source/PlanForge/Private/PlanForgeBuildingActor.cpp,165,FMath::Max 声明于直接引用的头文件
-OK-GLOBAL,FVector(,Source/PlanForge/Private/PlanForgeBuildingActor.cpp,165,FVector 为 UE 模板向量类型（TVector/TVector2 别名）的构造
-OK-LOCAL,FMath::Max(,Source/PlanForge/Private/PlanForgeBuildingActor.cpp,169,FMath::Max 声明于直接引用的头文件
-OK-LOCAL,FMath::DegreesToRadians(,Source/PlanForge/Private/PlanForgeBuildingActor.cpp,170,FMath::DegreesToRadians 声明于直接引用的头文件
-OK-LOCAL,FMath::Min(,Source/PlanForge/Private/PlanForgeBuildingActor.cpp,175,FMath::Min 声明于直接引用的头文件
-OK-GLOBAL,FVector(,Source/PlanForge/Private/PlanForgeBuildingActor.cpp,178,FVector 为 UE 模板向量类型（TVector/TVector2 别名）的构造
-OK-GLOBAL,FVector(,Source/PlanForge/Private/PlanForgeBuildingActor.cpp,179,FVector 为 UE 模板向量类型（TVector/TVector2 别名）的构造
-OK-GLOBAL,FRotator(,Source/PlanForge/Private/PlanForgeBuildingActor.cpp,180,FRotator 出现在已下载头文件中（可能经传递包含）
-OK-GLOBAL,FVector(,Source/PlanForge/Private/PlanForgeBuildingActor.cpp,181,FVector 为 UE 模板向量类型（TVector/TVector2 别名）的构造
+OK-GLOBAL,.Add(,Source/PlanForge/Private/PlanForgeBuildingActor.cpp,135,Add 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,.FindEntry(,Source/PlanForge/Private/PlanForgeBuildingActor.cpp,146,插件自身定义: FindEntry 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,.GetMin(,Source/PlanForge/Private/PlanForgeBuildingActor.cpp,160,GetMin 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,FVector(,Source/PlanForge/Private/PlanForgeBuildingActor.cpp,160,FVector 为 UE 模板向量类型（TVector/TVector2 别名）的构造
+OK-GLOBAL,FVector::Dist(,Source/PlanForge/Private/PlanForgeBuildingActor.cpp,169,FVector::Dist 为模板别名调用（TVector<double>::Dist）
+OK-LOCAL,FMath::Atan2(,Source/PlanForge/Private/PlanForgeBuildingActor.cpp,171,FMath::Atan2 声明于直接引用的头文件
+OK-LOCAL,FMath::RadiansToDegrees(,Source/PlanForge/Private/PlanForgeBuildingActor.cpp,171,FMath::RadiansToDegrees 声明于直接引用的头文件
+OK-GLOBAL,FRotator(,Source/PlanForge/Private/PlanForgeBuildingActor.cpp,171,FRotator 出现在已下载头文件中（可能经传递包含）
+OK-LOCAL,FMath::Max(,Source/PlanForge/Private/PlanForgeBuildingActor.cpp,172,FMath::Max 声明于直接引用的头文件
+OK-GLOBAL,FVector(,Source/PlanForge/Private/PlanForgeBuildingActor.cpp,172,FVector 为 UE 模板向量类型（TVector/TVector2 别名）的构造
+OK-LOCAL,FMath::Max(,Source/PlanForge/Private/PlanForgeBuildingActor.cpp,173,FMath::Max 声明于直接引用的头文件
+OK-LOCAL,FMath::Max(,Source/PlanForge/Private/PlanForgeBuildingActor.cpp,178,FMath::Max 声明于直接引用的头文件
+OK-LOCAL,FMath::Min(,Source/PlanForge/Private/PlanForgeBuildingActor.cpp,183,FMath::Min 声明于直接引用的头文件
 OK-GLOBAL,FVector(,Source/PlanForge/Private/PlanForgeBuildingActor.cpp,185,FVector 为 UE 模板向量类型（TVector/TVector2 别名）的构造
-OK-GLOBAL,FVector(,Source/PlanForge/Private/PlanForgeBuildingActor.cpp,186,FVector 为 UE 模板向量类型（TVector/TVector2 别名）的构造
-OK-GLOBAL,FRotator(,Source/PlanForge/Private/PlanForgeBuildingActor.cpp,187,FRotator 出现在已下载头文件中（可能经传递包含）
-OK-LOCAL,FMath::Max(,Source/PlanForge/Private/PlanForgeBuildingActor.cpp,189,FMath::Max 声明于直接引用的头文件
-OK-LOCAL,FMath::Max(,Source/PlanForge/Private/PlanForgeBuildingActor.cpp,189,FMath::Max 声明于直接引用的头文件
-OK-GLOBAL,FVector(,Source/PlanForge/Private/PlanForgeBuildingActor.cpp,189,FVector 为 UE 模板向量类型（TVector/TVector2 别名）的构造
-OK-GLOBAL,.LoadSynchronous(,Source/PlanForge/Private/PlanForgeBuildingActor.cpp,195,LoadSynchronous 出现在已下载头文件中（可能经传递包含）
-OK-GLOBAL,.LoadSynchronous(,Source/PlanForge/Private/PlanForgeBuildingActor.cpp,198,LoadSynchronous 出现在已下载头文件中（可能经传递包含）
-OK-GLOBAL,.LoadSynchronous(,Source/PlanForge/Private/PlanForgeBuildingActor.cpp,201,LoadSynchronous 出现在已下载头文件中（可能经传递包含）
-OK-GLOBAL,.AddInstance(,Source/PlanForge/Private/PlanForgeBuildingActor.cpp,205,AddInstance 出现在已下载头文件中（可能经传递包含）
-OK-GLOBAL,.LoadSynchronous(,Source/PlanForge/Private/PlanForgeBuildingActor.cpp,208,LoadSynchronous 出现在已下载头文件中（可能经传递包含）
-OK-PLUGIN,.Num(,Source/PlanForge/Private/PlanForgeBuildingActor.cpp,210,插件自身定义: Num 出现在已下载头文件中（可能经传递包含）
-OK-PLUGIN,FName(,Source/PlanForge/Private/PlanForgeBuildingActor.cpp,210,插件自身定义: FName 出现在已下载头文件中（可能经传递包含）
-OK-GLOBAL,FString::Printf(,Source/PlanForge/Private/PlanForgeBuildingActor.cpp,210,FString::Printf 为模板别名调用（UE_STRING_CLASS::Printf（5.8 字符串类宏别名））
-OK-PLUGIN,TEXT(,Source/PlanForge/Private/PlanForgeBuildingActor.cpp,210,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
-OK-GLOBAL,.SetChildActorClass(,Source/PlanForge/Private/PlanForgeBuildingActor.cpp,211,SetChildActorClass 出现在已下载头文件中（可能经传递包含）
-OK-GLOBAL,.SetupAttachment(,Source/PlanForge/Private/PlanForgeBuildingActor.cpp,212,SetupAttachment 出现在已下载头文件中（可能经传递包含）
-OK-GLOBAL,.SetRelativeTransform(,Source/PlanForge/Private/PlanForgeBuildingActor.cpp,213,SetRelativeTransform 出现在已下载头文件中（可能经传递包含）
-OK-GLOBAL,.RegisterComponent(,Source/PlanForge/Private/PlanForgeBuildingActor.cpp,214,RegisterComponent 出现在已下载头文件中（可能经传递包含）
-OK-GLOBAL,.Add(,Source/PlanForge/Private/PlanForgeBuildingActor.cpp,216,Add 出现在已下载头文件中（可能经传递包含）
-OK-GLOBAL,.GetChildActor(,Source/PlanForge/Private/PlanForgeBuildingActor.cpp,221,GetChildActor 出现在已下载头文件中（可能经传递包含）
-OK-GLOBAL,.GetNumMaterials(,Source/PlanForge/Private/PlanForgeBuildingActor.cpp,229,GetNumMaterials 出现在已下载头文件中（可能经传递包含）
-OK-GLOBAL,.SetMaterial(,Source/PlanForge/Private/PlanForgeBuildingActor.cpp,232,SetMaterial 出现在已下载头文件中（可能经传递包含）
-OK-GLOBAL,.SetMaterial(,Source/PlanForge/Private/PlanForgeBuildingActor.cpp,236,SetMaterial 出现在已下载头文件中（可能经传递包含）
-OK-PLUGIN,UPlanForgeBuildingModule::UPlanForgeBuildingModule(,Source/PlanForge/Private/PlanForgeBuildingModule.cpp,5,插件自身定义: UPlanForgeBuildingModule::UPlanForgeBuildingModule 声明于直接引用的头文件
-OK-PLUGIN,TEXT(,Source/PlanForge/Private/PlanForgeBuildingModule.cpp,9,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
-OK-PLUGIN,TEXT(,Source/PlanForge/Private/PlanForgeBuildingModule.cpp,9,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
-OK-PLUGIN,TEXT(,Source/PlanForge/Private/PlanForgeBuildingModule.cpp,10,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
-OK-PLUGIN,TEXT(,Source/PlanForge/Private/PlanForgeBuildingModule.cpp,10,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,FRotator(,Source/PlanForge/Private/PlanForgeBuildingActor.cpp,186,FRotator 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,FVector(,Source/PlanForge/Private/PlanForgeBuildingActor.cpp,187,FVector 为 UE 模板向量类型（TVector/TVector2 别名）的构造
+OK-GLOBAL,FVector(,Source/PlanForge/Private/PlanForgeBuildingActor.cpp,191,FVector 为 UE 模板向量类型（TVector/TVector2 别名）的构造
+OK-GLOBAL,FRotator(,Source/PlanForge/Private/PlanForgeBuildingActor.cpp,193,FRotator 出现在已下载头文件中（可能经传递包含）
+OK-LOCAL,FMath::Max(,Source/PlanForge/Private/PlanForgeBuildingActor.cpp,196,FMath::Max 声明于直接引用的头文件
+OK-GLOBAL,FVector(,Source/PlanForge/Private/PlanForgeBuildingActor.cpp,196,FVector 为 UE 模板向量类型（TVector/TVector2 别名）的构造
+OK-LOCAL,FMath::Max(,Source/PlanForge/Private/PlanForgeBuildingActor.cpp,197,FMath::Max 声明于直接引用的头文件
+OK-GLOBAL,FVector(,Source/PlanForge/Private/PlanForgeBuildingActor.cpp,202,FVector 为 UE 模板向量类型（TVector/TVector2 别名）的构造
+OK-GLOBAL,.LoadSynchronous(,Source/PlanForge/Private/PlanForgeBuildingActor.cpp,207,LoadSynchronous 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,.LoadSynchronous(,Source/PlanForge/Private/PlanForgeBuildingActor.cpp,210,LoadSynchronous 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,.LoadSynchronous(,Source/PlanForge/Private/PlanForgeBuildingActor.cpp,213,LoadSynchronous 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,.AddInstance(,Source/PlanForge/Private/PlanForgeBuildingActor.cpp,217,AddInstance 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,.LoadSynchronous(,Source/PlanForge/Private/PlanForgeBuildingActor.cpp,220,LoadSynchronous 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,.Num(,Source/PlanForge/Private/PlanForgeBuildingActor.cpp,222,插件自身定义: Num 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,FName(,Source/PlanForge/Private/PlanForgeBuildingActor.cpp,222,插件自身定义: FName 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,FString::Printf(,Source/PlanForge/Private/PlanForgeBuildingActor.cpp,222,FString::Printf 为模板别名调用（UE_STRING_CLASS::Printf（5.8 字符串类宏别名））
+OK-PLUGIN,TEXT(,Source/PlanForge/Private/PlanForgeBuildingActor.cpp,222,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,.SetChildActorClass(,Source/PlanForge/Private/PlanForgeBuildingActor.cpp,223,SetChildActorClass 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,.SetupAttachment(,Source/PlanForge/Private/PlanForgeBuildingActor.cpp,224,SetupAttachment 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,.SetRelativeTransform(,Source/PlanForge/Private/PlanForgeBuildingActor.cpp,225,SetRelativeTransform 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,.RegisterComponent(,Source/PlanForge/Private/PlanForgeBuildingActor.cpp,226,RegisterComponent 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,.Add(,Source/PlanForge/Private/PlanForgeBuildingActor.cpp,228,Add 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,.GetChildActor(,Source/PlanForge/Private/PlanForgeBuildingActor.cpp,233,GetChildActor 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,.GetNumMaterials(,Source/PlanForge/Private/PlanForgeBuildingActor.cpp,241,GetNumMaterials 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,.SetMaterial(,Source/PlanForge/Private/PlanForgeBuildingActor.cpp,244,SetMaterial 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,.SetMaterial(,Source/PlanForge/Private/PlanForgeBuildingActor.cpp,248,SetMaterial 出现在已下载头文件中（可能经传递包含）
 OK-PLUGIN,TEXT(,Source/PlanForge/Private/PlanForgeBuildingModule.cpp,11,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
-OK-PLUGIN,TEXT(,Source/PlanForge/Private/PlanForgeBuildingModule.cpp,11,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
-OK-PLUGIN,TEXT(,Source/PlanForge/Private/PlanForgeBuildingModule.cpp,12,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
-OK-PLUGIN,TEXT(,Source/PlanForge/Private/PlanForgeBuildingModule.cpp,12,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
-OK-PLUGIN,TEXT(,Source/PlanForge/Private/PlanForgeBuildingModule.cpp,13,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
-OK-PLUGIN,TEXT(,Source/PlanForge/Private/PlanForgeBuildingModule.cpp,13,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
-OK-PLUGIN,TEXT(,Source/PlanForge/Private/PlanForgeBuildingModule.cpp,14,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
-OK-PLUGIN,TEXT(,Source/PlanForge/Private/PlanForgeBuildingModule.cpp,14,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
-OK-PLUGIN,TEXT(,Source/PlanForge/Private/PlanForgeBuildingModule.cpp,15,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
-OK-PLUGIN,TEXT(,Source/PlanForge/Private/PlanForgeBuildingModule.cpp,15,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
-OK-GLOBAL,.Add(,Source/PlanForge/Private/PlanForgeBuildingModule.cpp,23,Add 出现在已下载头文件中（可能经传递包含）
-OK-PLUGIN,UPlanForgeBuildingModule::FindEntry(,Source/PlanForge/Private/PlanForgeBuildingModule.cpp,27,插件自身定义: UPlanForgeBuildingModule::FindEntry 声明于直接引用的头文件
-OK-PLUGIN,UPlanForgeBuildingModule::AutoRegisterMeshes(,Source/PlanForge/Private/PlanForgeBuildingModule.cpp,39,插件自身定义: UPlanForgeBuildingModule::AutoRegisterMeshes 声明于直接引用的头文件
-OK-PLUGIN,.GetName(,Source/PlanForge/Private/PlanForgeBuildingModule.cpp,48,插件自身定义: GetName 出现在已下载头文件中（可能经传递包含）
-OK-GLOBAL,.RemoveFromStart(,Source/PlanForge/Private/PlanForgeBuildingModule.cpp,50,RemoveFromStart 出现在已下载头文件中（可能经传递包含）
-OK-PLUGIN,TEXT(,Source/PlanForge/Private/PlanForgeBuildingModule.cpp,50,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
-OK-GLOBAL,.RemoveFromStart(,Source/PlanForge/Private/PlanForgeBuildingModule.cpp,51,RemoveFromStart 出现在已下载头文件中（可能经传递包含）
-OK-PLUGIN,TEXT(,Source/PlanForge/Private/PlanForgeBuildingModule.cpp,51,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
-OK-GLOBAL,.IsEmpty(,Source/PlanForge/Private/PlanForgeBuildingModule.cpp,52,IsEmpty 出现在已下载头文件中（可能经传递包含）
-OK-GLOBAL,.Get(,Source/PlanForge/Private/PlanForgeBuildingModule.cpp,59,Get 为 UE 标准继承/模板基类静态模式（父类头文件未纳入快照）
-OK-GLOBAL,.Add(,Source/PlanForge/Private/PlanForgeBuildingModule.cpp,71,Add 出现在已下载头文件中（可能经传递包含）
-OK-PLUGIN,UPlanForgeBuildingModule::SetMaterialForKey(,Source/PlanForge/Private/PlanForgeBuildingModule.cpp,78,插件自身定义: UPlanForgeBuildingModule::SetMaterialForKey 声明于直接引用的头文件
-OK-GLOBAL,.ToString(,Source/PlanForge/Private/PlanForgeBuildingModule.cpp,88,ToString 出现在已下载头文件中（可能经传递包含）
-OK-GLOBAL,.Add(,Source/PlanForge/Private/PlanForgeBuildingModule.cpp,90,Add 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,UPlanForgeBuildingModule::UPlanForgeBuildingModule(,Source/PlanForge/Private/PlanForgeBuildingModule.cpp,15,插件自身定义: UPlanForgeBuildingModule::UPlanForgeBuildingModule 声明于直接引用的头文件
+OK-PLUGIN,TEXT(,Source/PlanForge/Private/PlanForgeBuildingModule.cpp,19,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,TEXT(,Source/PlanForge/Private/PlanForgeBuildingModule.cpp,19,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,TEXT(,Source/PlanForge/Private/PlanForgeBuildingModule.cpp,20,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,TEXT(,Source/PlanForge/Private/PlanForgeBuildingModule.cpp,20,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,TEXT(,Source/PlanForge/Private/PlanForgeBuildingModule.cpp,21,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,TEXT(,Source/PlanForge/Private/PlanForgeBuildingModule.cpp,21,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,TEXT(,Source/PlanForge/Private/PlanForgeBuildingModule.cpp,22,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,TEXT(,Source/PlanForge/Private/PlanForgeBuildingModule.cpp,22,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,TEXT(,Source/PlanForge/Private/PlanForgeBuildingModule.cpp,23,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,TEXT(,Source/PlanForge/Private/PlanForgeBuildingModule.cpp,23,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,TEXT(,Source/PlanForge/Private/PlanForgeBuildingModule.cpp,24,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,TEXT(,Source/PlanForge/Private/PlanForgeBuildingModule.cpp,24,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,TEXT(,Source/PlanForge/Private/PlanForgeBuildingModule.cpp,25,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,TEXT(,Source/PlanForge/Private/PlanForgeBuildingModule.cpp,25,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,FVector(,Source/PlanForge/Private/PlanForgeBuildingModule.cpp,34,FVector 为 UE 模板向量类型（TVector/TVector2 别名）的构造
+OK-GLOBAL,.Add(,Source/PlanForge/Private/PlanForgeBuildingModule.cpp,35,Add 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,UPlanForgeBuildingModule::FindEntry(,Source/PlanForge/Private/PlanForgeBuildingModule.cpp,39,插件自身定义: UPlanForgeBuildingModule::FindEntry 声明于直接引用的头文件
+OK-PLUGIN,UPlanForgeBuildingModule::AutoRegisterMeshes(,Source/PlanForge/Private/PlanForgeBuildingModule.cpp,51,插件自身定义: UPlanForgeBuildingModule::AutoRegisterMeshes 声明于直接引用的头文件
+OK-PLUGIN,.GetName(,Source/PlanForge/Private/PlanForgeBuildingModule.cpp,60,插件自身定义: GetName 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,.RemoveFromStart(,Source/PlanForge/Private/PlanForgeBuildingModule.cpp,62,RemoveFromStart 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,TEXT(,Source/PlanForge/Private/PlanForgeBuildingModule.cpp,62,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,.RemoveFromStart(,Source/PlanForge/Private/PlanForgeBuildingModule.cpp,63,RemoveFromStart 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,TEXT(,Source/PlanForge/Private/PlanForgeBuildingModule.cpp,63,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,.IsEmpty(,Source/PlanForge/Private/PlanForgeBuildingModule.cpp,64,IsEmpty 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,.Get(,Source/PlanForge/Private/PlanForgeBuildingModule.cpp,71,Get 为 UE 标准继承/模板基类静态模式（父类头文件未纳入快照）
+OK-GLOBAL,.Add(,Source/PlanForge/Private/PlanForgeBuildingModule.cpp,83,Add 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,UPlanForgeBuildingModule::SetMaterialForKey(,Source/PlanForge/Private/PlanForgeBuildingModule.cpp,90,插件自身定义: UPlanForgeBuildingModule::SetMaterialForKey 声明于直接引用的头文件
+OK-GLOBAL,.ToString(,Source/PlanForge/Private/PlanForgeBuildingModule.cpp,100,ToString 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,.Add(,Source/PlanForge/Private/PlanForgeBuildingModule.cpp,102,Add 出现在已下载头文件中（可能经传递包含）
 OK-PLUGIN,UPlanForgeFloorPlan::UPlanForgeFloorPlan(,Source/PlanForge/Private/PlanForgeFloorPlan.cpp,3,插件自身定义: UPlanForgeFloorPlan::UPlanForgeFloorPlan 声明于直接引用的头文件
 OK-PLUGIN,UPlanForgeFloorPlan::AddDefaultLayers(,Source/PlanForge/Private/PlanForgeFloorPlan.cpp,8,插件自身定义: UPlanForgeFloorPlan::AddDefaultLayers 声明于直接引用的头文件
 OK-PLUGIN,.Num(,Source/PlanForge/Private/PlanForgeFloorPlan.cpp,10,插件自身定义: Num 出现在已下载头文件中（可能经传递包含）
@@ -600,6 +602,7 @@ OK-PLUGIN,TEXT(,Source/PlanForge/Public/PlanForgeTypes.h,38,插件自身定义: 
 OK-PLUGIN,TEXT(,Source/PlanForge/Public/PlanForgeTypes.h,81,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
 OK-PLUGIN,TEXT(,Source/PlanForge/Public/PlanForgeTypes.h,82,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
 OK-PLUGIN,TEXT(,Source/PlanForge/Public/PlanForgeTypes.h,100,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,FVector(,Source/PlanForge/Public/PlanForgeTypes.h,121,FVector 为 UE 模板向量类型（TVector/TVector2 别名）的构造
 OK-PLUGIN,.Num(,Source/PlanForge/Public/WallBuilder/WallBuilderFloorActor.h,76,插件自身定义: Num 出现在已下载头文件中（可能经传递包含）
 OK-GLOBAL,FVector(,Source/PlanForge/Public/WallBuilder/WallBuilderRampActor.h,22,FVector 为 UE 模板向量类型（TVector/TVector2 别名）的构造
 OK-GLOBAL,FVector(,Source/PlanForge/Public/WallBuilder/WallBuilderStairActor.h,25,FVector 为 UE 模板向量类型（TVector/TVector2 别名）的构造
@@ -618,7 +621,8 @@ OK-PLUGIN,UPlanForgeActorFactory::GetDefaultActor(,Source/PlanForgeEditor/Privat
 OK-GLOBAL,APlanForgeBuildingActor::StaticClass(,Source/PlanForgeEditor/Private/PlanForgeActorFactory.cpp,25,APlanForgeBuildingActor::StaticClass 由 UCLASS/USTRUCT 反射宏自动生成
 OK-PLUGIN,UPlanForgeActorFactory::PostSpawnActor(,Source/PlanForgeEditor/Private/PlanForgeActorFactory.cpp,28,插件自身定义: UPlanForgeActorFactory::PostSpawnActor 声明于直接引用的头文件
 OK-GLOBAL,.LoadSynchronous(,Source/PlanForgeEditor/Private/PlanForgeActorFactory.cpp,37,LoadSynchronous 出现在已下载头文件中（可能经传递包含）
-OK-PLUGIN,.RebuildBuilding(,Source/PlanForgeEditor/Private/PlanForgeActorFactory.cpp,42,插件自身定义: RebuildBuilding 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/PlanForgeActorFactory.cpp,41,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,.RebuildBuilding(,Source/PlanForgeEditor/Private/PlanForgeActorFactory.cpp,45,插件自身定义: RebuildBuilding 出现在已下载头文件中（可能经传递包含）
 OK-PLUGIN,FPlanForgeFloorPlanActions::GetSupportedClass(,Source/PlanForgeEditor/Private/PlanForgeAssetActions.cpp,11,插件自身定义: FPlanForgeFloorPlanActions::GetSupportedClass 声明于直接引用的头文件
 OK-GLOBAL,UPlanForgeFloorPlan::StaticClass(,Source/PlanForgeEditor/Private/PlanForgeAssetActions.cpp,13,UPlanForgeFloorPlan::StaticClass 由 UCLASS/USTRUCT 反射宏自动生成
 OK-PLUGIN,FPlanForgeFloorPlanActions::GetCategories(,Source/PlanForgeEditor/Private/PlanForgeAssetActions.cpp,16,插件自身定义: FPlanForgeFloorPlanActions::GetCategories 声明于直接引用的头文件

@@ -41,6 +41,9 @@ private:
     UPROPERTY() TArray<TObjectPtr<UInstancedStaticMeshComponent>> GeneratedComponents;
     UPROPERTY() TArray<TObjectPtr<UChildActorComponent>> GeneratedBlueprints;
 
+    /** 单调递增，保证每次重建的组件名唯一，避免与已销毁对象重名。 */
+    int32 BuildSerial = 0;
+
     double GetLayerZOffset(const FString& LayerKey) const;
     FVector2D GetLayerAnchor(const FString& LayerKey) const;
     FName GetObjectKey(EPlanForgeObjectType Type) const;

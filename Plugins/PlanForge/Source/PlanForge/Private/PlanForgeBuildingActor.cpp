@@ -93,6 +93,7 @@ void APlanForgeBuildingActor::RebuildBuilding()
         }
     }
     GeneratedBlueprints.Reset();
+    ++BuildSerial;
 
     if (!FloorPlan || !ModuleAsset)
     {
@@ -119,7 +120,7 @@ void APlanForgeBuildingActor::RebuildBuilding()
         {
             return *Found;
         }
-        const FName CompName = FName(*FString::Printf(TEXT("PF_%s_%d"), *Mesh->GetName(), GeneratedComponents.Num()));
+        const FName CompName = FName(*FString::Printf(TEXT("PF_%s_S%d_%d"), *Mesh->GetName(), BuildSerial, GeneratedComponents.Num()));
         UInstancedStaticMeshComponent* Comp = NewObject<UInstancedStaticMeshComponent>(this, CompName);
         Comp->SetStaticMesh(Mesh);
         if (Material)
@@ -155,39 +156,50 @@ void APlanForgeBuildingActor::RebuildBuilding()
         FRotator Rotation = FRotator::ZeroRotator;
         FVector Scale = FVector::OneVector;
 
+        // 网格在 100% 缩放时的真实尺寸（厘米），默认 Cube 为 100cm 立方体。
+        const FVector BaseSize = Entry->BaseSize.GetMin() > 0 ? Entry->BaseSize : FVector(100, 100, 100);
+        // 目标世界尺寸（厘米）；所有网格 pivot 视作几何中心，故 中心Z = 层偏移 + 底面Z + 高度/2。
+        FVector TargetSize(100, 100, 100);
+        double BottomZ = 0.0;
+
         if (Obj.Type == EPlanForgeObjectType::Wall)
         {
             const FVector A(Obj.X1 * MetersToCm, Obj.Y1 * MetersToCm, 0);
             const FVector B(Obj.X2 * MetersToCm, Obj.Y2 * MetersToCm, 0);
             const float Length = FVector::Dist(A, B);
-            Location = (A + B) * 0.5f + PlanAnchor + FVector(0, 0, Z);
+            Location = (A + B) * 0.5f + PlanAnchor;
             Rotation = FRotator(0, FMath::RadiansToDegrees(FMath::Atan2(B.Y - A.Y, B.X - A.X)), 0);
-            Scale = FVector(Length / 100.0f, FMath::Max(0.1f, (float)(Obj.Thickness)), HeightCm / 100.0f);
+            TargetSize = FVector(FMath::Max(1.0f, Length),
+                                 FMath::Max(1.0f, (float)Obj.Thickness * 100.0f), HeightCm);
+            BottomZ = 0.0;
         }
         else if (Obj.Type == EPlanForgeObjectType::Door || Obj.Type == EPlanForgeObjectType::Window)
         {
             const float W = FMath::Max(0.2f, (float)Obj.Width) * 100.0f;
-            const float Rad = FMath::DegreesToRadians((float)Obj.Angle);
             const bool bDoor = Obj.Type == EPlanForgeObjectType::Door;
 
-            // 洞口高度：门贴近地面（0.85 层高），窗居中并留出窗台（0.5 层高，窗台 0.9m）。
+            // 洞口高度：门贴近地面（85% 层高），窗居中并留出窗台（层高 30% 且不超过 0.9m）。
             const double OpenHeightCm = (bDoor ? BuildingHeight * 0.85 : BuildingHeight * 0.5) * MetersToCm;
-            const double BaseCm = bDoor ? 0.0 : FMath::Min(90.0, BuildingHeight * MetersToCm * 0.3);
-            const double CenterZCm = BaseCm + OpenHeightCm * 0.5;
+            BottomZ = bDoor ? 0.0 : FMath::Min(90.0, BuildingHeight * MetersToCm * 0.3);
 
-            Location = FVector((float)Obj.X * MetersToCm, (float)Obj.Y * MetersToCm, CenterZCm)
-                + PlanAnchor + FVector(0, 0, Z);
+            Location = FVector((float)Obj.X * MetersToCm, (float)Obj.Y * MetersToCm, 0) + PlanAnchor;
             Rotation = FRotator(0, (float)Obj.Angle, 0);
-            Scale = FVector(W / 100.0f, 0.25f, OpenHeightCm / 100.0f);
+            TargetSize = FVector(W, 25.0, OpenHeightCm);
         }
         else
         {
             Location = FVector((float)(Obj.X + Obj.W * 0.5) * MetersToCm, (float)(Obj.Y + Obj.H * 0.5) * MetersToCm, 0)
-                + PlanAnchor + FVector(0, 0, Z);
+                + PlanAnchor;
             Rotation = FRotator(0, (float)Obj.Angle, 0);
-            const double ObjHeight = Obj.Type == EPlanForgeObjectType::Column ? BuildingHeight : BuildingHeight * 0.35;
-            Scale = FVector(FMath::Max(0.1f, (float)Obj.W), FMath::Max(0.1f, (float)Obj.H), ObjHeight / 100.0f);
+            const double ObjHeightCm = Obj.Type == EPlanForgeObjectType::Column
+                ? HeightCm : HeightCm * 0.35;
+            TargetSize = FVector(FMath::Max(1.0f, (float)Obj.W * 100.0f),
+                                 FMath::Max(1.0f, (float)Obj.H * 100.0f), ObjHeightCm);
+            BottomZ = 0.0;
         }
+
+        Location.Z = Z + BottomZ + TargetSize.Z * 0.5;
+        Scale = FVector(TargetSize.X / BaseSize.X, TargetSize.Y / BaseSize.Y, TargetSize.Z / BaseSize.Z);
 
         const FTransform Xform(Rotation, Location, Scale);
 
@@ -207,7 +219,7 @@ void APlanForgeBuildingActor::RebuildBuilding()
         }
         else if (UClass* BPClass = Entry->BlueprintClass.LoadSynchronous())
         {
-            UChildActorComponent* Child = NewObject<UChildActorComponent>(this, FName(*FString::Printf(TEXT("PFBP_%d"), GeneratedBlueprints.Num())));
+            UChildActorComponent* Child = NewObject<UChildActorComponent>(this, FName(*FString::Printf(TEXT("PFBP_S%d_%d"), BuildSerial, GeneratedBlueprints.Num())));
             Child->SetChildActorClass(BPClass);
             Child->SetupAttachment(Root);
             Child->SetRelativeTransform(Xform);
