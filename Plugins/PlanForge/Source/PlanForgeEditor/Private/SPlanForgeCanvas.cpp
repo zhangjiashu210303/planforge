@@ -228,6 +228,26 @@ void SPlanForgeCanvas::DeleteSelection()
     Invalidate(EInvalidateWidgetReason::Paint);
 }
 
+void SPlanForgeCanvas::DuplicateSelection()
+{
+    if (!Asset || SelectedIndices.Num() == 0) return;
+    PushUndo();
+    const FVector2D Offset(Asset->GridSize, Asset->GridSize);
+    TArray<int32> NewSelection;
+    SelectedIndices.Sort();
+    for (int32 Idx : SelectedIndices)
+    {
+        if (!Asset->Objects.IsValidIndex(Idx)) continue;
+        FPlanForgeObject Copy = Asset->Objects[Idx];
+        Copy.Id = FGuid::NewGuid();
+        TranslateObject(Copy, Offset);
+        NewSelection.Add(Asset->Objects.Add(Copy));
+    }
+    SelectedIndices = NewSelection;
+    Asset->MarkPackageDirty();
+    Invalidate(EInvalidateWidgetReason::Paint);
+}
+
 void SPlanForgeCanvas::TranslateObject(FPlanForgeObject& Obj, const FVector2D& Delta)
 {
     if (Obj.Type == EPlanForgeObjectType::Wall || Obj.Type == EPlanForgeObjectType::Dimension)
@@ -249,6 +269,14 @@ bool SPlanForgeCanvas::HandleShortcut(const FKey& Key, bool bCtrl, bool bShift)
     {
         if (K == TEXT("z")) { if (bShift) Redo(); else Undo(); return true; }
         if (K == TEXT("y")) { Redo(); return true; }
+        if (K == TEXT("d")) { DuplicateSelection(); return true; }
+        if (K == TEXT("a")) // 全选
+        {
+            SelectedIndices.Reset();
+            for (int32 i = 0; i < Asset->Objects.Num(); ++i) SelectedIndices.Add(i);
+            Invalidate(EInvalidateWidgetReason::Paint);
+            return true;
+        }
         return false;
     }
     if (K == TEXT("delete") || K == TEXT("backspace")) { DeleteSelection(); return true; }

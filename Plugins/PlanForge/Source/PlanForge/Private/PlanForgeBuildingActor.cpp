@@ -168,10 +168,17 @@ void APlanForgeBuildingActor::RebuildBuilding()
         {
             const float W = FMath::Max(0.2f, (float)Obj.Width) * 100.0f;
             const float Rad = FMath::DegreesToRadians((float)Obj.Angle);
-            Location = FVector((float)Obj.X * MetersToCm, (float)Obj.Y * MetersToCm, 0) + PlanAnchor + FVector(0, 0, Z);
-            Rotation = FRotator(0, FMath::RadiansToDegrees(Rad), 0);
-            const double OpenHeight = Obj.Type == EPlanForgeObjectType::Door ? BuildingHeight * 0.85 : BuildingHeight * 0.5;
-            Scale = FVector(W / 100.0f, 0.2f, OpenHeight / 100.0f);
+            const bool bDoor = Obj.Type == EPlanForgeObjectType::Door;
+
+            // 洞口高度：门贴近地面（0.85 层高），窗居中并留出窗台（0.5 层高，窗台 0.9m）。
+            const double OpenHeightCm = (bDoor ? BuildingHeight * 0.85 : BuildingHeight * 0.5) * MetersToCm;
+            const double BaseCm = bDoor ? 0.0 : FMath::Min(90.0, BuildingHeight * MetersToCm * 0.3);
+            const double CenterZCm = BaseCm + OpenHeightCm * 0.5;
+
+            Location = FVector((float)Obj.X * MetersToCm, (float)Obj.Y * MetersToCm, CenterZCm)
+                + PlanAnchor + FVector(0, 0, Z);
+            Rotation = FRotator(0, (float)Obj.Angle, 0);
+            Scale = FVector(W / 100.0f, 0.25f, OpenHeightCm / 100.0f);
         }
         else
         {
@@ -184,8 +191,12 @@ void APlanForgeBuildingActor::RebuildBuilding()
 
         const FTransform Xform(Rotation, Location, Scale);
 
-        // 模块条目里登记的材质（可为空：留空则用网格/蓝图自身默认材质）
-        UMaterialInterface* Material = Entry->Material.LoadSynchronous();
+        // 材质优先级：图元对象级覆盖 > 模块条目默认 > 网格/蓝图自身材质。
+        UMaterialInterface* Material = Obj.Material.LoadSynchronous();
+        if (!Material)
+        {
+            Material = Entry->Material.LoadSynchronous();
+        }
 
         if (UStaticMesh* Mesh = Entry->StaticMesh.LoadSynchronous())
         {

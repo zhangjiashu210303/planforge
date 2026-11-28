@@ -1,4 +1,6 @@
 #include "PlanForgeBuildingModule.h"
+#include "Engine/StaticMesh.h"
+#include "Materials/MaterialInterface.h"
 
 UPlanForgeBuildingModule::UPlanForgeBuildingModule()
 {
@@ -32,4 +34,59 @@ const FPlanForgeModuleEntry* UPlanForgeBuildingModule::FindEntry(FName Key) cons
         }
     }
     return nullptr;
+}
+
+int32 UPlanForgeBuildingModule::AutoRegisterMeshes(const TArray<UStaticMesh*>& Meshes, bool bOverwrite)
+{
+    int32 Changed = 0;
+    for (UStaticMesh* Mesh : Meshes)
+    {
+        if (!Mesh)
+        {
+            continue;
+        }
+        FString Name = Mesh->GetName();
+        // SM_PF_Wall -> Wall（剥掉 SM_ 与 PF_ 前缀）
+        Name.RemoveFromStart(TEXT("SM_PF_"), ESearchCase::IgnoreCase);
+        Name.RemoveFromStart(TEXT("SM_"), ESearchCase::IgnoreCase);
+        if (Name.IsEmpty())
+        {
+            continue;
+        }
+        const FName Key(*Name);
+        if (FPlanForgeModuleEntry* Found = const_cast<FPlanForgeModuleEntry*>(FindEntry(Key)))
+        {
+            if (bOverwrite && Found->StaticMesh.Get() != Mesh)
+            {
+                Found->StaticMesh = Mesh;
+                ++Changed;
+            }
+        }
+        else
+        {
+            FPlanForgeModuleEntry E;
+            E.Key = Key;
+            E.DisplayName = Name;
+            E.StaticMesh = Mesh;
+            Entries.Add(E);
+            ++Changed;
+        }
+    }
+    return Changed;
+}
+
+void UPlanForgeBuildingModule::SetMaterialForKey(FName Key, UMaterialInterface* Material)
+{
+    if (FPlanForgeModuleEntry* Found = const_cast<FPlanForgeModuleEntry*>(FindEntry(Key)))
+    {
+        Found->Material = Material;
+    }
+    else
+    {
+        FPlanForgeModuleEntry E;
+        E.Key = Key;
+        E.DisplayName = Key.ToString();
+        E.Material = Material;
+        Entries.Add(E);
+    }
 }

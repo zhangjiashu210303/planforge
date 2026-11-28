@@ -1,6 +1,8 @@
 #include "PlanForgeGitHubSync.h"
 #include "PlanForgeFloorPlan.h"
 #include "PlanForgeBuildingModule.h"
+#include "Materials/MaterialInterface.h"
+#include "UObject/SoftObjectPath.h"
 #include "HttpModule.h"
 #include "Interfaces/IHttpRequest.h"
 #include "Interfaces/IHttpResponse.h"
@@ -92,8 +94,15 @@ FString FPlanForgeGitHubSync::ExportToJson(UPlanForgeFloorPlan* Asset)
         O->SetNumberField(TEXT("angle"), Obj.Angle);
         O->SetNumberField(TEXT("thickness"), Obj.Thickness);
         O->SetNumberField(TEXT("width"), Obj.Width);
+        O->SetNumberField(TEXT("offset"), Obj.Offset);
+        O->SetNumberField(TEXT("size"), Obj.Size);
+        O->SetBoolField(TEXT("locked"), Obj.bLocked);
         O->SetStringField(TEXT("name"), Obj.Name);
         O->SetStringField(TEXT("text"), Obj.Text);
+        if (!Obj.Material.IsNull())
+        {
+            O->SetStringField(TEXT("material"), Obj.Material.ToSoftObjectPath().ToString());
+        }
         Objects.Add(MakeShared<FJsonValueObject>(O));
     }
     Root->SetArrayField(TEXT("objects"), Objects);
@@ -102,6 +111,107 @@ FString FPlanForgeGitHubSync::ExportToJson(UPlanForgeFloorPlan* Asset)
     const TSharedRef<TJsonWriter<>> Writer = TJsonWriterFactory<>::Create(&Out);
     FJsonSerializer::Serialize(Root.ToSharedRef(), Writer);
     return Out;
+}
+
+bool FPlanForgeGitHubSync::ImportFromJson(UPlanForgeFloorPlan* Asset, const FString& Json, FString* OutMessage)
+{
+    if (!Asset)
+    {
+        if (OutMessage) *OutMessage = TEXT("资产为空");
+        return false;
+    }
+
+    TSharedPtr<FJsonObject> Root;
+    const TSharedRef<TJsonReader<>> Reader = TJsonReaderFactory<>::Create(Json);
+    if (!FJsonSerializer::Deserialize(Reader, Root) || !Root.IsValid())
+    {
+        if (OutMessage) *OutMessage = TEXT("JSON 解析失败");
+        return false;
+    }
+
+    // 文档字段（存在才覆盖，兼容精简 JSON）
+    if (Root->HasField(TEXT("title"))) Asset->Title = Root->GetStringField(TEXT("title"));
+    if (Root->HasField(TEXT("height"))) Asset->Height = Root->GetNumberField(TEXT("height"));
+    if (Root->HasField(TEXT("grid"))) Asset->GridSize = Root->GetNumberField(TEXT("grid"));
+    if (Root->HasField(TEXT("multiLayer"))) Asset->bMultiLayer = Root->GetBoolField(TEXT("multiLayer"));
+
+    auto GetNum = [](const TSharedPtr<FJsonObject>& O, const FString& K, double Def)
+    {
+        double V = Def;
+        if (O->HasField(K)) V = O->GetNumberField(K);
+        return V;
+    };
+    auto GetStr = [](const TSharedPtr<FJsonObject>& O, const FString& K, const FString& Def)
+    {
+        return O->HasField(K) ? O->GetStringField(K) : Def;
+    };
+    auto GetBool = [](const TSharedPtr<FJsonObject>& O, const FString& K, bool Def)
+    {
+        return O->HasField(K) ? O->GetBoolField(K) : Def;
+    };
+
+    Asset->Layers.Reset();
+    const TArray<TSharedPtr<FJsonValue>>* Layers = nullptr;
+    if (Root->TryGetArrayField(TEXT("layers"), Layers))
+    {
+        for (const TSharedPtr<FJsonValue>& V : *Layers)
+        {
+            const TSharedPtr<FJsonObject> O = V->AsObject();
+            if (!O.IsValid()) continue;
+            FPlanForgeLayer L;
+            FGuid::Parse(GetStr(O, TEXT("id"), FGuid::NewGuid().ToString()), L.Id);
+            if (!L.Id.IsValid()) L.Id = FGuid::NewGuid();
+            L.Key = GetStr(O, TEXT("key"), TEXT("walls"));
+            L.Name = GetStr(O, TEXT("name"), TEXT("图层"));
+            L.Anchor = FVector2D(GetNum(O, TEXT("anchorX"), 0), GetNum(O, TEXT("anchorY"), 0));
+            L.ZOffset = GetNum(O, TEXT("zOffset"), 0);
+            L.bVisible = GetBool(O, TEXT("visible"), true);
+            Asset->Layers.Add(L);
+        }
+    }
+    if (Asset->Layers.Num() == 0) Asset->AddDefaultLayers();
+
+    Asset->Objects.Reset();
+    const TArray<TSharedPtr<FJsonValue>>* Objects = nullptr;
+    if (Root->TryGetArrayField(TEXT("objects"), Objects))
+    {
+        for (const TSharedPtr<FJsonValue>& V : *Objects)
+        {
+            const TSharedPtr<FJsonObject> O = V->AsObject();
+            if (!O.IsValid()) continue;
+            FPlanForgeObject Obj;
+            FGuid::Parse(GetStr(O, TEXT("id"), FGuid::NewGuid().ToString()), Obj.Id);
+            if (!Obj.Id.IsValid()) Obj.Id = FGuid::NewGuid();
+            Obj.Type = (EPlanForgeObjectType)(int32)GetNum(O, TEXT("type"), (double)EPlanForgeObjectType::Wall);
+            Obj.Layer = GetStr(O, TEXT("layer"), TEXT("walls"));
+            Obj.X = GetNum(O, TEXT("x"), 0);
+            Obj.Y = GetNum(O, TEXT("y"), 0);
+            Obj.X1 = GetNum(O, TEXT("x1"), 0);
+            Obj.Y1 = GetNum(O, TEXT("y1"), 0);
+            Obj.X2 = GetNum(O, TEXT("x2"), 1);
+            Obj.Y2 = GetNum(O, TEXT("y2"), 0);
+            Obj.W = GetNum(O, TEXT("w"), 1);
+            Obj.H = GetNum(O, TEXT("h"), 1);
+            Obj.Angle = GetNum(O, TEXT("angle"), 0);
+            Obj.Thickness = GetNum(O, TEXT("thickness"), 0.24);
+            Obj.Width = GetNum(O, TEXT("width"), 0.9);
+            Obj.Offset = GetNum(O, TEXT("offset"), 0.5);
+            Obj.Size = GetNum(O, TEXT("size"), 0.32);
+            Obj.bLocked = GetBool(O, TEXT("locked"), false);
+            Obj.Name = GetStr(O, TEXT("name"), TEXT(""));
+            Obj.Text = GetStr(O, TEXT("text"), TEXT(""));
+            const FString MatPath = GetStr(O, TEXT("material"), TEXT(""));
+            if (!MatPath.IsEmpty())
+            {
+                Obj.Material = TSoftObjectPtr<UMaterialInterface>(FSoftObjectPath(MatPath));
+            }
+            Asset->Objects.Add(Obj);
+        }
+    }
+
+    Asset->MarkPackageDirty();
+    if (OutMessage) *OutMessage = FString::Printf(TEXT("已导入 %d 个图元、%d 个图层"), Asset->Objects.Num(), Asset->Layers.Num());
+    return Asset->Objects.Num() > 0 || Asset->Layers.Num() > 0;
 }
 
 bool FPlanForgeGitHubSync::Request(const FString& Verb, const FString& Url, const FString& Body, int32& OutStatus, FString& OutResponse)

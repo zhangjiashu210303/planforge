@@ -1,0 +1,98 @@
+[
+  {
+    "id": "concrete_wall_001",
+    "textures": {
+      "basecolor": "concrete_wall_001_basecolor_1k.jpg",
+      "normal_dx": "concrete_wall_001_normal_dx_1k.jpg",
+      "arm": "concrete_wall_001_arm_1k.jpg"
+    }
+  },
+  {
+    "id": "brick_wall_001",
+    "textures": {
+      "basecolor": "brick_wall_001_basecolor_1k.jpg",
+      "normal_dx": "brick_wall_001_normal_dx_1k.jpg",
+      "arm": "brick_wall_001_arm_1k.jpg"
+    }
+  },
+  {
+    "id": "beige_wall_001",
+    "textures": {
+      "basecolor": "beige_wall_001_basecolor_1k.jpg",
+      "normal_dx": "beige_wall_001_normal_dx_1k.jpg",
+      "arm": "beige_wall_001_arm_1k.jpg"
+    }
+  },
+  {
+    "id": "painted_plaster_wall",
+    "textures": {
+      "basecolor": "painted_plaster_wall_basecolor_1k.jpg",
+      "normal_dx": "painted_plaster_wall_normal_dx_1k.jpg",
+      "arm": "painted_plaster_wall_arm_1k.jpg"
+    }
+  },
+  {
+    "id": "grey_plaster",
+    "textures": {
+      "basecolor": "grey_plaster_basecolor_1k.jpg",
+      "normal_dx": "grey_plaster_normal_dx_1k.jpg",
+      "arm": "grey_plaster_arm_1k.jpg"
+    }
+  },
+  {
+    "id": "concrete_floor_01",
+    "textures": {
+      "basecolor": "concrete_floor_01_basecolor_1k.jpg",
+      "normal_dx": "concrete_floor_01_normal_dx_1k.jpg",
+      "arm": "concrete_floor_01_arm_1k.jpg"
+    }
+  },
+  {
+    "id": "wood_floor",
+    "textures": {
+      "basecolor": "wood_floor_basecolor_1k.jpg",
+      "normal_dx": "wood_floor_normal_dx_1k.jpg",
+      "arm": "wood_floor_arm_1k.jpg"
+    }
+  },
+  {
+    "id": "wood_plank_wall",
+    "textures": {
+      "basecolor": "wood_plank_wall_basecolor_1k.jpg",
+      "normal_dx": "wood_plank_wall_normal_dx_1k.jpg",
+      "arm": "wood_plank_wall_arm_1k.jpg"
+    }
+  },
+  {
+    "id": "marble_01",
+    "textures": {
+      "basecolor": "marble_01_basecolor_1k.jpg",
+      "normal_dx": "marble_01_normal_dx_1k.jpg",
+      "arm": "marble_01_arm_1k.jpg"
+    }
+  },
+  {
+    "id": "clay_roof_tiles",
+    "textures": {
+      "basecolor": "clay_roof_tiles_basecolor_1k.jpg",
+      "normal_dx": "clay_roof_tiles_normal_dx_1k.jpg",
+      "arm": "clay_roof_tiles_arm_1k.jpg"
+    }
+  },
+  {
+    "id": "metal_plate",
+    "textures": {
+      "basecolor": "metal_plate_basecolor_1k.jpg",
+      "normal_dx": "metal_plate_normal_dx_1k.jpg",
+      "arm": "metal_plate_arm_1k.jpg"
+    }
+  },
+  {
+    "id": "anti_skid_tiles",
+    "textures": {
+      "basecolor": "anti_skid_tiles_basecolor_1k.jpg",
+      "normal_dx": "anti_skid_tiles_normal_dx_1k.jpg",
+      "arm": "anti_skid_tiles_arm_1k.jpg"
+    }
+  }
+]

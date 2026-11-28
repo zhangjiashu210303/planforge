@@ -15,6 +15,10 @@
 #include "Framework/Notifications/NotificationManager.h"
 #include "Widgets/Notifications/SNotificationList.h"
 #include "Styling/CoreStyle.h"
+#include "IDesktopPlatform.h"
+#include "DesktopPlatformModule.h"
+#include "Framework/Application/SlateApplication.h"
+#include "Misc/FileHelper.h"
 
 #define LOCTEXT_NAMESPACE "SPlanForgeEditorWidget"
 
@@ -105,6 +109,14 @@ TSharedRef<SWidget> SPlanForgeEditorWidget::BuildTopBar()
         ]
         + SHorizontalBox::Slot().AutoWidth().Padding(2)
         [
+            SNew(SButton).ToolTipText(LOCTEXT("DupTip", "复制选中图元 (Ctrl+D)"))
+            .OnClicked_Lambda([this]() { if (Canvas.IsValid()) Canvas->DuplicateSelection(); return FReply::Handled(); })
+            [
+                SNew(STextBlock).Text(LOCTEXT("Duplicate", "复制"))
+            ]
+        ]
+        + SHorizontalBox::Slot().AutoWidth().Padding(2)
+        [
             SNew(SButton).OnClicked_Lambda([this]() { if (Canvas.IsValid()) Canvas->FitView(); return FReply::Handled(); })
             [SNew(STextBlock).Text(LOCTEXT("Fit", "适应窗口"))]
         ]
@@ -112,6 +124,11 @@ TSharedRef<SWidget> SPlanForgeEditorWidget::BuildTopBar()
         [
             SNew(SButton).OnClicked_Lambda([this]() { SaveAsset(); return FReply::Handled(); })
             [SNew(STextBlock).Text(LOCTEXT("Save", "保存"))]
+        ]
+        + SHorizontalBox::Slot().AutoWidth().Padding(2)
+        [
+            SNew(SButton).OnClicked_Lambda([this]() { ImportJson(); return FReply::Handled(); })
+            [SNew(STextBlock).Text(LOCTEXT("Import", "导入 JSON"))]
         ]
         + SHorizontalBox::Slot().AutoWidth().Padding(2)
         [
@@ -185,6 +202,39 @@ void SPlanForgeEditorWidget::SyncGitHub()
 {
     FString Message;
     const bool bOk = FPlanForgeGitHubSync::SyncFloorPlan(Asset, &Message);
+    FNotificationInfo Info(FText::FromString(Message));
+    Info.ExpireDuration = 4.0f;
+    FSlateNotificationManager::Get().AddNotification(Info);
+}
+
+void SPlanForgeEditorWidget::ImportJson()
+{
+    if (!Asset) return;
+    IDesktopPlatform* DesktopPlatform = FDesktopPlatformModule::Get();
+    if (!DesktopPlatform) return;
+
+    TArray<FString> OutFiles;
+    const bool bOpened = DesktopPlatform->OpenFileDialog(
+        FSlateApplication::Get().FindWidgetWindow(AsShared()),
+        LOCTEXT("ImportJsonTitle", "选择 PlanForge JSON 文件").ToString(),
+        TEXT(""), TEXT(""), TEXT("JSON 文件 (*.json)|*.json"),
+        EFileDialogFlags::None, OutFiles);
+    if (!bOpened || OutFiles.Num() == 0) return;
+
+    FString Json;
+    if (!FFileHelper::LoadFileToString(Json, *OutFiles[0]))
+    {
+        FNotificationInfo Info(LOCTEXT("ImportFail", "JSON 文件读取失败"));
+        Info.ExpireDuration = 4.0f;
+        FSlateNotificationManager::Get().AddNotification(Info);
+        return;
+    }
+
+    FString Message;
+    const bool bOk = FPlanForgeGitHubSync::ImportFromJson(Asset, Json, &Message);
+    if (bOk && Canvas.IsValid()) Canvas->Refresh();
+    if (DetailsView.IsValid()) DetailsView->ForceRefresh();
+
     FNotificationInfo Info(FText::FromString(Message));
     Info.ExpireDuration = 4.0f;
     FSlateNotificationManager::Get().AddNotification(Info);

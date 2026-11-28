@@ -39,6 +39,8 @@ public:
     void Undo();
     void Redo();
     void DeleteSelection();
+    /** 复制选中图元并整体偏移（Ctrl+D）。 */
+    void DuplicateSelection();
     bool CanUndo() const { return UndoStack.Num() > 0; }
     bool CanRedo() const { return RedoStack.Num() > 0; }
 

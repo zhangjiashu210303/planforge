@@ -23,6 +23,7 @@ private:
     void SetTool(EPlanForgeTool Tool);
     void SaveAsset();
     void SyncGitHub();
+    void ImportJson();
 
     UPlanForgeFloorPlan* Asset = nullptr;
     TSharedPtr<SPlanForgeCanvas> Canvas;

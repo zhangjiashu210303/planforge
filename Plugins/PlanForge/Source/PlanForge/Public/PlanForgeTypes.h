@@ -57,6 +57,14 @@ struct PLANFORGE_API FPlanForgeObject
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "PlanForge") FString Name;
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "PlanForge") FString Text;
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "PlanForge") bool bLocked = false;
+
+    /**
+     * 对象级材质覆盖：拼搭建筑时优先于模块条目里的默认材质。
+     * 留空则回退到 FPlanForgeModuleEntry::Material，再留空则用网格自身材质。
+     * 与 HTML 版「每个图元单独配色/材质」一一对应。
+     */
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "PlanForge|Material")
+    TSoftObjectPtr<UMaterialInterface> Material;
 };
 
 /**

@@ -51,39 +51,36 @@ OK-LOCAL,FMath::Max(,Source/PlanForge/Private/PlanForgeBuildingActor.cpp,165,FMa
 OK-GLOBAL,FVector(,Source/PlanForge/Private/PlanForgeBuildingActor.cpp,165,FVector 为 UE 模板向量类型（TVector/TVector2 别名）的构造
 OK-LOCAL,FMath::Max(,Source/PlanForge/Private/PlanForgeBuildingActor.cpp,169,FMath::Max 声明于直接引用的头文件
 OK-LOCAL,FMath::DegreesToRadians(,Source/PlanForge/Private/PlanForgeBuildingActor.cpp,170,FMath::DegreesToRadians 声明于直接引用的头文件
-OK-GLOBAL,FVector(,Source/PlanForge/Private/PlanForgeBuildingActor.cpp,171,FVector 为 UE 模板向量类型（TVector/TVector2 别名）的构造
-OK-GLOBAL,FVector(,Source/PlanForge/Private/PlanForgeBuildingActor.cpp,171,FVector 为 UE 模板向量类型（TVector/TVector2 别名）的构造
-OK-LOCAL,FMath::RadiansToDegrees(,Source/PlanForge/Private/PlanForgeBuildingActor.cpp,172,FMath::RadiansToDegrees 声明于直接引用的头文件
-OK-GLOBAL,FRotator(,Source/PlanForge/Private/PlanForgeBuildingActor.cpp,172,FRotator 出现在已下载头文件中（可能经传递包含）
-OK-GLOBAL,FVector(,Source/PlanForge/Private/PlanForgeBuildingActor.cpp,174,FVector 为 UE 模板向量类型（TVector/TVector2 别名）的构造
+OK-LOCAL,FMath::Min(,Source/PlanForge/Private/PlanForgeBuildingActor.cpp,175,FMath::Min 声明于直接引用的头文件
 OK-GLOBAL,FVector(,Source/PlanForge/Private/PlanForgeBuildingActor.cpp,178,FVector 为 UE 模板向量类型（TVector/TVector2 别名）的构造
 OK-GLOBAL,FVector(,Source/PlanForge/Private/PlanForgeBuildingActor.cpp,179,FVector 为 UE 模板向量类型（TVector/TVector2 别名）的构造
 OK-GLOBAL,FRotator(,Source/PlanForge/Private/PlanForgeBuildingActor.cpp,180,FRotator 出现在已下载头文件中（可能经传递包含）
-OK-LOCAL,FMath::Max(,Source/PlanForge/Private/PlanForgeBuildingActor.cpp,182,FMath::Max 声明于直接引用的头文件
-OK-LOCAL,FMath::Max(,Source/PlanForge/Private/PlanForgeBuildingActor.cpp,182,FMath::Max 声明于直接引用的头文件
-OK-GLOBAL,FVector(,Source/PlanForge/Private/PlanForgeBuildingActor.cpp,182,FVector 为 UE 模板向量类型（TVector/TVector2 别名）的构造
-OK-GLOBAL,.LoadSynchronous(,Source/PlanForge/Private/PlanForgeBuildingActor.cpp,188,LoadSynchronous 出现在已下载头文件中（可能经传递包含）
-OK-GLOBAL,.LoadSynchronous(,Source/PlanForge/Private/PlanForgeBuildingActor.cpp,190,LoadSynchronous 出现在已下载头文件中（可能经传递包含）
-OK-GLOBAL,.AddInstance(,Source/PlanForge/Private/PlanForgeBuildingActor.cpp,194,AddInstance 出现在已下载头文件中（可能经传递包含）
-OK-GLOBAL,.LoadSynchronous(,Source/PlanForge/Private/PlanForgeBuildingActor.cpp,197,LoadSynchronous 出现在已下载头文件中（可能经传递包含）
-OK-PLUGIN,.Num(,Source/PlanForge/Private/PlanForgeBuildingActor.cpp,199,插件自身定义: Num 出现在已下载头文件中（可能经传递包含）
-OK-PLUGIN,FName(,Source/PlanForge/Private/PlanForgeBuildingActor.cpp,199,插件自身定义: FName 出现在已下载头文件中（可能经传递包含）
-OK-GLOBAL,FString::Printf(,Source/PlanForge/Private/PlanForgeBuildingActor.cpp,199,FString::Printf 为模板别名调用（UE_STRING_CLASS::Printf（5.8 字符串类宏别名））
-OK-PLUGIN,TEXT(,Source/PlanForge/Private/PlanForgeBuildingActor.cpp,199,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
-OK-GLOBAL,.SetChildActorClass(,Source/PlanForge/Private/PlanForgeBuildingActor.cpp,200,SetChildActorClass 出现在已下载头文件中（可能经传递包含）
-OK-GLOBAL,.SetupAttachment(,Source/PlanForge/Private/PlanForgeBuildingActor.cpp,201,SetupAttachment 出现在已下载头文件中（可能经传递包含）
-OK-GLOBAL,.SetRelativeTransform(,Source/PlanForge/Private/PlanForgeBuildingActor.cpp,202,SetRelativeTransform 出现在已下载头文件中（可能经传递包含）
-OK-GLOBAL,.RegisterComponent(,Source/PlanForge/Private/PlanForgeBuildingActor.cpp,203,RegisterComponent 出现在已下载头文件中（可能经传递包含）
-OK-GLOBAL,.Add(,Source/PlanForge/Private/PlanForgeBuildingActor.cpp,205,Add 出现在已下载头文件中（可能经传递包含）
-OK-GLOBAL,.GetChildActor(,Source/PlanForge/Private/PlanForgeBuildingActor.cpp,210,GetChildActor 出现在已下载头文件中（可能经传递包含）
-OK-GLOBAL,.GetNumMaterials(,Source/PlanForge/Private/PlanForgeBuildingActor.cpp,218,GetNumMaterials 出现在已下载头文件中（可能经传递包含）
-OK-GLOBAL,.SetMaterial(,Source/PlanForge/Private/PlanForgeBuildingActor.cpp,221,SetMaterial 出现在已下载头文件中（可能经传递包含）
-OK-GLOBAL,.SetMaterial(,Source/PlanForge/Private/PlanForgeBuildingActor.cpp,225,SetMaterial 出现在已下载头文件中（可能经传递包含）
-OK-PLUGIN,UPlanForgeBuildingModule::UPlanForgeBuildingModule(,Source/PlanForge/Private/PlanForgeBuildingModule.cpp,3,插件自身定义: UPlanForgeBuildingModule::UPlanForgeBuildingModule 声明于直接引用的头文件
-OK-PLUGIN,TEXT(,Source/PlanForge/Private/PlanForgeBuildingModule.cpp,7,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
-OK-PLUGIN,TEXT(,Source/PlanForge/Private/PlanForgeBuildingModule.cpp,7,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
-OK-PLUGIN,TEXT(,Source/PlanForge/Private/PlanForgeBuildingModule.cpp,8,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
-OK-PLUGIN,TEXT(,Source/PlanForge/Private/PlanForgeBuildingModule.cpp,8,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,FVector(,Source/PlanForge/Private/PlanForgeBuildingActor.cpp,181,FVector 为 UE 模板向量类型（TVector/TVector2 别名）的构造
+OK-GLOBAL,FVector(,Source/PlanForge/Private/PlanForgeBuildingActor.cpp,185,FVector 为 UE 模板向量类型（TVector/TVector2 别名）的构造
+OK-GLOBAL,FVector(,Source/PlanForge/Private/PlanForgeBuildingActor.cpp,186,FVector 为 UE 模板向量类型（TVector/TVector2 别名）的构造
+OK-GLOBAL,FRotator(,Source/PlanForge/Private/PlanForgeBuildingActor.cpp,187,FRotator 出现在已下载头文件中（可能经传递包含）
+OK-LOCAL,FMath::Max(,Source/PlanForge/Private/PlanForgeBuildingActor.cpp,189,FMath::Max 声明于直接引用的头文件
+OK-LOCAL,FMath::Max(,Source/PlanForge/Private/PlanForgeBuildingActor.cpp,189,FMath::Max 声明于直接引用的头文件
+OK-GLOBAL,FVector(,Source/PlanForge/Private/PlanForgeBuildingActor.cpp,189,FVector 为 UE 模板向量类型（TVector/TVector2 别名）的构造
+OK-GLOBAL,.LoadSynchronous(,Source/PlanForge/Private/PlanForgeBuildingActor.cpp,195,LoadSynchronous 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,.LoadSynchronous(,Source/PlanForge/Private/PlanForgeBuildingActor.cpp,198,LoadSynchronous 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,.LoadSynchronous(,Source/PlanForge/Private/PlanForgeBuildingActor.cpp,201,LoadSynchronous 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,.AddInstance(,Source/PlanForge/Private/PlanForgeBuildingActor.cpp,205,AddInstance 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,.LoadSynchronous(,Source/PlanForge/Private/PlanForgeBuildingActor.cpp,208,LoadSynchronous 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,.Num(,Source/PlanForge/Private/PlanForgeBuildingActor.cpp,210,插件自身定义: Num 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,FName(,Source/PlanForge/Private/PlanForgeBuildingActor.cpp,210,插件自身定义: FName 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,FString::Printf(,Source/PlanForge/Private/PlanForgeBuildingActor.cpp,210,FString::Printf 为模板别名调用（UE_STRING_CLASS::Printf（5.8 字符串类宏别名））
+OK-PLUGIN,TEXT(,Source/PlanForge/Private/PlanForgeBuildingActor.cpp,210,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,.SetChildActorClass(,Source/PlanForge/Private/PlanForgeBuildingActor.cpp,211,SetChildActorClass 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,.SetupAttachment(,Source/PlanForge/Private/PlanForgeBuildingActor.cpp,212,SetupAttachment 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,.SetRelativeTransform(,Source/PlanForge/Private/PlanForgeBuildingActor.cpp,213,SetRelativeTransform 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,.RegisterComponent(,Source/PlanForge/Private/PlanForgeBuildingActor.cpp,214,RegisterComponent 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,.Add(,Source/PlanForge/Private/PlanForgeBuildingActor.cpp,216,Add 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,.GetChildActor(,Source/PlanForge/Private/PlanForgeBuildingActor.cpp,221,GetChildActor 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,.GetNumMaterials(,Source/PlanForge/Private/PlanForgeBuildingActor.cpp,229,GetNumMaterials 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,.SetMaterial(,Source/PlanForge/Private/PlanForgeBuildingActor.cpp,232,SetMaterial 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,.SetMaterial(,Source/PlanForge/Private/PlanForgeBuildingActor.cpp,236,SetMaterial 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,UPlanForgeBuildingModule::UPlanForgeBuildingModule(,Source/PlanForge/Private/PlanForgeBuildingModule.cpp,5,插件自身定义: UPlanForgeBuildingModule::UPlanForgeBuildingModule 声明于直接引用的头文件
 OK-PLUGIN,TEXT(,Source/PlanForge/Private/PlanForgeBuildingModule.cpp,9,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
 OK-PLUGIN,TEXT(,Source/PlanForge/Private/PlanForgeBuildingModule.cpp,9,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
 OK-PLUGIN,TEXT(,Source/PlanForge/Private/PlanForgeBuildingModule.cpp,10,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
@@ -94,8 +91,24 @@ OK-PLUGIN,TEXT(,Source/PlanForge/Private/PlanForgeBuildingModule.cpp,12,插件�
 OK-PLUGIN,TEXT(,Source/PlanForge/Private/PlanForgeBuildingModule.cpp,12,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
 OK-PLUGIN,TEXT(,Source/PlanForge/Private/PlanForgeBuildingModule.cpp,13,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
 OK-PLUGIN,TEXT(,Source/PlanForge/Private/PlanForgeBuildingModule.cpp,13,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
-OK-GLOBAL,.Add(,Source/PlanForge/Private/PlanForgeBuildingModule.cpp,21,Add 出现在已下载头文件中（可能经传递包含）
-OK-PLUGIN,UPlanForgeBuildingModule::FindEntry(,Source/PlanForge/Private/PlanForgeBuildingModule.cpp,25,插件自身定义: UPlanForgeBuildingModule::FindEntry 声明于直接引用的头文件
+OK-PLUGIN,TEXT(,Source/PlanForge/Private/PlanForgeBuildingModule.cpp,14,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,TEXT(,Source/PlanForge/Private/PlanForgeBuildingModule.cpp,14,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,TEXT(,Source/PlanForge/Private/PlanForgeBuildingModule.cpp,15,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,TEXT(,Source/PlanForge/Private/PlanForgeBuildingModule.cpp,15,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,.Add(,Source/PlanForge/Private/PlanForgeBuildingModule.cpp,23,Add 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,UPlanForgeBuildingModule::FindEntry(,Source/PlanForge/Private/PlanForgeBuildingModule.cpp,27,插件自身定义: UPlanForgeBuildingModule::FindEntry 声明于直接引用的头文件
+OK-PLUGIN,UPlanForgeBuildingModule::AutoRegisterMeshes(,Source/PlanForge/Private/PlanForgeBuildingModule.cpp,39,插件自身定义: UPlanForgeBuildingModule::AutoRegisterMeshes 声明于直接引用的头文件
+OK-PLUGIN,.GetName(,Source/PlanForge/Private/PlanForgeBuildingModule.cpp,48,插件自身定义: GetName 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,.RemoveFromStart(,Source/PlanForge/Private/PlanForgeBuildingModule.cpp,50,RemoveFromStart 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,TEXT(,Source/PlanForge/Private/PlanForgeBuildingModule.cpp,50,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,.RemoveFromStart(,Source/PlanForge/Private/PlanForgeBuildingModule.cpp,51,RemoveFromStart 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,TEXT(,Source/PlanForge/Private/PlanForgeBuildingModule.cpp,51,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,.IsEmpty(,Source/PlanForge/Private/PlanForgeBuildingModule.cpp,52,IsEmpty 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,.Get(,Source/PlanForge/Private/PlanForgeBuildingModule.cpp,59,Get 为 UE 标准继承/模板基类静态模式（父类头文件未纳入快照）
+OK-GLOBAL,.Add(,Source/PlanForge/Private/PlanForgeBuildingModule.cpp,71,Add 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,UPlanForgeBuildingModule::SetMaterialForKey(,Source/PlanForge/Private/PlanForgeBuildingModule.cpp,78,插件自身定义: UPlanForgeBuildingModule::SetMaterialForKey 声明于直接引用的头文件
+OK-GLOBAL,.ToString(,Source/PlanForge/Private/PlanForgeBuildingModule.cpp,88,ToString 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,.Add(,Source/PlanForge/Private/PlanForgeBuildingModule.cpp,90,Add 出现在已下载头文件中（可能经传递包含）
 OK-PLUGIN,UPlanForgeFloorPlan::UPlanForgeFloorPlan(,Source/PlanForge/Private/PlanForgeFloorPlan.cpp,3,插件自身定义: UPlanForgeFloorPlan::UPlanForgeFloorPlan 声明于直接引用的头文件
 OK-PLUGIN,UPlanForgeFloorPlan::AddDefaultLayers(,Source/PlanForge/Private/PlanForgeFloorPlan.cpp,8,插件自身定义: UPlanForgeFloorPlan::AddDefaultLayers 声明于直接引用的头文件
 OK-PLUGIN,.Num(,Source/PlanForge/Private/PlanForgeFloorPlan.cpp,10,插件自身定义: Num 出现在已下载头文件中（可能经传递包含）
@@ -581,12 +594,12 @@ OK-GLOBAL,FVector::Dist(,Source/PlanForge/Private/WallBuilder/WallBuilderWallAct
 OK-GLOBAL,FVector::Dist(,Source/PlanForge/Private/WallBuilder/WallBuilderWallActor.cpp,318,FVector::Dist 为模板别名调用（TVector<double>::Dist）
 OK-PLUGIN,.UpdateMiterAngles(,Source/PlanForge/Private/WallBuilder/WallBuilderWallActor.cpp,323,插件自身定义: UpdateMiterAngles 出现在已下载头文件中（可能经传递包含）
 OK-PLUGIN,.RebuildMesh(,Source/PlanForge/Private/WallBuilder/WallBuilderWallActor.cpp,324,插件自身定义: RebuildMesh 出现在已下载头文件中（可能经传递包含）
-OK-PLUGIN,TEXT(,Source/PlanForge/Public/PlanForgeBuildingModule.h,17,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,TEXT(,Source/PlanForge/Public/PlanForgeBuildingModule.h,19,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
 OK-PLUGIN,TEXT(,Source/PlanForge/Public/PlanForgeFloorPlan.h,17,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
 OK-PLUGIN,TEXT(,Source/PlanForge/Public/PlanForgeTypes.h,38,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
-OK-PLUGIN,TEXT(,Source/PlanForge/Public/PlanForgeTypes.h,73,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
-OK-PLUGIN,TEXT(,Source/PlanForge/Public/PlanForgeTypes.h,74,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
-OK-PLUGIN,TEXT(,Source/PlanForge/Public/PlanForgeTypes.h,92,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,TEXT(,Source/PlanForge/Public/PlanForgeTypes.h,81,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,TEXT(,Source/PlanForge/Public/PlanForgeTypes.h,82,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,TEXT(,Source/PlanForge/Public/PlanForgeTypes.h,100,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
 OK-PLUGIN,.Num(,Source/PlanForge/Public/WallBuilder/WallBuilderFloorActor.h,76,插件自身定义: Num 出现在已下载头文件中（可能经传递包含）
 OK-GLOBAL,FVector(,Source/PlanForge/Public/WallBuilder/WallBuilderRampActor.h,22,FVector 为 UE 模板向量类型（TVector/TVector2 别名）的构造
 OK-GLOBAL,FVector(,Source/PlanForge/Public/WallBuilder/WallBuilderStairActor.h,25,FVector 为 UE 模板向量类型（TVector/TVector2 别名）的构造
@@ -679,67 +692,63 @@ OK-PLUGIN,UPlanForgeFloorPlanFactory::FactoryCreateNew(,Source/PlanForgeEditor/P
 OK-PLUGIN,UPlanForgeBuildingModuleFactory::UPlanForgeBuildingModuleFactory(,Source/PlanForgeEditor/Private/PlanForgeFactories.cpp,17,插件自身定义: UPlanForgeBuildingModuleFactory::UPlanForgeBuildingModuleFactory 声明于直接引用的头文件
 OK-GLOBAL,UPlanForgeBuildingModule::StaticClass(,Source/PlanForgeEditor/Private/PlanForgeFactories.cpp,21,UPlanForgeBuildingModule::StaticClass 由 UCLASS/USTRUCT 反射宏自动生成
 OK-PLUGIN,UPlanForgeBuildingModuleFactory::FactoryCreateNew(,Source/PlanForgeEditor/Private/PlanForgeFactories.cpp,24,插件自身定义: UPlanForgeBuildingModuleFactory::FactoryCreateNew 声明于直接引用的头文件
-OK-PLUGIN,FPlanForgeGitHubSync::GetConfigString(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,18,插件自身定义: FPlanForgeGitHubSync::GetConfigString 声明于直接引用的头文件
-OK-PLUGIN,FString(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,21,插件自身定义: FString 出现在已下载头文件中（可能经传递包含）
-OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,21,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
-OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,21,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
-OK-GLOBAL,.IsEmpty(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,22,IsEmpty 出现在已下载头文件中（可能经传递包含）
-OK-PLATFORM,FPlatformMisc::GetEnvironmentVariable(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,24,FPlatformMisc::GetEnvironmentVariable 为跨平台 API（平台相关实现未纳入快照）
-OK-GLOBAL,.IsEmpty(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,25,IsEmpty 出现在已下载头文件中（可能经传递包含）
-OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,27,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
-OK-PLATFORM,FPlatformMisc::GetEnvironmentVariable(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,29,FPlatformMisc::GetEnvironmentVariable 为跨平台 API（平台相关实现未纳入快照）
+OK-PLUGIN,FPlanForgeGitHubSync::GetConfigString(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,20,插件自身定义: FPlanForgeGitHubSync::GetConfigString 声明于直接引用的头文件
+OK-PLUGIN,FString(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,23,插件自身定义: FString 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,23,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,23,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,.IsEmpty(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,24,IsEmpty 出现在已下载头文件中（可能经传递包含）
+OK-PLATFORM,FPlatformMisc::GetEnvironmentVariable(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,26,FPlatformMisc::GetEnvironmentVariable 为跨平台 API（平台相关实现未纳入快照）
+OK-GLOBAL,.IsEmpty(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,27,IsEmpty 出现在已下载头文件中（可能经传递包含）
 OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,29,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
-OK-GLOBAL,.IsEmpty(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,30,IsEmpty 出现在已下载头文件中（可能经传递包含）
-OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,33,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
-OK-GLOBAL,.GetString(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,35,GetString 出现在已下载头文件中（可能经传递包含）
-OK-GLOBAL,.IsEmpty(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,35,IsEmpty 出现在已下载头文件中（可能经传递包含）
-OK-LOCAL,FPaths::Combine(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,41,FPaths::Combine 声明于直接引用的头文件
-OK-LOCAL,FPaths::ProjectPluginsDir(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,41,FPaths::ProjectPluginsDir 声明于直接引用的头文件
-OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,41,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
-OK-LOCAL,FPaths::FileExists(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,42,FPaths::FileExists 声明于直接引用的头文件
-OK-GLOBAL,.LoadFile(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,44,LoadFile 出现在已下载头文件中（可能经传递包含）
-OK-GLOBAL,.GetString(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,45,GetString 出现在已下载头文件中（可能经传递包含）
-OK-GLOBAL,.IsEmpty(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,45,IsEmpty 出现在已下载头文件中（可能经传递包含）
-OK-PLUGIN,FPlanForgeGitHubSync::ExportToJson(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,53,插件自身定义: FPlanForgeGitHubSync::ExportToJson 声明于直接引用的头文件
-OK-GLOBAL,.SetStringField(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,56,SetStringField 出现在已下载头文件中（可能经传递包含）
-OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,56,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
-OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,56,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
-OK-GLOBAL,.SetStringField(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,57,SetStringField 出现在已下载头文件中（可能经传递包含）
-OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,57,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
-OK-GLOBAL,.SetNumberField(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,58,SetNumberField 出现在已下载头文件中（可能经传递包含）
+OK-PLATFORM,FPlatformMisc::GetEnvironmentVariable(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,31,FPlatformMisc::GetEnvironmentVariable 为跨平台 API（平台相关实现未纳入快照）
+OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,31,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,.IsEmpty(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,32,IsEmpty 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,35,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,.GetString(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,37,GetString 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,.IsEmpty(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,37,IsEmpty 出现在已下载头文件中（可能经传递包含）
+OK-LOCAL,FPaths::Combine(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,43,FPaths::Combine 声明于直接引用的头文件
+OK-LOCAL,FPaths::ProjectPluginsDir(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,43,FPaths::ProjectPluginsDir 声明于直接引用的头文件
+OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,43,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
+OK-LOCAL,FPaths::FileExists(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,44,FPaths::FileExists 声明于直接引用的头文件
+OK-GLOBAL,.LoadFile(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,46,LoadFile 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,.GetString(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,47,GetString 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,.IsEmpty(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,47,IsEmpty 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,FPlanForgeGitHubSync::ExportToJson(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,55,插件自身定义: FPlanForgeGitHubSync::ExportToJson 声明于直接引用的头文件
+OK-GLOBAL,.SetStringField(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,58,SetStringField 出现在已下载头文件中（可能经传递包含）
 OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,58,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
-OK-GLOBAL,.SetBoolField(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,59,SetBoolField 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,58,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,.SetStringField(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,59,SetStringField 出现在已下载头文件中（可能经传递包含）
 OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,59,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
 OK-GLOBAL,.SetNumberField(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,60,SetNumberField 出现在已下载头文件中（可能经传递包含）
 OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,60,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
-OK-GLOBAL,.SetStringField(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,66,SetStringField 出现在已下载头文件中（可能经传递包含）
-OK-GLOBAL,.ToString(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,66,ToString 出现在已下载头文件中（可能经传递包含）
-OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,66,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
-OK-GLOBAL,.SetStringField(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,67,SetStringField 出现在已下载头文件中（可能经传递包含）
-OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,67,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,.SetBoolField(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,61,SetBoolField 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,61,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,.SetNumberField(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,62,SetNumberField 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,62,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
 OK-GLOBAL,.SetStringField(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,68,SetStringField 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,.ToString(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,68,ToString 出现在已下载头文件中（可能经传递包含）
 OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,68,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
-OK-GLOBAL,.SetNumberField(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,69,SetNumberField 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,.SetStringField(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,69,SetStringField 出现在已下载头文件中（可能经传递包含）
 OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,69,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
-OK-GLOBAL,.SetNumberField(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,70,SetNumberField 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,.SetStringField(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,70,SetStringField 出现在已下载头文件中（可能经传递包含）
 OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,70,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
 OK-GLOBAL,.SetNumberField(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,71,SetNumberField 出现在已下载头文件中（可能经传递包含）
 OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,71,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
-OK-GLOBAL,.SetBoolField(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,72,SetBoolField 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,.SetNumberField(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,72,SetNumberField 出现在已下载头文件中（可能经传递包含）
 OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,72,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
-OK-GLOBAL,.Add(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,73,Add 出现在已下载头文件中（可能经传递包含）
-OK-GLOBAL,.SetArrayField(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,75,SetArrayField 出现在已下载头文件中（可能经传递包含）
-OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,75,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
-OK-GLOBAL,.SetStringField(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,81,SetStringField 出现在已下载头文件中（可能经传递包含）
-OK-GLOBAL,.ToString(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,81,ToString 出现在已下载头文件中（可能经传递包含）
-OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,81,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
-OK-GLOBAL,.SetNumberField(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,82,SetNumberField 出现在已下载头文件中（可能经传递包含）
-OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,82,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,.SetNumberField(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,73,SetNumberField 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,73,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,.SetBoolField(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,74,SetBoolField 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,74,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,.Add(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,75,Add 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,.SetArrayField(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,77,SetArrayField 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,77,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
 OK-GLOBAL,.SetStringField(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,83,SetStringField 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,.ToString(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,83,ToString 出现在已下载头文件中（可能经传递包含）
 OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,83,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
 OK-GLOBAL,.SetNumberField(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,84,SetNumberField 出现在已下载头文件中（可能经传递包含）
 OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,84,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
-OK-GLOBAL,.SetNumberField(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,85,SetNumberField 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,.SetStringField(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,85,SetStringField 出现在已下载头文件中（可能经传递包含）
 OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,85,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
 OK-GLOBAL,.SetNumberField(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,86,SetNumberField 出现在已下载头文件中（可能经传递包含）
 OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,86,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
@@ -759,112 +768,220 @@ OK-GLOBAL,.SetNumberField(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cp
 OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,93,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
 OK-GLOBAL,.SetNumberField(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,94,SetNumberField 出现在已下载头文件中（可能经传递包含）
 OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,94,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
-OK-GLOBAL,.SetStringField(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,95,SetStringField 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,.SetNumberField(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,95,SetNumberField 出现在已下载头文件中（可能经传递包含）
 OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,95,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
-OK-GLOBAL,.SetStringField(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,96,SetStringField 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,.SetNumberField(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,96,SetNumberField 出现在已下载头文件中（可能经传递包含）
 OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,96,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
-OK-GLOBAL,.Add(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,97,Add 出现在已下载头文件中（可能经传递包含）
-OK-GLOBAL,.SetArrayField(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,99,SetArrayField 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,.SetNumberField(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,97,SetNumberField 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,97,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,.SetNumberField(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,98,SetNumberField 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,98,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,.SetBoolField(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,99,SetBoolField 出现在已下载头文件中（可能经传递包含）
 OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,99,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
-OK-GLOBAL,.ToSharedRef(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,103,ToSharedRef 出现在已下载头文件中（可能经传递包含）
-OK-GLOBAL,FJsonSerializer::Serialize(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,103,FJsonSerializer::Serialize 为模板别名调用（TJsonSerializer::Serialize）
-OK-PLUGIN,FPlanForgeGitHubSync::Request(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,107,插件自身定义: FPlanForgeGitHubSync::Request 声明于直接引用的头文件
-OK-GLOBAL,.CreateRequest(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,109,CreateRequest 出现在已下载头文件中（可能经传递包含）
-OK-GLOBAL,FHttpModule::Get(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,109,Get 为 UE 标准继承/模板基类静态模式（父类头文件未纳入快照）
-OK-GLOBAL,.SetVerb(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,110,SetVerb 出现在已下载头文件中（可能经传递包含）
-OK-GLOBAL,.SetURL(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,111,SetURL 出现在已下载头文件中（可能经传递包含）
-OK-GLOBAL,.SetHeader(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,112,SetHeader 出现在已下载头文件中（可能经传递包含）
-OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,112,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
-OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,112,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
-OK-GLOBAL,.SetHeader(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,113,SetHeader 出现在已下载头文件中（可能经传递包含）
-OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,113,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
-OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,113,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
-OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,114,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
-OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,114,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
-OK-GLOBAL,.IsEmpty(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,115,IsEmpty 出现在已下载头文件中（可能经传递包含）
-OK-GLOBAL,.SetHeader(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,117,SetHeader 出现在已下载头文件中（可能经传递包含）
-OK-GLOBAL,FString::Printf(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,117,FString::Printf 为模板别名调用（UE_STRING_CLASS::Printf（5.8 字符串类宏别名））
-OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,117,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
-OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,117,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
-OK-GLOBAL,.IsEmpty(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,119,IsEmpty 出现在已下载头文件中（可能经传递包含）
-OK-GLOBAL,.SetHeader(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,121,SetHeader 出现在已下载头文件中（可能经传递包含）
-OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,121,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
-OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,121,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
-OK-GLOBAL,.SetContent(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,122,SetContent 出现在已下载头文件中（可能经传递包含）
-OK-GLOBAL,.BindLambda(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,132,BindLambda 出现在已下载头文件中（可能经传递包含）
-OK-GLOBAL,.GetResponseCode(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,134,GetResponseCode 出现在已下载头文件中（可能经传递包含）
-OK-GLOBAL,.IsValid(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,134,IsValid 出现在已下载头文件中（可能经传递包含）
-OK-GLOBAL,.GetContentAsString(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,135,GetContentAsString 出现在已下载头文件中（可能经传递包含）
-OK-GLOBAL,.IsValid(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,135,IsValid 出现在已下载头文件中（可能经传递包含）
-OK-PLUGIN,FString(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,135,插件自身定义: FString 出现在已下载头文件中（可能经传递包含）
-OK-GLOBAL,.ProcessRequest(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,138,ProcessRequest 出现在已下载头文件中（可能经传递包含）
-OK-PLATFORM,FPlatformTime::Seconds(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,140,FPlatformTime::Seconds 为跨平台 API（平台相关实现未纳入快照）
-OK-PLATFORM,FPlatformTime::Seconds(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,141,FPlatformTime::Seconds 为跨平台 API（平台相关实现未纳入快照）
-OK-PLATFORM,FPlatformProcess::Sleep(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,143,FPlatformProcess::Sleep 为跨平台 API（平台相关实现未纳入快照）
-OK-PLUGIN,FPlanForgeGitHubSync::PutFile(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,150,插件自身定义: FPlanForgeGitHubSync::PutFile 声明于直接引用的头文件
-OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,152,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
-OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,152,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
-OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,153,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
-OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,153,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
-OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,154,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
-OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,154,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
-OK-GLOBAL,.ReplaceInline(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,156,ReplaceInline 出现在已下载头文件中（可能经传递包含）
-OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,156,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
-OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,156,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
-OK-GLOBAL,FString::Printf(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,157,FString::Printf 为模板别名调用（UE_STRING_CLASS::Printf（5.8 字符串类宏别名））
-OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,157,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
-OK-GLOBAL,FString::Printf(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,162,FString::Printf 为模板别名调用（UE_STRING_CLASS::Printf（5.8 字符串类宏别名））
+OK-GLOBAL,.SetStringField(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,100,SetStringField 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,100,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,.SetStringField(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,101,SetStringField 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,101,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,.IsNull(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,102,IsNull 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,.SetStringField(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,104,SetStringField 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,.ToSoftObjectPath(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,104,ToSoftObjectPath 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,.ToString(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,104,ToString 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,104,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,.Add(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,106,Add 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,.SetArrayField(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,108,SetArrayField 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,108,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,.ToSharedRef(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,112,ToSharedRef 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,FJsonSerializer::Serialize(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,112,FJsonSerializer::Serialize 为模板别名调用（TJsonSerializer::Serialize）
+OK-PLUGIN,FPlanForgeGitHubSync::ImportFromJson(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,116,插件自身定义: FPlanForgeGitHubSync::ImportFromJson 声明于直接引用的头文件
+OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,120,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,.IsValid(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,126,IsValid 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,FJsonSerializer::Deserialize(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,126,FJsonSerializer::Deserialize 为模板别名调用（TJsonSerializer::Deserialize）
+OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,128,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,.GetStringField(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,133,GetStringField 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,.HasField(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,133,HasField 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,133,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,133,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,.GetNumberField(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,134,GetNumberField 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,.HasField(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,134,HasField 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,134,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,134,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,.GetNumberField(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,135,GetNumberField 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,.HasField(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,135,HasField 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,135,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,135,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,.GetBoolField(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,136,GetBoolField 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,.HasField(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,136,HasField 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,136,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,136,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,.GetNumberField(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,141,GetNumberField 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,.HasField(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,141,HasField 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,.GetStringField(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,146,GetStringField 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,.HasField(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,146,HasField 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,.GetBoolField(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,150,GetBoolField 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,.HasField(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,150,HasField 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,.Reset(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,153,Reset 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,.TryGetArrayField(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,155,TryGetArrayField 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,155,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,.AsObject(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,159,AsObject 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,.IsValid(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,160,IsValid 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,.ToString(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,162,ToString 出现在已下载头文件中（可能经传递包含）
+OK-LOCAL,FGuid::NewGuid(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,162,FGuid::NewGuid 声明于直接引用的头文件
+OK-LOCAL,FGuid::Parse(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,162,FGuid::Parse 声明于直接引用的头文件
 OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,162,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
-OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,162,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
-OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,162,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
-OK-GLOBAL,.IsValid(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,166,IsValid 出现在已下载头文件中（可能经传递包含）
-OK-GLOBAL,FJsonSerializer::Deserialize(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,166,FJsonSerializer::Deserialize 为模板别名调用（TJsonSerializer::Deserialize）
-OK-GLOBAL,.GetStringField(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,168,GetStringField 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,.IsValid(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,163,IsValid 出现在已下载头文件中（可能经传递包含）
+OK-LOCAL,FGuid::NewGuid(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,163,FGuid::NewGuid 声明于直接引用的头文件
+OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,164,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,164,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,165,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,165,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,FVector2D(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,166,FVector2D 为 UE 模板向量类型（TVector/TVector2 别名）的构造
+OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,166,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,166,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,167,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
 OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,168,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
-OK-GLOBAL,.SetStringField(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,173,SetStringField 出现在已下载头文件中（可能经传递包含）
-OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,173,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
-OK-GLOBAL,.SetStringField(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,174,SetStringField 出现在已下载头文件中（可能经传递包含）
-OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,174,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
-OK-GLOBAL,.SetStringField(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,175,SetStringField 出现在已下载头文件中（可能经传递包含）
-OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,175,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
-OK-GLOBAL,.IsEmpty(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,176,IsEmpty 出现在已下载头文件中（可能经传递包含）
-OK-GLOBAL,.SetStringField(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,176,SetStringField 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,.Add(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,169,Add 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,.AddDefaultLayers(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,172,插件自身定义: AddDefaultLayers 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,.Num(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,172,插件自身定义: Num 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,.Reset(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,174,Reset 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,.TryGetArrayField(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,176,TryGetArrayField 出现在已下载头文件中（可能经传递包含）
 OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,176,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
-OK-GLOBAL,.ToSharedRef(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,180,ToSharedRef 出现在已下载头文件中（可能经传递包含）
-OK-GLOBAL,FJsonSerializer::Serialize(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,180,FJsonSerializer::Serialize 为模板别名调用（TJsonSerializer::Serialize）
-OK-GLOBAL,.Empty(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,182,Empty 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,.AsObject(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,180,AsObject 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,.IsValid(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,181,IsValid 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,.ToString(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,183,ToString 出现在已下载头文件中（可能经传递包含）
+OK-LOCAL,FGuid::NewGuid(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,183,FGuid::NewGuid 声明于直接引用的头文件
+OK-LOCAL,FGuid::Parse(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,183,FGuid::Parse 声明于直接引用的头文件
 OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,183,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,.IsValid(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,184,IsValid 出现在已下载头文件中（可能经传递包含）
+OK-LOCAL,FGuid::NewGuid(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,184,FGuid::NewGuid 声明于直接引用的头文件
 OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,185,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
-OK-GLOBAL,.Left(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,190,Left 出现在已下载头文件中（可能经传递包含）
-OK-GLOBAL,FString::Printf(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,190,FString::Printf 为模板别名调用（UE_STRING_CLASS::Printf（5.8 字符串类宏别名））
+OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,186,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,186,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,187,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,188,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,189,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
 OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,190,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
-OK-PLUGIN,FPlanForgeGitHubSync::SyncFloorPlan(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,196,插件自身定义: FPlanForgeGitHubSync::SyncFloorPlan 声明于直接引用的头文件
+OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,191,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,192,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,193,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,194,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,195,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,196,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,197,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,198,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,199,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
 OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,200,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
-OK-PLUGIN,.GetName(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,204,插件自身定义: GetName 出现在已下载头文件中（可能经传递包含）
-OK-GLOBAL,.ReplaceInline(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,205,ReplaceInline 出现在已下载头文件中（可能经传递包含）
-OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,205,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
-OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,205,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
-OK-GLOBAL,FString::Printf(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,207,FString::Printf 为模板别名调用（UE_STRING_CLASS::Printf（5.8 字符串类宏别名））
-OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,207,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
-OK-GLOBAL,FString::Printf(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,208,FString::Printf 为模板别名调用（UE_STRING_CLASS::Printf（5.8 字符串类宏别名））
-OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,208,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
-OK-GLOBAL,.Get(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,211,Get 为 UE 标准继承/模板基类静态模式（父类头文件未纳入快照）
-OK-GLOBAL,.Length(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,211,Length 出现在已下载头文件中（可能经传递包含）
-OK-LOCAL,FBase64::Encode(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,211,FBase64::Encode 声明于直接引用的头文件
-OK-GLOBAL,FString::Printf(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,214,FString::Printf 为模板别名调用（UE_STRING_CLASS::Printf（5.8 字符串类宏别名））
-OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,214,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
-OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,216,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
-OK-PLUGIN,.GetName(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,220,插件自身定义: GetName 出现在已下载头文件中（可能经传递包含）
-OK-GLOBAL,.GetOutermost(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,220,GetOutermost 出现在已下载头文件中（可能经传递包含）
-OK-LOCAL,FPackageName::GetAssetPackageExtension(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,221,FPackageName::GetAssetPackageExtension 声明于直接引用的头文件
-OK-LOCAL,FPackageName::LongPackageNameToFilename(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,221,FPackageName::LongPackageNameToFilename 声明于直接引用的头文件
-OK-GLOBAL,.IsEmpty(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,222,IsEmpty 出现在已下载头文件中（可能经传递包含）
-OK-PLUGIN,.Num(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,225,插件自身定义: Num 出现在已下载头文件中（可能经传递包含）
-OK-LOCAL,FFileHelper::LoadFileToArray(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,225,FFileHelper::LoadFileToArray 声明于直接引用的头文件
-OK-LOCAL,FBase64::Encode(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,227,FBase64::Encode 声明于直接引用的头文件
+OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,201,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,201,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,202,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,202,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,203,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,203,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,.IsEmpty(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,204,IsEmpty 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,.Add(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,208,Add 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,.MarkPackageDirty(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,212,MarkPackageDirty 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,.Num(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,213,插件自身定义: Num 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,.Num(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,213,插件自身定义: Num 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,FString::Printf(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,213,FString::Printf 为模板别名调用（UE_STRING_CLASS::Printf（5.8 字符串类宏别名））
+OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,213,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,.Num(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,214,插件自身定义: Num 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,.Num(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,214,插件自身定义: Num 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,FPlanForgeGitHubSync::Request(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,217,插件自身定义: FPlanForgeGitHubSync::Request 声明于直接引用的头文件
+OK-GLOBAL,.CreateRequest(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,219,CreateRequest 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,FHttpModule::Get(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,219,Get 为 UE 标准继承/模板基类静态模式（父类头文件未纳入快照）
+OK-GLOBAL,.SetVerb(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,220,SetVerb 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,.SetURL(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,221,SetURL 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,.SetHeader(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,222,SetHeader 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,222,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,222,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,.SetHeader(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,223,SetHeader 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,223,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,223,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,224,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,224,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,.IsEmpty(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,225,IsEmpty 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,.SetHeader(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,227,SetHeader 出现在已下载头文件中（可能经传递包含）
 OK-GLOBAL,FString::Printf(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,227,FString::Printf 为模板别名调用（UE_STRING_CLASS::Printf（5.8 字符串类宏别名））
 OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,227,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,227,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,.IsEmpty(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,229,IsEmpty 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,.SetHeader(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,231,SetHeader 出现在已下载头文件中（可能经传递包含）
 OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,231,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,231,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,.SetContent(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,232,SetContent 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,.BindLambda(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,242,BindLambda 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,.GetResponseCode(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,244,GetResponseCode 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,.IsValid(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,244,IsValid 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,.GetContentAsString(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,245,GetContentAsString 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,.IsValid(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,245,IsValid 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,FString(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,245,插件自身定义: FString 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,.ProcessRequest(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,248,ProcessRequest 出现在已下载头文件中（可能经传递包含）
+OK-PLATFORM,FPlatformTime::Seconds(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,250,FPlatformTime::Seconds 为跨平台 API（平台相关实现未纳入快照）
+OK-PLATFORM,FPlatformTime::Seconds(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,251,FPlatformTime::Seconds 为跨平台 API（平台相关实现未纳入快照）
+OK-PLATFORM,FPlatformProcess::Sleep(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,253,FPlatformProcess::Sleep 为跨平台 API（平台相关实现未纳入快照）
+OK-PLUGIN,FPlanForgeGitHubSync::PutFile(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,260,插件自身定义: FPlanForgeGitHubSync::PutFile 声明于直接引用的头文件
+OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,262,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,262,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,263,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,263,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,264,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,264,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,.ReplaceInline(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,266,ReplaceInline 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,266,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,266,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,FString::Printf(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,267,FString::Printf 为模板别名调用（UE_STRING_CLASS::Printf（5.8 字符串类宏别名））
+OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,267,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,FString::Printf(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,272,FString::Printf 为模板别名调用（UE_STRING_CLASS::Printf（5.8 字符串类宏别名））
+OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,272,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,272,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,272,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,.IsValid(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,276,IsValid 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,FJsonSerializer::Deserialize(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,276,FJsonSerializer::Deserialize 为模板别名调用（TJsonSerializer::Deserialize）
+OK-GLOBAL,.GetStringField(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,278,GetStringField 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,278,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,.SetStringField(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,283,SetStringField 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,283,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,.SetStringField(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,284,SetStringField 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,284,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,.SetStringField(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,285,SetStringField 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,285,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,.IsEmpty(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,286,IsEmpty 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,.SetStringField(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,286,SetStringField 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,286,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,.ToSharedRef(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,290,ToSharedRef 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,FJsonSerializer::Serialize(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,290,FJsonSerializer::Serialize 为模板别名调用（TJsonSerializer::Serialize）
+OK-GLOBAL,.Empty(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,292,Empty 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,293,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,295,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,.Left(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,300,Left 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,FString::Printf(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,300,FString::Printf 为模板别名调用（UE_STRING_CLASS::Printf（5.8 字符串类宏别名））
+OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,300,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,FPlanForgeGitHubSync::SyncFloorPlan(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,306,插件自身定义: FPlanForgeGitHubSync::SyncFloorPlan 声明于直接引用的头文件
+OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,310,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,.GetName(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,314,插件自身定义: GetName 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,.ReplaceInline(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,315,ReplaceInline 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,315,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,315,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,FString::Printf(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,317,FString::Printf 为模板别名调用（UE_STRING_CLASS::Printf（5.8 字符串类宏别名））
+OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,317,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,FString::Printf(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,318,FString::Printf 为模板别名调用（UE_STRING_CLASS::Printf（5.8 字符串类宏别名））
+OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,318,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,.Get(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,321,Get 为 UE 标准继承/模板基类静态模式（父类头文件未纳入快照）
+OK-GLOBAL,.Length(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,321,Length 出现在已下载头文件中（可能经传递包含）
+OK-LOCAL,FBase64::Encode(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,321,FBase64::Encode 声明于直接引用的头文件
+OK-GLOBAL,FString::Printf(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,324,FString::Printf 为模板别名调用（UE_STRING_CLASS::Printf（5.8 字符串类宏别名））
+OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,324,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,326,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,.GetName(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,330,插件自身定义: GetName 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,.GetOutermost(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,330,GetOutermost 出现在已下载头文件中（可能经传递包含）
+OK-LOCAL,FPackageName::GetAssetPackageExtension(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,331,FPackageName::GetAssetPackageExtension 声明于直接引用的头文件
+OK-LOCAL,FPackageName::LongPackageNameToFilename(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,331,FPackageName::LongPackageNameToFilename 声明于直接引用的头文件
+OK-GLOBAL,.IsEmpty(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,332,IsEmpty 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,.Num(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,335,插件自身定义: Num 出现在已下载头文件中（可能经传递包含）
+OK-LOCAL,FFileHelper::LoadFileToArray(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,335,FFileHelper::LoadFileToArray 声明于直接引用的头文件
+OK-LOCAL,FBase64::Encode(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,337,FBase64::Encode 声明于直接引用的头文件
+OK-GLOBAL,FString::Printf(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,337,FString::Printf 为模板别名调用（UE_STRING_CLASS::Printf（5.8 字符串类宏别名））
+OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,337,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/PlanForgeGitHubSync.cpp,341,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
 OK-GLOBAL,.FindPlugin(,Source/PlanForgeEditor/Private/PlanForgeStyle.cpp,15,FindPlugin 出现在已下载头文件中（可能经传递包含）
 OK-GLOBAL,IPluginManager::Get(,Source/PlanForgeEditor/Private/PlanForgeStyle.cpp,15,Get 为 UE 标准继承/模板基类静态模式（父类头文件未纳入快照）
 OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/PlanForgeStyle.cpp,15,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
@@ -1025,333 +1142,391 @@ OK-GLOBAL,.IsValidIndex(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,221
 OK-GLOBAL,.RemoveAt(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,223,RemoveAt 出现在已下载头文件中（可能经传递包含）
 OK-GLOBAL,.Reset(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,226,Reset 出现在已下载头文件中（可能经传递包含）
 OK-GLOBAL,.MarkPackageDirty(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,227,MarkPackageDirty 出现在已下载头文件中（可能经传递包含）
-OK-PLUGIN,SPlanForgeCanvas::TranslateObject(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,231,插件自身定义: SPlanForgeCanvas::TranslateObject 声明于直接引用的头文件
-OK-PLUGIN,SPlanForgeCanvas::HandleShortcut(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,244,插件自身定义: SPlanForgeCanvas::HandleShortcut 声明于直接引用的头文件
-OK-GLOBAL,.ToLower(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,246,ToLower 出现在已下载头文件中（可能经传递包含）
-OK-GLOBAL,.ToString(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,246,ToString 出现在已下载头文件中（可能经传递包含）
-OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,250,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
-OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,251,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
-OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,254,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
-OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,254,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
-OK-GLOBAL,.Reset(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,255,Reset 出现在已下载头文件中（可能经传递包含）
-OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,255,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
-OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,257,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
-OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,258,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
-OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,259,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
-OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,260,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
-OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,261,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
-OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,262,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
-OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,263,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
-OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,264,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
-OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,265,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
-OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,266,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
-OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,267,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
-OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,268,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
-OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,269,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
-OK-PLUGIN,SPlanForgeCanvas::OnKeyDown(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,275,插件自身定义: SPlanForgeCanvas::OnKeyDown 声明于直接引用的头文件
-OK-GLOBAL,.IsCommandDown(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,277,IsCommandDown 出现在已下载头文件中（可能经传递包含）
-OK-GLOBAL,.IsControlDown(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,277,IsControlDown 出现在已下载头文件中（可能经传递包含）
-OK-GLOBAL,.IsShiftDown(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,278,IsShiftDown 出现在已下载头文件中（可能经传递包含）
-OK-GLOBAL,.GetKey(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,279,GetKey 出现在已下载头文件中（可能经传递包含）
-OK-LOCAL,FReply::Handled(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,279,FReply::Handled 声明于直接引用的头文件
-OK-LOCAL,FReply::Unhandled(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,279,FReply::Unhandled 声明于直接引用的头文件
-OK-PLUGIN,SPlanForgeCanvas::OnPaint(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,282,插件自身定义: SPlanForgeCanvas::OnPaint 声明于直接引用的头文件
-OK-GLOBAL,.GetLocalSize(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,286,GetLocalSize 出现在已下载头文件中（可能经传递包含）
-OK-GLOBAL,.ToPaintGeometry(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,287,ToPaintGeometry 出现在已下载头文件中（可能经传递包含）
-OK-LOCAL,FSlateDrawElement::MakeBox(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,287,FSlateDrawElement::MakeBox 声明于直接引用的头文件
-OK-PLUGIN,.GetBrush(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,288,插件自身定义: GetBrush 出现在已下载头文件中（可能经传递包含）
-OK-GLOBAL,FCoreStyle::Get(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,288,Get 为 UE 标准继承/模板基类静态模式（父类头文件未纳入快照）
+OK-PLUGIN,SPlanForgeCanvas::DuplicateSelection(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,231,插件自身定义: SPlanForgeCanvas::DuplicateSelection 声明于直接引用的头文件
+OK-PLUGIN,.Num(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,233,插件自身定义: Num 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,.Sort(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,237,Sort 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,.IsValidIndex(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,240,IsValidIndex 出现在已下载头文件中（可能经传递包含）
+OK-LOCAL,FGuid::NewGuid(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,242,FGuid::NewGuid 声明于直接引用的头文件
+OK-GLOBAL,.Add(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,244,Add 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,.Add(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,244,Add 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,.MarkPackageDirty(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,247,MarkPackageDirty 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,SPlanForgeCanvas::TranslateObject(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,251,插件自身定义: SPlanForgeCanvas::TranslateObject 声明于直接引用的头文件
+OK-PLUGIN,SPlanForgeCanvas::HandleShortcut(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,264,插件自身定义: SPlanForgeCanvas::HandleShortcut 声明于直接引用的头文件
+OK-GLOBAL,.ToLower(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,266,ToLower 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,.ToString(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,266,ToString 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,270,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,271,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,272,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,273,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,.Reset(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,275,Reset 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,.Add(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,276,Add 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,.Num(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,276,插件自身定义: Num 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,282,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,282,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,.Reset(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,283,Reset 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,283,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,285,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,286,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,287,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
 OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,288,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
-OK-PLUGIN,FLinearColor(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,289,插件自身定义: FLinearColor 出现在已下载头文件中（可能经传递包含）
-OK-GLOBAL,.IsValidIndex(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,300,IsValidIndex 出现在已下载头文件中（可能经传递包含）
-OK-GLOBAL,FVector2D(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,305,FVector2D 为 UE 模板向量类型（TVector/TVector2 别名）的构造
-OK-GLOBAL,FVector2D(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,305,FVector2D 为 UE 模板向量类型（TVector/TVector2 别名）的构造
-OK-GLOBAL,FVector2D(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,305,FVector2D 为 UE 模板向量类型（TVector/TVector2 别名）的构造
-OK-GLOBAL,FVector2D(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,305,FVector2D 为 UE 模板向量类型（TVector/TVector2 别名）的构造
-OK-GLOBAL,FVector2D(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,305,FVector2D 为 UE 模板向量类型（TVector/TVector2 别名）的构造
-OK-GLOBAL,FVector2D(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,309,FVector2D 为 UE 模板向量类型（TVector/TVector2 别名）的构造
-OK-GLOBAL,FVector2D(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,309,FVector2D 为 UE 模板向量类型（TVector/TVector2 别名）的构造
-OK-GLOBAL,FVector2D(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,309,FVector2D 为 UE 模板向量类型（TVector/TVector2 别名）的构造
-OK-GLOBAL,FVector2D(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,309,FVector2D 为 UE 模板向量类型（TVector/TVector2 别名）的构造
-OK-GLOBAL,FVector2D(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,309,FVector2D 为 UE 模板向量类型（TVector/TVector2 别名）的构造
-OK-GLOBAL,.Add(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,315,Add 出现在已下载头文件中（可能经传递包含）
-OK-GLOBAL,FVector2f(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,315,FVector2f 为 UE 模板向量类型（TVector/TVector2 别名）的构造
-OK-GLOBAL,.ToPaintGeometry(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,317,ToPaintGeometry 出现在已下载头文件中（可能经传递包含）
-OK-LOCAL,FSlateDrawElement::MakeLines(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,317,FSlateDrawElement::MakeLines 声明于直接引用的头文件
-OK-PLUGIN,FLinearColor(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,318,插件自身定义: FLinearColor 出现在已下载头文件中（可能经传递包含）
-OK-GLOBAL,.Add(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,329,Add 出现在已下载头文件中（可能经传递包含）
-OK-GLOBAL,FVector2f(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,329,FVector2f 为 UE 模板向量类型（TVector/TVector2 别名）的构造
-OK-GLOBAL,.ToPaintGeometry(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,331,ToPaintGeometry 出现在已下载头文件中（可能经传递包含）
-OK-LOCAL,FSlateDrawElement::MakeLines(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,331,FSlateDrawElement::MakeLines 声明于直接引用的头文件
-OK-PLUGIN,FLinearColor(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,332,插件自身定义: FLinearColor 出现在已下载头文件中（可能经传递包含）
-OK-PLUGIN,SPlanForgeCanvas::OnMouseButtonDown(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,337,插件自身定义: SPlanForgeCanvas::OnMouseButtonDown 声明于直接引用的头文件
-OK-GLOBAL,.GetEffectingButton(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,339,GetEffectingButton 出现在已下载头文件中（可能经传递包含）
-OK-LOCAL,FReply::Handled(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,343,FReply::Handled 声明于直接引用的头文件
-OK-GLOBAL,.GetEffectingButton(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,345,GetEffectingButton 出现在已下载头文件中（可能经传递包含）
-OK-GLOBAL,.GetScreenSpacePosition(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,348,GetScreenSpacePosition 出现在已下载头文件中（可能经传递包含）
-OK-GLOBAL,.CaptureMouse(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,350,CaptureMouse 出现在已下载头文件中（可能经传递包含）
-OK-LOCAL,FReply::Handled(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,350,FReply::Handled 声明于直接引用的头文件
-OK-GLOBAL,.GetEffectingButton(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,352,GetEffectingButton 出现在已下载头文件中（可能经传递包含）
-OK-LOCAL,FReply::Unhandled(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,352,FReply::Unhandled 声明于直接引用的头文件
-OK-GLOBAL,.SetKeyboardFocus(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,355,SetKeyboardFocus 出现在已下载头文件中（可能经传递包含）
-OK-GLOBAL,FSlateApplication::Get(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,355,Get 为 UE 标准继承/模板基类静态模式（父类头文件未纳入快照）
-OK-GLOBAL,.GetScreenSpacePosition(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,357,GetScreenSpacePosition 出现在已下载头文件中（可能经传递包含）
-OK-GLOBAL,.IsShiftDown(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,363,IsShiftDown 出现在已下载头文件中（可能经传递包含）
-OK-GLOBAL,.Reset(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,365,Reset 出现在已下载头文件中（可能经传递包含）
-OK-GLOBAL,.AddUnique(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,367,AddUnique 出现在已下载头文件中（可能经传递包含）
-OK-GLOBAL,.Reset(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,380,Reset 出现在已下载头文件中（可能经传递包含）
-OK-GLOBAL,.CaptureMouse(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,391,CaptureMouse 出现在已下载头文件中（可能经传递包含）
-OK-LOCAL,FReply::Handled(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,391,FReply::Handled 声明于直接引用的头文件
-OK-PLUGIN,SPlanForgeCanvas::OnMouseMove(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,394,插件自身定义: SPlanForgeCanvas::OnMouseMove 声明于直接引用的头文件
-OK-GLOBAL,.GetScreenSpacePosition(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,398,GetScreenSpacePosition 出现在已下载头文件中（可能经传递包含）
-OK-LOCAL,FReply::Handled(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,400,FReply::Handled 声明于直接引用的头文件
-OK-GLOBAL,.GetScreenSpacePosition(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,404,GetScreenSpacePosition 出现在已下载头文件中（可能经传递包含）
-OK-GLOBAL,.IsNearlyZero(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,406,IsNearlyZero 出现在已下载头文件中（可能经传递包含）
-OK-GLOBAL,.IsValidIndex(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,414,IsValidIndex 出现在已下载头文件中（可能经传递包含）
-OK-GLOBAL,.IsValidIndex(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,414,IsValidIndex 出现在已下载头文件中（可能经传递包含）
-OK-LOCAL,FReply::Handled(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,421,FReply::Handled 声明于直接引用的头文件
-OK-GLOBAL,.GetScreenSpacePosition(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,425,GetScreenSpacePosition 出现在已下载头文件中（可能经传递包含）
-OK-LOCAL,FReply::Unhandled(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,428,FReply::Unhandled 声明于直接引用的头文件
-OK-PLUGIN,SPlanForgeCanvas::OnMouseButtonUp(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,431,插件自身定义: SPlanForgeCanvas::OnMouseButtonUp 声明于直接引用的头文件
-OK-GLOBAL,.ReleaseMouseCapture(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,436,ReleaseMouseCapture 出现在已下载头文件中（可能经传递包含）
-OK-LOCAL,FReply::Handled(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,436,FReply::Handled 声明于直接引用的头文件
-OK-LOCAL,FReply::Unhandled(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,438,FReply::Unhandled 声明于直接引用的头文件
-OK-GLOBAL,.GetScreenSpacePosition(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,445,GetScreenSpacePosition 出现在已下载头文件中（可能经传递包含）
-OK-LOCAL,FGuid::NewGuid(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,447,FGuid::NewGuid 声明于直接引用的头文件
-OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,448,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
-OK-LOCAL,FMath::Min(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,459,FMath::Min 声明于直接引用的头文件
-OK-LOCAL,FMath::Min(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,459,FMath::Min 声明于直接引用的头文件
-OK-LOCAL,FMath::Abs(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,460,FMath::Abs 声明于直接引用的头文件
-OK-LOCAL,FMath::Abs(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,460,FMath::Abs 声明于直接引用的头文件
-OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,461,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
-OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,461,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
-OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,468,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
-OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,478,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
-OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,478,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
-OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,484,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
-OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,488,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,289,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,290,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,291,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,292,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,293,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,294,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,295,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,296,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,297,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,SPlanForgeCanvas::OnKeyDown(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,303,插件自身定义: SPlanForgeCanvas::OnKeyDown 声明于直接引用的头文件
+OK-GLOBAL,.IsCommandDown(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,305,IsCommandDown 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,.IsControlDown(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,305,IsControlDown 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,.IsShiftDown(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,306,IsShiftDown 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,.GetKey(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,307,GetKey 出现在已下载头文件中（可能经传递包含）
+OK-LOCAL,FReply::Handled(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,307,FReply::Handled 声明于直接引用的头文件
+OK-LOCAL,FReply::Unhandled(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,307,FReply::Unhandled 声明于直接引用的头文件
+OK-PLUGIN,SPlanForgeCanvas::OnPaint(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,310,插件自身定义: SPlanForgeCanvas::OnPaint 声明于直接引用的头文件
+OK-GLOBAL,.GetLocalSize(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,314,GetLocalSize 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,.ToPaintGeometry(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,315,ToPaintGeometry 出现在已下载头文件中（可能经传递包含）
+OK-LOCAL,FSlateDrawElement::MakeBox(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,315,FSlateDrawElement::MakeBox 声明于直接引用的头文件
+OK-PLUGIN,.GetBrush(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,316,插件自身定义: GetBrush 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,FCoreStyle::Get(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,316,Get 为 UE 标准继承/模板基类静态模式（父类头文件未纳入快照）
+OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,316,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,FLinearColor(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,317,插件自身定义: FLinearColor 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,.IsValidIndex(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,328,IsValidIndex 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,FVector2D(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,333,FVector2D 为 UE 模板向量类型（TVector/TVector2 别名）的构造
+OK-GLOBAL,FVector2D(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,333,FVector2D 为 UE 模板向量类型（TVector/TVector2 别名）的构造
+OK-GLOBAL,FVector2D(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,333,FVector2D 为 UE 模板向量类型（TVector/TVector2 别名）的构造
+OK-GLOBAL,FVector2D(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,333,FVector2D 为 UE 模板向量类型（TVector/TVector2 别名）的构造
+OK-GLOBAL,FVector2D(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,333,FVector2D 为 UE 模板向量类型（TVector/TVector2 别名）的构造
+OK-GLOBAL,FVector2D(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,337,FVector2D 为 UE 模板向量类型（TVector/TVector2 别名）的构造
+OK-GLOBAL,FVector2D(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,337,FVector2D 为 UE 模板向量类型（TVector/TVector2 别名）的构造
+OK-GLOBAL,FVector2D(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,337,FVector2D 为 UE 模板向量类型（TVector/TVector2 别名）的构造
+OK-GLOBAL,FVector2D(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,337,FVector2D 为 UE 模板向量类型（TVector/TVector2 别名）的构造
+OK-GLOBAL,FVector2D(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,337,FVector2D 为 UE 模板向量类型（TVector/TVector2 别名）的构造
+OK-GLOBAL,.Add(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,343,Add 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,FVector2f(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,343,FVector2f 为 UE 模板向量类型（TVector/TVector2 别名）的构造
+OK-GLOBAL,.ToPaintGeometry(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,345,ToPaintGeometry 出现在已下载头文件中（可能经传递包含）
+OK-LOCAL,FSlateDrawElement::MakeLines(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,345,FSlateDrawElement::MakeLines 声明于直接引用的头文件
+OK-PLUGIN,FLinearColor(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,346,插件自身定义: FLinearColor 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,.Add(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,357,Add 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,FVector2f(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,357,FVector2f 为 UE 模板向量类型（TVector/TVector2 别名）的构造
+OK-GLOBAL,.ToPaintGeometry(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,359,ToPaintGeometry 出现在已下载头文件中（可能经传递包含）
+OK-LOCAL,FSlateDrawElement::MakeLines(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,359,FSlateDrawElement::MakeLines 声明于直接引用的头文件
+OK-PLUGIN,FLinearColor(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,360,插件自身定义: FLinearColor 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,SPlanForgeCanvas::OnMouseButtonDown(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,365,插件自身定义: SPlanForgeCanvas::OnMouseButtonDown 声明于直接引用的头文件
+OK-GLOBAL,.GetEffectingButton(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,367,GetEffectingButton 出现在已下载头文件中（可能经传递包含）
+OK-LOCAL,FReply::Handled(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,371,FReply::Handled 声明于直接引用的头文件
+OK-GLOBAL,.GetEffectingButton(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,373,GetEffectingButton 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,.GetScreenSpacePosition(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,376,GetScreenSpacePosition 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,.CaptureMouse(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,378,CaptureMouse 出现在已下载头文件中（可能经传递包含）
+OK-LOCAL,FReply::Handled(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,378,FReply::Handled 声明于直接引用的头文件
+OK-GLOBAL,.GetEffectingButton(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,380,GetEffectingButton 出现在已下载头文件中（可能经传递包含）
+OK-LOCAL,FReply::Unhandled(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,380,FReply::Unhandled 声明于直接引用的头文件
+OK-GLOBAL,.SetKeyboardFocus(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,383,SetKeyboardFocus 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,FSlateApplication::Get(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,383,Get 为 UE 标准继承/模板基类静态模式（父类头文件未纳入快照）
+OK-GLOBAL,.GetScreenSpacePosition(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,385,GetScreenSpacePosition 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,.IsShiftDown(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,391,IsShiftDown 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,.Reset(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,393,Reset 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,.AddUnique(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,395,AddUnique 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,.Reset(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,408,Reset 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,.CaptureMouse(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,419,CaptureMouse 出现在已下载头文件中（可能经传递包含）
+OK-LOCAL,FReply::Handled(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,419,FReply::Handled 声明于直接引用的头文件
+OK-PLUGIN,SPlanForgeCanvas::OnMouseMove(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,422,插件自身定义: SPlanForgeCanvas::OnMouseMove 声明于直接引用的头文件
+OK-GLOBAL,.GetScreenSpacePosition(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,426,GetScreenSpacePosition 出现在已下载头文件中（可能经传递包含）
+OK-LOCAL,FReply::Handled(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,428,FReply::Handled 声明于直接引用的头文件
+OK-GLOBAL,.GetScreenSpacePosition(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,432,GetScreenSpacePosition 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,.IsNearlyZero(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,434,IsNearlyZero 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,.IsValidIndex(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,442,IsValidIndex 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,.IsValidIndex(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,442,IsValidIndex 出现在已下载头文件中（可能经传递包含）
+OK-LOCAL,FReply::Handled(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,449,FReply::Handled 声明于直接引用的头文件
+OK-GLOBAL,.GetScreenSpacePosition(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,453,GetScreenSpacePosition 出现在已下载头文件中（可能经传递包含）
+OK-LOCAL,FReply::Unhandled(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,456,FReply::Unhandled 声明于直接引用的头文件
+OK-PLUGIN,SPlanForgeCanvas::OnMouseButtonUp(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,459,插件自身定义: SPlanForgeCanvas::OnMouseButtonUp 声明于直接引用的头文件
+OK-GLOBAL,.ReleaseMouseCapture(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,464,ReleaseMouseCapture 出现在已下载头文件中（可能经传递包含）
+OK-LOCAL,FReply::Handled(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,464,FReply::Handled 声明于直接引用的头文件
+OK-LOCAL,FReply::Unhandled(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,466,FReply::Unhandled 声明于直接引用的头文件
+OK-GLOBAL,.GetScreenSpacePosition(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,473,GetScreenSpacePosition 出现在已下载头文件中（可能经传递包含）
+OK-LOCAL,FGuid::NewGuid(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,475,FGuid::NewGuid 声明于直接引用的头文件
+OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,476,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
+OK-LOCAL,FMath::Min(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,487,FMath::Min 声明于直接引用的头文件
+OK-LOCAL,FMath::Min(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,487,FMath::Min 声明于直接引用的头文件
+OK-LOCAL,FMath::Abs(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,488,FMath::Abs 声明于直接引用的头文件
+OK-LOCAL,FMath::Abs(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,488,FMath::Abs 声明于直接引用的头文件
 OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,489,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
-OK-GLOBAL,.Add(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,497,Add 出现在已下载头文件中（可能经传递包含）
-OK-GLOBAL,.MarkPackageDirty(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,498,MarkPackageDirty 出现在已下载头文件中（可能经传递包含）
-OK-GLOBAL,.ReleaseMouseCapture(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,503,ReleaseMouseCapture 出现在已下载头文件中（可能经传递包含）
-OK-LOCAL,FReply::Handled(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,503,FReply::Handled 声明于直接引用的头文件
-OK-PLUGIN,SPlanForgeCanvas::OnMouseWheel(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,506,插件自身定义: SPlanForgeCanvas::OnMouseWheel 声明于直接引用的头文件
-OK-GLOBAL,.AbsoluteToLocal(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,508,AbsoluteToLocal 出现在已下载头文件中（可能经传递包含）
-OK-GLOBAL,.GetScreenSpacePosition(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,508,GetScreenSpacePosition 出现在已下载头文件中（可能经传递包含）
-OK-GLOBAL,FVector2D(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,509,FVector2D 为 UE 模板向量类型（TVector/TVector2 别名）的构造
-OK-GLOBAL,.GetWheelDelta(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,510,GetWheelDelta 出现在已下载头文件中（可能经传递包含）
-OK-LOCAL,FMath::Clamp(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,510,FMath::Clamp 声明于直接引用的头文件
-OK-GLOBAL,FVector2D(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,511,FVector2D 为 UE 模板向量类型（TVector/TVector2 别名）的构造
-OK-LOCAL,FReply::Handled(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,513,FReply::Handled 声明于直接引用的头文件
-OK-PLUGIN,.Num(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.h,42,插件自身定义: Num 出现在已下载头文件中（可能经传递包含）
-OK-PLUGIN,.Num(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.h,43,插件自身定义: Num 出现在已下载头文件中（可能经传递包含）
-OK-GLOBAL,FVector2D(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.h,59,FVector2D 为 UE 模板向量类型（TVector/TVector2 别名）的构造
-OK-GLOBAL,FVector2D(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.h,63,FVector2D 为 UE 模板向量类型（TVector/TVector2 别名）的构造
-OK-PLUGIN,SPlanForgeEditorWidget::Construct(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,21,插件自身定义: SPlanForgeEditorWidget::Construct 声明于直接引用的头文件
-OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,25,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
-OK-GLOBAL,.CreateDetailView(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,30,CreateDetailView 出现在已下载头文件中（可能经传递包含）
-OK-GLOBAL,.SetObject(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,31,SetObject 出现在已下载头文件中（可能经传递包含）
-OK-GLOBAL,SNew(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,35,SNew 出现在已下载头文件中（可能经传递包含）
-OK-PLUGIN,.AutoHeight(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,36,插件自身定义: AutoHeight 出现在已下载头文件中（可能经传递包含）
-OK-PLUGIN,.Padding(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,36,插件自身定义: Padding 出现在已下载头文件中（可能经传递包含）
-OK-PLUGIN,SVerticalBox::Slot(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,36,插件自身定义: Slot 由 Slate 声明宏生成（头文件宏展开）
-OK-PLUGIN,.FillHeight(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,40,插件自身定义: FillHeight 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,489,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,496,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,506,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,506,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,512,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,516,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,517,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,.Add(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,525,Add 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,.MarkPackageDirty(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,526,MarkPackageDirty 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,.ReleaseMouseCapture(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,531,ReleaseMouseCapture 出现在已下载头文件中（可能经传递包含）
+OK-LOCAL,FReply::Handled(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,531,FReply::Handled 声明于直接引用的头文件
+OK-PLUGIN,SPlanForgeCanvas::OnMouseWheel(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,534,插件自身定义: SPlanForgeCanvas::OnMouseWheel 声明于直接引用的头文件
+OK-GLOBAL,.AbsoluteToLocal(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,536,AbsoluteToLocal 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,.GetScreenSpacePosition(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,536,GetScreenSpacePosition 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,FVector2D(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,537,FVector2D 为 UE 模板向量类型（TVector/TVector2 别名）的构造
+OK-GLOBAL,.GetWheelDelta(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,538,GetWheelDelta 出现在已下载头文件中（可能经传递包含）
+OK-LOCAL,FMath::Clamp(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,538,FMath::Clamp 声明于直接引用的头文件
+OK-GLOBAL,FVector2D(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,539,FVector2D 为 UE 模板向量类型（TVector/TVector2 别名）的构造
+OK-LOCAL,FReply::Handled(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.cpp,541,FReply::Handled 声明于直接引用的头文件
+OK-PLUGIN,.Num(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.h,44,插件自身定义: Num 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,.Num(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.h,45,插件自身定义: Num 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,FVector2D(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.h,61,FVector2D 为 UE 模板向量类型（TVector/TVector2 别名）的构造
+OK-GLOBAL,FVector2D(,Source/PlanForgeEditor/Private/SPlanForgeCanvas.h,65,FVector2D 为 UE 模板向量类型（TVector/TVector2 别名）的构造
+OK-PLUGIN,SPlanForgeEditorWidget::Construct(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,25,插件自身定义: SPlanForgeEditorWidget::Construct 声明于直接引用的头文件
+OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,29,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,.CreateDetailView(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,34,CreateDetailView 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,.SetObject(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,35,SetObject 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,SNew(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,39,SNew 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,.AutoHeight(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,40,插件自身定义: AutoHeight 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,.Padding(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,40,插件自身定义: Padding 出现在已下载头文件中（可能经传递包含）
 OK-PLUGIN,SVerticalBox::Slot(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,40,插件自身定义: Slot 由 Slate 声明宏生成（头文件宏展开）
-OK-GLOBAL,SNew(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,42,SNew 出现在已下载头文件中（可能经传递包含）
-OK-PLUGIN,.AutoWidth(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,43,插件自身定义: AutoWidth 出现在已下载头文件中（可能经传递包含）
-OK-PLUGIN,SHorizontalBox::Slot(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,43,插件自身定义: Slot 由 Slate 声明宏生成（头文件宏展开）
-OK-PLUGIN,.Padding(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,45,插件自身定义: Padding 出现在已下载头文件中（可能经传递包含）
-OK-GLOBAL,.WidthOverride(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,45,WidthOverride 出现在已下载头文件中（可能经传递包含）
-OK-GLOBAL,SNew(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,45,SNew 出现在已下载头文件中（可能经传递包含）
-OK-PLUGIN,.FillWidth(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,50,插件自身定义: FillWidth 出现在已下载头文件中（可能经传递包含）
-OK-PLUGIN,SHorizontalBox::Slot(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,50,插件自身定义: Slot 由 Slate 声明宏生成（头文件宏展开）
-OK-PLUGIN,.Padding(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,52,插件自身定义: Padding 出现在已下载头文件中（可能经传递包含）
-OK-GLOBAL,SNew(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,52,SNew 出现在已下载头文件中（可能经传递包含）
-OK-PLUGIN,.Asset(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,54,插件自身定义: Asset 出现在已下载头文件中（可能经传递包含）
-OK-GLOBAL,SAssignNew(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,54,SAssignNew 出现在已下载头文件中（可能经传递包含）
-OK-PLUGIN,.AutoWidth(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,57,插件自身定义: AutoWidth 出现在已下载头文件中（可能经传递包含）
-OK-PLUGIN,SHorizontalBox::Slot(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,57,插件自身定义: Slot 由 Slate 声明宏生成（头文件宏展开）
-OK-PLUGIN,.Padding(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,59,插件自身定义: Padding 出现在已下载头文件中（可能经传递包含）
-OK-GLOBAL,.WidthOverride(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,59,WidthOverride 出现在已下载头文件中（可能经传递包含）
-OK-GLOBAL,SNew(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,59,SNew 出现在已下载头文件中（可能经传递包含）
-OK-GLOBAL,SNew(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,61,SNew 出现在已下载头文件中（可能经传递包含）
-OK-PLUGIN,.AutoHeight(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,62,插件自身定义: AutoHeight 出现在已下载头文件中（可能经传递包含）
-OK-PLUGIN,.Padding(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,62,插件自身定义: Padding 出现在已下载头文件中（可能经传递包含）
-OK-PLUGIN,SVerticalBox::Slot(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,62,插件自身定义: Slot 由 Slate 声明宏生成（头文件宏展开）
-OK-GLOBAL,SNew(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,64,SNew 出现在已下载头文件中（可能经传递包含）
-OK-PLUGIN,.Text(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,65,插件自身定义: Text 出现在已下载头文件中（可能经传递包含）
-OK-GLOBAL,LOCTEXT(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,65,LOCTEXT 出现在已下载头文件中（可能经传递包含）
-OK-GLOBAL,.Font(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,66,Font 出现在已下载头文件中（可能经传递包含）
-OK-LOCAL,FCoreStyle::GetDefaultFontStyle(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,66,FCoreStyle::GetDefaultFontStyle 声明于直接引用的头文件
-OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,66,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
-OK-PLUGIN,.FillHeight(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,68,插件自身定义: FillHeight 出现在已下载头文件中（可能经传递包含）
-OK-GLOBAL,.ToSharedRef(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,68,ToSharedRef 出现在已下载头文件中（可能经传递包含）
-OK-PLUGIN,SVerticalBox::Slot(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,68,插件自身定义: Slot 由 Slate 声明宏生成（头文件宏展开）
-OK-PLUGIN,SPlanForgeEditorWidget::BuildTopBar(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,75,插件自身定义: SPlanForgeEditorWidget::BuildTopBar 声明于直接引用的头文件
-OK-GLOBAL,SNew(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,77,SNew 出现在已下载头文件中（可能经传递包含）
-OK-PLUGIN,.AutoWidth(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,78,插件自身定义: AutoWidth 出现在已下载头文件中（可能经传递包含）
-OK-PLUGIN,.VAlign(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,78,插件自身定义: VAlign 出现在已下载头文件中（可能经传递包含）
-OK-PLUGIN,SHorizontalBox::Slot(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,78,插件自身定义: Slot 由 Slate 声明宏生成（头文件宏展开）
-OK-GLOBAL,SNew(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,80,SNew 出现在已下载头文件中（可能经传递包含）
-OK-PLUGIN,.Text(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,81,插件自身定义: Text 出现在已下载头文件中（可能经传递包含）
-OK-GLOBAL,LOCTEXT(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,81,LOCTEXT 出现在已下载头文件中（可能经传递包含）
-OK-GLOBAL,.Font(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,82,Font 出现在已下载头文件中（可能经传递包含）
-OK-LOCAL,FCoreStyle::GetDefaultFontStyle(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,82,FCoreStyle::GetDefaultFontStyle 声明于直接引用的头文件
-OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,82,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
-OK-PLUGIN,.FillWidth(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,84,插件自身定义: FillWidth 出现在已下载头文件中（可能经传递包含）
-OK-PLUGIN,SHorizontalBox::Slot(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,84,插件自身定义: Slot 由 Slate 声明宏生成（头文件宏展开）
+OK-PLUGIN,.FillHeight(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,44,插件自身定义: FillHeight 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,SVerticalBox::Slot(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,44,插件自身定义: Slot 由 Slate 声明宏生成（头文件宏展开）
+OK-GLOBAL,SNew(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,46,SNew 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,.AutoWidth(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,47,插件自身定义: AutoWidth 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,SHorizontalBox::Slot(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,47,插件自身定义: Slot 由 Slate 声明宏生成（头文件宏展开）
+OK-PLUGIN,.Padding(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,49,插件自身定义: Padding 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,.WidthOverride(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,49,WidthOverride 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,SNew(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,49,SNew 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,.FillWidth(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,54,插件自身定义: FillWidth 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,SHorizontalBox::Slot(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,54,插件自身定义: Slot 由 Slate 声明宏生成（头文件宏展开）
+OK-PLUGIN,.Padding(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,56,插件自身定义: Padding 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,SNew(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,56,SNew 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,.Asset(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,58,插件自身定义: Asset 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,SAssignNew(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,58,SAssignNew 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,.AutoWidth(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,61,插件自身定义: AutoWidth 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,SHorizontalBox::Slot(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,61,插件自身定义: Slot 由 Slate 声明宏生成（头文件宏展开）
+OK-PLUGIN,.Padding(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,63,插件自身定义: Padding 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,.WidthOverride(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,63,WidthOverride 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,SNew(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,63,SNew 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,SNew(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,65,SNew 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,.AutoHeight(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,66,插件自身定义: AutoHeight 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,.Padding(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,66,插件自身定义: Padding 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,SVerticalBox::Slot(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,66,插件自身定义: Slot 由 Slate 声明宏生成（头文件宏展开）
+OK-GLOBAL,SNew(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,68,SNew 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,.Text(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,69,插件自身定义: Text 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,LOCTEXT(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,69,LOCTEXT 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,.Font(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,70,Font 出现在已下载头文件中（可能经传递包含）
+OK-LOCAL,FCoreStyle::GetDefaultFontStyle(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,70,FCoreStyle::GetDefaultFontStyle 声明于直接引用的头文件
+OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,70,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,.FillHeight(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,72,插件自身定义: FillHeight 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,.ToSharedRef(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,72,ToSharedRef 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,SVerticalBox::Slot(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,72,插件自身定义: Slot 由 Slate 声明宏生成（头文件宏展开）
+OK-PLUGIN,SPlanForgeEditorWidget::BuildTopBar(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,79,插件自身定义: SPlanForgeEditorWidget::BuildTopBar 声明于直接引用的头文件
+OK-GLOBAL,SNew(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,81,SNew 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,.AutoWidth(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,82,插件自身定义: AutoWidth 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,.VAlign(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,82,插件自身定义: VAlign 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,SHorizontalBox::Slot(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,82,插件自身定义: Slot 由 Slate 声明宏生成（头文件宏展开）
 OK-GLOBAL,SNew(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,84,SNew 出现在已下载头文件中（可能经传递包含）
-OK-PLUGIN,.AutoWidth(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,85,插件自身定义: AutoWidth 出现在已下载头文件中（可能经传递包含）
-OK-PLUGIN,.Padding(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,85,插件自身定义: Padding 出现在已下载头文件中（可能经传递包含）
-OK-PLUGIN,SHorizontalBox::Slot(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,85,插件自身定义: Slot 由 Slate 声明宏生成（头文件宏展开）
-OK-GLOBAL,.IsValid(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,87,IsValid 出现在已下载头文件中（可能经传递包含）
-OK-GLOBAL,.OnClicked_Lambda(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,87,OnClicked_Lambda 出现在已下载头文件中（可能经传递包含）
-OK-PLUGIN,.Undo(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,87,插件自身定义: Undo 出现在已下载头文件中（可能经传递包含）
-OK-LOCAL,FReply::Handled(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,87,FReply::Handled 声明于直接引用的头文件
-OK-GLOBAL,SNew(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,87,SNew 出现在已下载头文件中（可能经传递包含）
-OK-PLUGIN,.Text(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,89,插件自身定义: Text 出现在已下载头文件中（可能经传递包含）
-OK-GLOBAL,LOCTEXT(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,89,LOCTEXT 出现在已下载头文件中（可能经传递包含）
-OK-GLOBAL,SNew(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,89,SNew 出现在已下载头文件中（可能经传递包含）
-OK-PLUGIN,.AutoWidth(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,92,插件自身定义: AutoWidth 出现在已下载头文件中（可能经传递包含）
-OK-PLUGIN,.Padding(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,92,插件自身定义: Padding 出现在已下载头文件中（可能经传递包含）
-OK-PLUGIN,SHorizontalBox::Slot(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,92,插件自身定义: Slot 由 Slate 声明宏生成（头文件宏展开）
-OK-GLOBAL,.IsValid(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,94,IsValid 出现在已下载头文件中（可能经传递包含）
-OK-GLOBAL,.OnClicked_Lambda(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,94,OnClicked_Lambda 出现在已下载头文件中（可能经传递包含）
-OK-PLUGIN,.Redo(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,94,插件自身定义: Redo 出现在已下载头文件中（可能经传递包含）
-OK-LOCAL,FReply::Handled(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,94,FReply::Handled 声明于直接引用的头文件
-OK-GLOBAL,SNew(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,94,SNew 出现在已下载头文件中（可能经传递包含）
-OK-PLUGIN,.Text(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,96,插件自身定义: Text 出现在已下载头文件中（可能经传递包含）
-OK-GLOBAL,LOCTEXT(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,96,LOCTEXT 出现在已下载头文件中（可能经传递包含）
-OK-GLOBAL,SNew(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,96,SNew 出现在已下载头文件中（可能经传递包含）
-OK-PLUGIN,.AutoWidth(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,99,插件自身定义: AutoWidth 出现在已下载头文件中（可能经传递包含）
-OK-PLUGIN,.Padding(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,99,插件自身定义: Padding 出现在已下载头文件中（可能经传递包含）
-OK-PLUGIN,SHorizontalBox::Slot(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,99,插件自身定义: Slot 由 Slate 声明宏生成（头文件宏展开）
-OK-PLUGIN,.DeleteSelection(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,101,插件自身定义: DeleteSelection 出现在已下载头文件中（可能经传递包含）
-OK-GLOBAL,.IsValid(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,101,IsValid 出现在已下载头文件中（可能经传递包含）
-OK-GLOBAL,.OnClicked_Lambda(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,101,OnClicked_Lambda 出现在已下载头文件中（可能经传递包含）
-OK-LOCAL,FReply::Handled(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,101,FReply::Handled 声明于直接引用的头文件
-OK-GLOBAL,SNew(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,101,SNew 出现在已下载头文件中（可能经传递包含）
-OK-PLUGIN,.Text(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,103,插件自身定义: Text 出现在已下载头文件中（可能经传递包含）
-OK-GLOBAL,LOCTEXT(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,103,LOCTEXT 出现在已下载头文件中（可能经传递包含）
-OK-GLOBAL,SNew(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,103,SNew 出现在已下载头文件中（可能经传递包含）
-OK-PLUGIN,.AutoWidth(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,106,插件自身定义: AutoWidth 出现在已下载头文件中（可能经传递包含）
-OK-PLUGIN,.Padding(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,106,插件自身定义: Padding 出现在已下载头文件中（可能经传递包含）
-OK-PLUGIN,SHorizontalBox::Slot(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,106,插件自身定义: Slot 由 Slate 声明宏生成（头文件宏展开）
-OK-PLUGIN,.FitView(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,108,插件自身定义: FitView 出现在已下载头文件中（可能经传递包含）
-OK-GLOBAL,.IsValid(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,108,IsValid 出现在已下载头文件中（可能经传递包含）
-OK-GLOBAL,.OnClicked_Lambda(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,108,OnClicked_Lambda 出现在已下载头文件中（可能经传递包含）
-OK-LOCAL,FReply::Handled(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,108,FReply::Handled 声明于直接引用的头文件
-OK-GLOBAL,SNew(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,108,SNew 出现在已下载头文件中（可能经传递包含）
-OK-PLUGIN,.Text(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,109,插件自身定义: Text 出现在已下载头文件中（可能经传递包含）
-OK-GLOBAL,LOCTEXT(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,109,LOCTEXT 出现在已下载头文件中（可能经传递包含）
-OK-GLOBAL,SNew(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,109,SNew 出现在已下载头文件中（可能经传递包含）
-OK-PLUGIN,.AutoWidth(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,111,插件自身定义: AutoWidth 出现在已下载头文件中（可能经传递包含）
-OK-PLUGIN,.Padding(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,111,插件自身定义: Padding 出现在已下载头文件中（可能经传递包含）
-OK-PLUGIN,SHorizontalBox::Slot(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,111,插件自身定义: Slot 由 Slate 声明宏生成（头文件宏展开）
+OK-PLUGIN,.Text(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,85,插件自身定义: Text 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,LOCTEXT(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,85,LOCTEXT 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,.Font(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,86,Font 出现在已下载头文件中（可能经传递包含）
+OK-LOCAL,FCoreStyle::GetDefaultFontStyle(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,86,FCoreStyle::GetDefaultFontStyle 声明于直接引用的头文件
+OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,86,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,.FillWidth(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,88,插件自身定义: FillWidth 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,SHorizontalBox::Slot(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,88,插件自身定义: Slot 由 Slate 声明宏生成（头文件宏展开）
+OK-GLOBAL,SNew(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,88,SNew 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,.AutoWidth(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,89,插件自身定义: AutoWidth 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,.Padding(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,89,插件自身定义: Padding 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,SHorizontalBox::Slot(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,89,插件自身定义: Slot 由 Slate 声明宏生成（头文件宏展开）
+OK-GLOBAL,.IsValid(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,91,IsValid 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,.OnClicked_Lambda(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,91,OnClicked_Lambda 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,.Undo(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,91,插件自身定义: Undo 出现在已下载头文件中（可能经传递包含）
+OK-LOCAL,FReply::Handled(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,91,FReply::Handled 声明于直接引用的头文件
+OK-GLOBAL,SNew(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,91,SNew 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,.Text(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,93,插件自身定义: Text 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,LOCTEXT(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,93,LOCTEXT 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,SNew(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,93,SNew 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,.AutoWidth(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,96,插件自身定义: AutoWidth 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,.Padding(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,96,插件自身定义: Padding 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,SHorizontalBox::Slot(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,96,插件自身定义: Slot 由 Slate 声明宏生成（头文件宏展开）
+OK-GLOBAL,.IsValid(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,98,IsValid 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,.OnClicked_Lambda(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,98,OnClicked_Lambda 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,.Redo(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,98,插件自身定义: Redo 出现在已下载头文件中（可能经传递包含）
+OK-LOCAL,FReply::Handled(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,98,FReply::Handled 声明于直接引用的头文件
+OK-GLOBAL,SNew(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,98,SNew 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,.Text(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,100,插件自身定义: Text 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,LOCTEXT(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,100,LOCTEXT 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,SNew(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,100,SNew 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,.AutoWidth(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,103,插件自身定义: AutoWidth 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,.Padding(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,103,插件自身定义: Padding 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,SHorizontalBox::Slot(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,103,插件自身定义: Slot 由 Slate 声明宏生成（头文件宏展开）
+OK-PLUGIN,.DeleteSelection(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,105,插件自身定义: DeleteSelection 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,.IsValid(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,105,IsValid 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,.OnClicked_Lambda(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,105,OnClicked_Lambda 出现在已下载头文件中（可能经传递包含）
+OK-LOCAL,FReply::Handled(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,105,FReply::Handled 声明于直接引用的头文件
+OK-GLOBAL,SNew(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,105,SNew 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,.Text(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,107,插件自身定义: Text 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,LOCTEXT(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,107,LOCTEXT 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,SNew(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,107,SNew 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,.AutoWidth(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,110,插件自身定义: AutoWidth 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,.Padding(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,110,插件自身定义: Padding 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,SHorizontalBox::Slot(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,110,插件自身定义: Slot 由 Slate 声明宏生成（头文件宏展开）
+OK-GLOBAL,.ToolTipText(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,112,ToolTipText 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,LOCTEXT(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,112,LOCTEXT 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,SNew(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,112,SNew 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,.DuplicateSelection(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,113,插件自身定义: DuplicateSelection 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,.IsValid(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,113,IsValid 出现在已下载头文件中（可能经传递包含）
 OK-GLOBAL,.OnClicked_Lambda(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,113,OnClicked_Lambda 出现在已下载头文件中（可能经传递包含）
 OK-LOCAL,FReply::Handled(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,113,FReply::Handled 声明于直接引用的头文件
-OK-GLOBAL,SNew(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,113,SNew 出现在已下载头文件中（可能经传递包含）
-OK-PLUGIN,.Text(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,114,插件自身定义: Text 出现在已下载头文件中（可能经传递包含）
-OK-GLOBAL,LOCTEXT(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,114,LOCTEXT 出现在已下载头文件中（可能经传递包含）
-OK-GLOBAL,SNew(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,114,SNew 出现在已下载头文件中（可能经传递包含）
-OK-PLUGIN,.AutoWidth(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,116,插件自身定义: AutoWidth 出现在已下载头文件中（可能经传递包含）
-OK-PLUGIN,.Padding(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,116,插件自身定义: Padding 出现在已下载头文件中（可能经传递包含）
-OK-PLUGIN,SHorizontalBox::Slot(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,116,插件自身定义: Slot 由 Slate 声明宏生成（头文件宏展开）
-OK-GLOBAL,.OnClicked_Lambda(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,118,OnClicked_Lambda 出现在已下载头文件中（可能经传递包含）
-OK-LOCAL,FReply::Handled(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,118,FReply::Handled 声明于直接引用的头文件
-OK-GLOBAL,SNew(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,118,SNew 出现在已下载头文件中（可能经传递包含）
-OK-PLUGIN,.Text(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,119,插件自身定义: Text 出现在已下载头文件中（可能经传递包含）
-OK-GLOBAL,LOCTEXT(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,119,LOCTEXT 出现在已下载头文件中（可能经传递包含）
-OK-GLOBAL,SNew(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,119,SNew 出现在已下载头文件中（可能经传递包含）
-OK-PLUGIN,SPlanForgeEditorWidget::BuildToolPalette(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,123,插件自身定义: SPlanForgeEditorWidget::BuildToolPalette 声明于直接引用的头文件
-OK-GLOBAL,SNew(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,128,SNew 出现在已下载头文件中（可能经传递包含）
-OK-PLUGIN,.HAlign(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,129,插件自身定义: HAlign 出现在已下载头文件中（可能经传递包含）
-OK-GLOBAL,.ToolTipText(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,130,ToolTipText 出现在已下载头文件中（可能经传递包含）
-OK-GLOBAL,.OnClicked_Lambda(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,131,OnClicked_Lambda 出现在已下载头文件中（可能经传递包含）
-OK-LOCAL,FReply::Handled(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,131,FReply::Handled 声明于直接引用的头文件
-OK-GLOBAL,SNew(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,133,SNew 出现在已下载头文件中（可能经传递包含）
-OK-PLUGIN,.AutoHeight(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,134,插件自身定义: AutoHeight 出现在已下载头文件中（可能经传递包含）
-OK-PLUGIN,.HAlign(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,134,插件自身定义: HAlign 出现在已下载头文件中（可能经传递包含）
-OK-PLUGIN,SVerticalBox::Slot(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,134,插件自身定义: Slot 由 Slate 声明宏生成（头文件宏展开）
-OK-PLUGIN,.HeightOverride(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,136,插件自身定义: HeightOverride 出现在已下载头文件中（可能经传递包含）
-OK-GLOBAL,.WidthOverride(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,136,WidthOverride 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,.Text(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,115,插件自身定义: Text 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,LOCTEXT(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,115,LOCTEXT 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,SNew(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,115,SNew 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,.AutoWidth(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,118,插件自身定义: AutoWidth 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,.Padding(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,118,插件自身定义: Padding 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,SHorizontalBox::Slot(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,118,插件自身定义: Slot 由 Slate 声明宏生成（头文件宏展开）
+OK-PLUGIN,.FitView(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,120,插件自身定义: FitView 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,.IsValid(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,120,IsValid 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,.OnClicked_Lambda(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,120,OnClicked_Lambda 出现在已下载头文件中（可能经传递包含）
+OK-LOCAL,FReply::Handled(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,120,FReply::Handled 声明于直接引用的头文件
+OK-GLOBAL,SNew(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,120,SNew 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,.Text(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,121,插件自身定义: Text 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,LOCTEXT(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,121,LOCTEXT 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,SNew(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,121,SNew 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,.AutoWidth(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,123,插件自身定义: AutoWidth 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,.Padding(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,123,插件自身定义: Padding 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,SHorizontalBox::Slot(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,123,插件自身定义: Slot 由 Slate 声明宏生成（头文件宏展开）
+OK-GLOBAL,.OnClicked_Lambda(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,125,OnClicked_Lambda 出现在已下载头文件中（可能经传递包含）
+OK-LOCAL,FReply::Handled(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,125,FReply::Handled 声明于直接引用的头文件
+OK-GLOBAL,SNew(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,125,SNew 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,.Text(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,126,插件自身定义: Text 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,LOCTEXT(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,126,LOCTEXT 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,SNew(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,126,SNew 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,.AutoWidth(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,128,插件自身定义: AutoWidth 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,.Padding(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,128,插件自身定义: Padding 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,SHorizontalBox::Slot(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,128,插件自身定义: Slot 由 Slate 声明宏生成（头文件宏展开）
+OK-GLOBAL,.OnClicked_Lambda(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,130,OnClicked_Lambda 出现在已下载头文件中（可能经传递包含）
+OK-LOCAL,FReply::Handled(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,130,FReply::Handled 声明于直接引用的头文件
+OK-GLOBAL,SNew(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,130,SNew 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,.Text(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,131,插件自身定义: Text 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,LOCTEXT(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,131,LOCTEXT 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,SNew(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,131,SNew 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,.AutoWidth(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,133,插件自身定义: AutoWidth 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,.Padding(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,133,插件自身定义: Padding 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,SHorizontalBox::Slot(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,133,插件自身定义: Slot 由 Slate 声明宏生成（头文件宏展开）
+OK-GLOBAL,.OnClicked_Lambda(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,135,OnClicked_Lambda 出现在已下载头文件中（可能经传递包含）
+OK-LOCAL,FReply::Handled(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,135,FReply::Handled 声明于直接引用的头文件
+OK-GLOBAL,SNew(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,135,SNew 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,.Text(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,136,插件自身定义: Text 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,LOCTEXT(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,136,LOCTEXT 出现在已下载头文件中（可能经传递包含）
 OK-GLOBAL,SNew(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,136,SNew 出现在已下载头文件中（可能经传递包含）
-OK-GLOBAL,SNew(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,138,SNew 出现在已下载头文件中（可能经传递包含）
-OK-GLOBAL,.Image(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,139,Image 出现在已下载头文件中（可能经传递包含）
-OK-PLUGIN,FPlanForgeStyle::GetBrush(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,139,插件自身定义: FPlanForgeStyle::GetBrush 声明于直接引用的头文件
-OK-GLOBAL,.ColorAndOpacity(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,140,ColorAndOpacity 出现在已下载头文件中（可能经传递包含）
-OK-LOCAL,FSlateColor::UseForeground(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,140,FSlateColor::UseForeground 声明于直接引用的头文件
-OK-PLUGIN,.AutoHeight(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,143,插件自身定义: AutoHeight 出现在已下载头文件中（可能经传递包含）
-OK-PLUGIN,.HAlign(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,143,插件自身定义: HAlign 出现在已下载头文件中（可能经传递包含）
-OK-PLUGIN,SVerticalBox::Slot(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,143,插件自身定义: Slot 由 Slate 声明宏生成（头文件宏展开）
+OK-PLUGIN,SPlanForgeEditorWidget::BuildToolPalette(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,140,插件自身定义: SPlanForgeEditorWidget::BuildToolPalette 声明于直接引用的头文件
 OK-GLOBAL,SNew(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,145,SNew 出现在已下载头文件中（可能经传递包含）
-OK-PLUGIN,.Text(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,146,插件自身定义: Text 出现在已下载头文件中（可能经传递包含）
-OK-GLOBAL,.Font(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,147,Font 出现在已下载头文件中（可能经传递包含）
-OK-LOCAL,FCoreStyle::GetDefaultFontStyle(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,147,FCoreStyle::GetDefaultFontStyle 声明于直接引用的头文件
-OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,147,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
-OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,152,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
-OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,153,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
-OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,154,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
-OK-GLOBAL,SNew(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,156,SNew 出现在已下载头文件中（可能经传递包含）
-OK-PLUGIN,.AutoHeight(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,157,插件自身定义: AutoHeight 出现在已下载头文件中（可能经传递包含）
-OK-PLUGIN,.Padding(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,157,插件自身定义: Padding 出现在已下载头文件中（可能经传递包含）
-OK-GLOBAL,LOCTEXT(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,157,LOCTEXT 出现在已下载头文件中（可能经传递包含）
-OK-PLUGIN,SVerticalBox::Slot(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,157,插件自身定义: Slot 由 Slate 声明宏生成（头文件宏展开）
-OK-PLUGIN,.AutoHeight(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,158,插件自身定义: AutoHeight 出现在已下载头文件中（可能经传递包含）
-OK-PLUGIN,.Padding(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,158,插件自身定义: Padding 出现在已下载头文件中（可能经传递包含）
-OK-GLOBAL,LOCTEXT(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,158,LOCTEXT 出现在已下载头文件中（可能经传递包含）
-OK-PLUGIN,SVerticalBox::Slot(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,158,插件自身定义: Slot 由 Slate 声明宏生成（头文件宏展开）
-OK-PLUGIN,.AutoHeight(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,159,插件自身定义: AutoHeight 出现在已下载头文件中（可能经传递包含）
-OK-PLUGIN,.Padding(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,159,插件自身定义: Padding 出现在已下载头文件中（可能经传递包含）
-OK-GLOBAL,LOCTEXT(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,159,LOCTEXT 出现在已下载头文件中（可能经传递包含）
-OK-PLUGIN,SVerticalBox::Slot(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,159,插件自身定义: Slot 由 Slate 声明宏生成（头文件宏展开）
+OK-PLUGIN,.HAlign(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,146,插件自身定义: HAlign 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,.ToolTipText(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,147,ToolTipText 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,.OnClicked_Lambda(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,148,OnClicked_Lambda 出现在已下载头文件中（可能经传递包含）
+OK-LOCAL,FReply::Handled(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,148,FReply::Handled 声明于直接引用的头文件
+OK-GLOBAL,SNew(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,150,SNew 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,.AutoHeight(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,151,插件自身定义: AutoHeight 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,.HAlign(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,151,插件自身定义: HAlign 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,SVerticalBox::Slot(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,151,插件自身定义: Slot 由 Slate 声明宏生成（头文件宏展开）
+OK-PLUGIN,.HeightOverride(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,153,插件自身定义: HeightOverride 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,.WidthOverride(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,153,WidthOverride 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,SNew(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,153,SNew 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,SNew(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,155,SNew 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,.Image(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,156,Image 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,FPlanForgeStyle::GetBrush(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,156,插件自身定义: FPlanForgeStyle::GetBrush 声明于直接引用的头文件
+OK-GLOBAL,.ColorAndOpacity(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,157,ColorAndOpacity 出现在已下载头文件中（可能经传递包含）
+OK-LOCAL,FSlateColor::UseForeground(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,157,FSlateColor::UseForeground 声明于直接引用的头文件
 OK-PLUGIN,.AutoHeight(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,160,插件自身定义: AutoHeight 出现在已下载头文件中（可能经传递包含）
-OK-PLUGIN,.Padding(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,160,插件自身定义: Padding 出现在已下载头文件中（可能经传递包含）
-OK-GLOBAL,LOCTEXT(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,160,LOCTEXT 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,.HAlign(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,160,插件自身定义: HAlign 出现在已下载头文件中（可能经传递包含）
 OK-PLUGIN,SVerticalBox::Slot(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,160,插件自身定义: Slot 由 Slate 声明宏生成（头文件宏展开）
-OK-PLUGIN,.AutoHeight(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,161,插件自身定义: AutoHeight 出现在已下载头文件中（可能经传递包含）
-OK-PLUGIN,.Padding(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,161,插件自身定义: Padding 出现在已下载头文件中（可能经传递包含）
-OK-GLOBAL,LOCTEXT(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,161,LOCTEXT 出现在已下载头文件中（可能经传递包含）
-OK-PLUGIN,SVerticalBox::Slot(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,161,插件自身定义: Slot 由 Slate 声明宏生成（头文件宏展开）
-OK-PLUGIN,.AutoHeight(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,162,插件自身定义: AutoHeight 出现在已下载头文件中（可能经传递包含）
-OK-PLUGIN,.Padding(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,162,插件自身定义: Padding 出现在已下载头文件中（可能经传递包含）
-OK-GLOBAL,LOCTEXT(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,162,LOCTEXT 出现在已下载头文件中（可能经传递包含）
-OK-PLUGIN,SVerticalBox::Slot(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,162,插件自身定义: Slot 由 Slate 声明宏生成（头文件宏展开）
-OK-PLUGIN,.AutoHeight(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,163,插件自身定义: AutoHeight 出现在已下载头文件中（可能经传递包含）
-OK-PLUGIN,.Padding(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,163,插件自身定义: Padding 出现在已下载头文件中（可能经传递包含）
-OK-GLOBAL,LOCTEXT(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,163,LOCTEXT 出现在已下载头文件中（可能经传递包含）
-OK-PLUGIN,SVerticalBox::Slot(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,163,插件自身定义: Slot 由 Slate 声明宏生成（头文件宏展开）
-OK-PLUGIN,.AutoHeight(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,164,插件自身定义: AutoHeight 出现在已下载头文件中（可能经传递包含）
-OK-PLUGIN,.Padding(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,164,插件自身定义: Padding 出现在已下载头文件中（可能经传递包含）
-OK-GLOBAL,LOCTEXT(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,164,LOCTEXT 出现在已下载头文件中（可能经传递包含）
-OK-PLUGIN,SVerticalBox::Slot(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,164,插件自身定义: Slot 由 Slate 声明宏生成（头文件宏展开）
-OK-PLUGIN,.AutoHeight(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,165,插件自身定义: AutoHeight 出现在已下载头文件中（可能经传递包含）
-OK-PLUGIN,.Padding(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,165,插件自身定义: Padding 出现在已下载头文件中（可能经传递包含）
-OK-GLOBAL,LOCTEXT(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,165,LOCTEXT 出现在已下载头文件中（可能经传递包含）
-OK-PLUGIN,SVerticalBox::Slot(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,165,插件自身定义: Slot 由 Slate 声明宏生成（头文件宏展开）
-OK-PLUGIN,.AutoHeight(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,166,插件自身定义: AutoHeight 出现在已下载头文件中（可能经传递包含）
-OK-PLUGIN,.Padding(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,166,插件自身定义: Padding 出现在已下载头文件中（可能经传递包含）
-OK-GLOBAL,LOCTEXT(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,166,LOCTEXT 出现在已下载头文件中（可能经传递包含）
-OK-PLUGIN,SVerticalBox::Slot(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,166,插件自身定义: Slot 由 Slate 声明宏生成（头文件宏展开）
-OK-PLUGIN,.AutoHeight(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,167,插件自身定义: AutoHeight 出现在已下载头文件中（可能经传递包含）
-OK-PLUGIN,.Padding(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,167,插件自身定义: Padding 出现在已下载头文件中（可能经传递包含）
-OK-GLOBAL,LOCTEXT(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,167,LOCTEXT 出现在已下载头文件中（可能经传递包含）
-OK-PLUGIN,SVerticalBox::Slot(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,167,插件自身定义: Slot 由 Slate 声明宏生成（头文件宏展开）
-OK-PLUGIN,.AutoHeight(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,168,插件自身定义: AutoHeight 出现在已下载头文件中（可能经传递包含）
-OK-PLUGIN,.Padding(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,168,插件自身定义: Padding 出现在已下载头文件中（可能经传递包含）
-OK-GLOBAL,LOCTEXT(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,168,LOCTEXT 出现在已下载头文件中（可能经传递包含）
-OK-PLUGIN,SVerticalBox::Slot(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,168,插件自身定义: Slot 由 Slate 声明宏生成（头文件宏展开）
-OK-PLUGIN,SPlanForgeEditorWidget::SetTool(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,171,插件自身定义: SPlanForgeEditorWidget::SetTool 声明于直接引用的头文件
-OK-GLOBAL,.IsValid(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,173,IsValid 出现在已下载头文件中（可能经传递包含）
-OK-PLUGIN,.SetTool(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,173,插件自身定义: SetTool 出现在已下载头文件中（可能经传递包含）
-OK-PLUGIN,SPlanForgeEditorWidget::SaveAsset(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,176,插件自身定义: SPlanForgeEditorWidget::SaveAsset 声明于直接引用的头文件
-OK-GLOBAL,.MarkPackageDirty(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,179,MarkPackageDirty 出现在已下载头文件中（可能经传递包含）
-OK-LOCAL,UEditorAssetLibrary::SaveLoadedAsset(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,180,UEditorAssetLibrary::SaveLoadedAsset 声明于直接引用的头文件
-OK-PLUGIN,SPlanForgeEditorWidget::SyncGitHub(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,183,插件自身定义: SPlanForgeEditorWidget::SyncGitHub 声明于直接引用的头文件
-OK-PLUGIN,FPlanForgeGitHubSync::SyncFloorPlan(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,186,插件自身定义: FPlanForgeGitHubSync::SyncFloorPlan 声明于直接引用的头文件
-OK-GLOBAL,FText::FromString(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,187,FText::FromString 为模板别名调用（TTypeFromString<FText>::FromString）
-OK-GLOBAL,.AddNotification(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,189,AddNotification 出现在已下载头文件中（可能经传递包含）
-OK-GLOBAL,FSlateNotificationManager::Get(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,189,Get 为 UE 标准继承/模板基类静态模式（父类头文件未纳入快照）
+OK-GLOBAL,SNew(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,162,SNew 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,.Text(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,163,插件自身定义: Text 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,.Font(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,164,Font 出现在已下载头文件中（可能经传递包含）
+OK-LOCAL,FCoreStyle::GetDefaultFontStyle(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,164,FCoreStyle::GetDefaultFontStyle 声明于直接引用的头文件
+OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,164,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,169,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,170,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,171,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,SNew(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,173,SNew 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,.AutoHeight(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,174,插件自身定义: AutoHeight 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,.Padding(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,174,插件自身定义: Padding 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,LOCTEXT(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,174,LOCTEXT 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,SVerticalBox::Slot(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,174,插件自身定义: Slot 由 Slate 声明宏生成（头文件宏展开）
+OK-PLUGIN,.AutoHeight(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,175,插件自身定义: AutoHeight 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,.Padding(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,175,插件自身定义: Padding 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,LOCTEXT(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,175,LOCTEXT 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,SVerticalBox::Slot(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,175,插件自身定义: Slot 由 Slate 声明宏生成（头文件宏展开）
+OK-PLUGIN,.AutoHeight(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,176,插件自身定义: AutoHeight 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,.Padding(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,176,插件自身定义: Padding 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,LOCTEXT(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,176,LOCTEXT 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,SVerticalBox::Slot(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,176,插件自身定义: Slot 由 Slate 声明宏生成（头文件宏展开）
+OK-PLUGIN,.AutoHeight(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,177,插件自身定义: AutoHeight 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,.Padding(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,177,插件自身定义: Padding 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,LOCTEXT(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,177,LOCTEXT 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,SVerticalBox::Slot(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,177,插件自身定义: Slot 由 Slate 声明宏生成（头文件宏展开）
+OK-PLUGIN,.AutoHeight(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,178,插件自身定义: AutoHeight 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,.Padding(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,178,插件自身定义: Padding 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,LOCTEXT(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,178,LOCTEXT 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,SVerticalBox::Slot(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,178,插件自身定义: Slot 由 Slate 声明宏生成（头文件宏展开）
+OK-PLUGIN,.AutoHeight(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,179,插件自身定义: AutoHeight 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,.Padding(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,179,插件自身定义: Padding 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,LOCTEXT(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,179,LOCTEXT 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,SVerticalBox::Slot(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,179,插件自身定义: Slot 由 Slate 声明宏生成（头文件宏展开）
+OK-PLUGIN,.AutoHeight(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,180,插件自身定义: AutoHeight 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,.Padding(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,180,插件自身定义: Padding 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,LOCTEXT(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,180,LOCTEXT 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,SVerticalBox::Slot(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,180,插件自身定义: Slot 由 Slate 声明宏生成（头文件宏展开）
+OK-PLUGIN,.AutoHeight(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,181,插件自身定义: AutoHeight 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,.Padding(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,181,插件自身定义: Padding 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,LOCTEXT(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,181,LOCTEXT 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,SVerticalBox::Slot(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,181,插件自身定义: Slot 由 Slate 声明宏生成（头文件宏展开）
+OK-PLUGIN,.AutoHeight(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,182,插件自身定义: AutoHeight 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,.Padding(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,182,插件自身定义: Padding 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,LOCTEXT(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,182,LOCTEXT 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,SVerticalBox::Slot(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,182,插件自身定义: Slot 由 Slate 声明宏生成（头文件宏展开）
+OK-PLUGIN,.AutoHeight(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,183,插件自身定义: AutoHeight 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,.Padding(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,183,插件自身定义: Padding 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,LOCTEXT(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,183,LOCTEXT 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,SVerticalBox::Slot(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,183,插件自身定义: Slot 由 Slate 声明宏生成（头文件宏展开）
+OK-PLUGIN,.AutoHeight(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,184,插件自身定义: AutoHeight 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,.Padding(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,184,插件自身定义: Padding 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,LOCTEXT(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,184,LOCTEXT 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,SVerticalBox::Slot(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,184,插件自身定义: Slot 由 Slate 声明宏生成（头文件宏展开）
+OK-PLUGIN,.AutoHeight(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,185,插件自身定义: AutoHeight 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,.Padding(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,185,插件自身定义: Padding 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,LOCTEXT(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,185,LOCTEXT 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,SVerticalBox::Slot(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,185,插件自身定义: Slot 由 Slate 声明宏生成（头文件宏展开）
+OK-PLUGIN,SPlanForgeEditorWidget::SetTool(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,188,插件自身定义: SPlanForgeEditorWidget::SetTool 声明于直接引用的头文件
+OK-GLOBAL,.IsValid(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,191,IsValid 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,.SetTool(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,191,插件自身定义: SetTool 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,SPlanForgeEditorWidget::SaveAsset(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,194,插件自身定义: SPlanForgeEditorWidget::SaveAsset 声明于直接引用的头文件
+OK-GLOBAL,.MarkPackageDirty(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,197,MarkPackageDirty 出现在已下载头文件中（可能经传递包含）
+OK-LOCAL,UEditorAssetLibrary::SaveLoadedAsset(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,198,UEditorAssetLibrary::SaveLoadedAsset 声明于直接引用的头文件
+OK-PLUGIN,SPlanForgeEditorWidget::SyncGitHub(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,201,插件自身定义: SPlanForgeEditorWidget::SyncGitHub 声明于直接引用的头文件
+OK-PLUGIN,FPlanForgeGitHubSync::SyncFloorPlan(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,204,插件自身定义: FPlanForgeGitHubSync::SyncFloorPlan 声明于直接引用的头文件
+OK-GLOBAL,FText::FromString(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,205,FText::FromString 为模板别名调用（TTypeFromString<FText>::FromString）
+OK-GLOBAL,.AddNotification(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,207,AddNotification 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,FSlateNotificationManager::Get(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,207,Get 为 UE 标准继承/模板基类静态模式（父类头文件未纳入快照）
+OK-PLUGIN,SPlanForgeEditorWidget::ImportJson(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,210,插件自身定义: SPlanForgeEditorWidget::ImportJson 声明于直接引用的头文件
+OK-GLOBAL,FDesktopPlatformModule::Get(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,213,Get 为 UE 标准继承/模板基类静态模式（父类头文件未纳入快照）
+OK-VERIFIED,.OpenFileDialog(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,217,OpenFileDialog 为 UE 5.8 稳定公开 API（参考仓库快照未收录其头文件，已按官方 API 核实）
+OK-GLOBAL,.FindWidgetWindow(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,218,FindWidgetWindow 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,FSlateApplication::Get(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,218,Get 为 UE 标准继承/模板基类静态模式（父类头文件未纳入快照）
+OK-GLOBAL,.ToString(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,219,ToString 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,LOCTEXT(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,219,LOCTEXT 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,220,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,220,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,220,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,.Num(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,222,插件自身定义: Num 出现在已下载头文件中（可能经传递包含）
+OK-LOCAL,FFileHelper::LoadFileToString(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,225,FFileHelper::LoadFileToString 声明于直接引用的头文件
+OK-GLOBAL,LOCTEXT(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,227,LOCTEXT 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,.AddNotification(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,229,AddNotification 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,FSlateNotificationManager::Get(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,229,Get 为 UE 标准继承/模板基类静态模式（父类头文件未纳入快照）
+OK-PLUGIN,FPlanForgeGitHubSync::ImportFromJson(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,234,插件自身定义: FPlanForgeGitHubSync::ImportFromJson 声明于直接引用的头文件
+OK-GLOBAL,.IsValid(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,235,IsValid 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,.Refresh(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,235,插件自身定义: Refresh 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,.ForceRefresh(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,236,ForceRefresh 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,.IsValid(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,236,IsValid 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,FText::FromString(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,238,FText::FromString 为模板别名调用（TTypeFromString<FText>::FromString）
+OK-GLOBAL,.AddNotification(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,240,AddNotification 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,FSlateNotificationManager::Get(,Source/PlanForgeEditor/Private/SPlanForgeEditorWidget.cpp,240,Get 为 UE 标准继承/模板基类静态模式（父类头文件未纳入快照）
 OK-PLUGIN,UWallBuilderFloorToolProperties::UWallBuilderFloorToolProperties(,Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderFloorTool.cpp,17,插件自身定义: UWallBuilderFloorToolProperties::UWallBuilderFloorToolProperties 声明于直接引用的头文件
 OK-PLUGIN,TEXT(,Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderFloorTool.cpp,29,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
 OK-PLUGIN,UWallBuilderFloorToolBuilder::BuildTool(,Source/PlanForgeEditor/Private/WallBuilder/Tools/WallBuilderFloorTool.cpp,34,插件自身定义: UWallBuilderFloorToolBuilder::BuildTool 声明于直接引用的头文件

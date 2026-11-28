@@ -15,6 +15,12 @@ public:
     static bool SyncFloorPlan(UPlanForgeFloorPlan* Asset, FString* OutMessage = nullptr);
     static FString ExportToJson(UPlanForgeFloorPlan* Asset);
 
+    /**
+     * 从 JSON 反序列化平面图（HTML 版导出的格式），覆盖 Asset 的内容。
+     * @return 是否成功解析并至少还原出一个图元/图层
+     */
+    static bool ImportFromJson(UPlanForgeFloorPlan* Asset, const FString& Json, FString* OutMessage = nullptr);
+
 private:
     static FString GetConfigString(const FString& Key, const FString& Default);
     static bool PutFile(const FString& RepoPath, const FString& Base64Content, const FString& Message, FString& OutError);
