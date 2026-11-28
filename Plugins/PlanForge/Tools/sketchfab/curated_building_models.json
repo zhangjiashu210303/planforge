@@ -1,0 +1,9 @@
+[
+  {"uid": "e1aa467f818f4e23a2c942b087dd7a6d", "name": "Chair - Low Poly Medieval", "license": "CC0", "use": "家具/椅", "faces": 428},
+  {"uid": "bd0ad320c35249b9b1a37e2adc061bb9", "name": "Table - Low Poly Medieval", "license": "CC0", "use": "家具/桌", "faces": 464},
+  {"uid": "36a4d609a23945918d377a1901776269", "name": "Small Common Door", "license": "CC0", "use": "建筑/门", "faces": 180},
+  {"uid": "82a6aa99ea8f49638ca38ac42ef96e9a", "name": "Large Common Door", "license": "CC0", "use": "建筑/门", "faces": 228},
+  {"uid": "4d8a4492d16d4929b2c27a9f11f4abc2", "name": "Small Bulkhead Door", "license": "CC0", "use": "建筑/门", "faces": 132},
+  {"uid": "531b1cc682854804b538a2c6013c6da9", "name": "Large Apex Door", "license": "CC0", "use": "建筑/门", "faces": 216},
+  {"uid": "f4e90291110a45de9bc79fa62063a109", "name": "Plant Samples", "license": "CC0", "use": "装饰/植物", "faces": 48}
+]
