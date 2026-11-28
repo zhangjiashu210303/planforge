@@ -33,8 +33,22 @@ public:
     virtual FReply OnMouseButtonUp(const FGeometry& MyGeometry, const FPointerEvent& MouseEvent) override;
     virtual FReply OnMouseMove(const FGeometry& MyGeometry, const FPointerEvent& MouseEvent) override;
     virtual FReply OnMouseWheel(const FGeometry& MyGeometry, const FPointerEvent& MouseEvent) override;
+    virtual FReply OnKeyDown(const FGeometry& MyGeometry, const FKeyEvent& InKeyEvent) override;
+
+    /** 撤销/重做/删除：供编辑器工具栏按钮调用。 */
+    void Undo();
+    void Redo();
+    void DeleteSelection();
+    bool CanUndo() const { return UndoStack.Num() > 0; }
+    bool CanRedo() const { return RedoStack.Num() > 0; }
 
 private:
+    /** 把当前图元快照压入撤销栈，并清空重做栈。任何修改前调用。 */
+    void PushUndo();
+    /** 对单个图元整体平移（墙/标注用端点，其余用左上角）。 */
+    static void TranslateObject(struct FPlanForgeObject& Obj, const FVector2D& Delta);
+    /** 工具快捷键：v/w/r/d/n/c/m/t 等。 */
+    bool HandleShortcut(const FKey& Key, bool bCtrl, bool bShift);
     FVector2D ScreenToWorld(const FGeometry& G, const FVector2D& Screen) const;
     FVector2D WorldToScreen(const FGeometry& G, const FVector2D& World) const;
     FVector2D Snap(const FVector2D& World) const;
@@ -50,6 +64,18 @@ private:
     bool bDragging = false;
     bool bPanning = false;
     bool bHasDraft = false;
+    bool bMovingSelection = false;   // 选择工具下正在拖动选中图元
+    bool bMoveUndoPushed = false;    // 本次拖动是否已压入撤销栈（仅实际位移时压入）
     FVector2D DragStartWorld, DragCurrentWorld, PanStartScreen, PanStartOrigin;
     TArray<int32> SelectedIndices;
+
+    /** 拖动开始时的完整快照，用于实时平移选中图元。 */
+    TArray<FPlanForgeObject> MoveSnapshot;
+    TArray<int32> MoveIndices;
+    FVector2D MoveStartWorld;
+
+    /** 撤销/重做：整个图元数组的快照栈。 */
+    TArray<TArray<FPlanForgeObject>> UndoStack;
+    TArray<TArray<FPlanForgeObject>> RedoStack;
+    static constexpr int32 MaxUndoSteps = 100;
 };

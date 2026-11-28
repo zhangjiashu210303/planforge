@@ -5,6 +5,7 @@
 #include "PlanForgeTypes.generated.h"
 
 class AActor;
+class UMaterialInterface;
 
 UENUM(BlueprintType)
 enum class EPlanForgeObjectType : uint8
@@ -35,6 +36,10 @@ struct PLANFORGE_API FPlanForgeObject
 
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "PlanForge")
     FString Layer = TEXT("walls");
+
+    /** 矩形图元（Room/Column/Sofa/Bed/Table/Door/Window/Text）的左上角坐标，单位米。 */
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "PlanForge") double X = 0;
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "PlanForge") double Y = 0;
 
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "PlanForge") double X1 = 0;
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "PlanForge") double Y1 = 0;
@@ -88,6 +93,13 @@ struct PLANFORGE_API FPlanForgeModuleEntry
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "PlanForge") FString DisplayName;
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "PlanForge") TSoftObjectPtr<UStaticMesh> StaticMesh;
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "PlanForge") TSoftClassPtr<AActor> BlueprintClass;
+
+    /**
+     * 该模块使用的材质：拼搭建筑时覆盖到生成的静态网格 / 蓝图子 Actor 的网格组件上。
+     * 留空则使用网格自身材质（静态网格）或蓝图默认材质。
+     */
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "PlanForge|Material")
+    TSoftObjectPtr<UMaterialInterface> Material;
 
     /** 模块基准长度（米），用于把墙段长度换算为实例缩放。 */
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "PlanForge") double BaseLength = 1.0;

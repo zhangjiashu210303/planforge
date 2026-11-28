@@ -2,6 +2,7 @@
 #include "PlanForgeAssetActions.h"
 #include "PlanForgeActorFactory.h"
 #include "PlanForgeFactories.h"
+#include "PlanForgeStyle.h"
 #include "AssetToolsModule.h"
 #include "IAssetTools.h"
 #include "EditorModeRegistry.h"
@@ -13,6 +14,9 @@
 
 void FPlanForgeEditorModule::StartupModule()
 {
+    // 注册自定义 Slate 样式集（图标 brush）
+    FPlanForgeStyle::Initialize();
+
     FloorPlanActions = MakeShared<FPlanForgeFloorPlanActions>();
     ModuleActions = MakeShared<FPlanForgeBuildingModuleActions>();
 
@@ -29,7 +33,7 @@ void FPlanForgeEditorModule::StartupModule()
     FEditorModeRegistry::Get().RegisterMode<UWallBuilderEditorMode>(
         UWallBuilderEditorMode::EM_WallBuilderEditorModeId,
         LOCTEXT("WallBuilderMode", "WallBuilder"),
-        FSlateIcon("EditorStyle", "LevelEditor.OpenAsset"),
+        FSlateIcon(FPlanForgeStyle::GetStyleSetName(), "PlanForge.WallTool"),
         true);
 }
 
@@ -46,6 +50,9 @@ void FPlanForgeEditorModule::ShutdownModule()
     // === WallBuilder 清理 ===
     FEditorModeRegistry::Get().UnregisterMode(UWallBuilderEditorMode::EM_WallBuilderEditorModeId);
     FWallBuilderEditorModeCommands::Unregister();
+
+    // 注销自定义 Slate 样式集
+    FPlanForgeStyle::Shutdown();
 }
 
 #undef LOCTEXT_NAMESPACE

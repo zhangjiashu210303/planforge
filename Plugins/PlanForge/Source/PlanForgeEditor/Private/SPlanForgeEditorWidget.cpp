@@ -2,7 +2,9 @@
 #include "SPlanForgeCanvas.h"
 #include "PlanForgeFloorPlan.h"
 #include "PlanForgeGitHubSync.h"
+#include "PlanForgeStyle.h"
 #include "Widgets/Layout/SBox.h"
+#include "Widgets/Images/SImage.h"
 #include "Widgets/Layout/SSpacer.h"
 #include "Widgets/Text/STextBlock.h"
 #include "Widgets/Input/SButton.h"
@@ -82,6 +84,27 @@ TSharedRef<SWidget> SPlanForgeEditorWidget::BuildTopBar()
         + SHorizontalBox::Slot().FillWidth(1.0f)[SNew(SSpacer)]
         + SHorizontalBox::Slot().AutoWidth().Padding(2)
         [
+            SNew(SButton).OnClicked_Lambda([this]() { if (Canvas.IsValid()) Canvas->Undo(); return FReply::Handled(); })
+            [
+                SNew(STextBlock).Text(LOCTEXT("Undo", "撤销"))
+            ]
+        ]
+        + SHorizontalBox::Slot().AutoWidth().Padding(2)
+        [
+            SNew(SButton).OnClicked_Lambda([this]() { if (Canvas.IsValid()) Canvas->Redo(); return FReply::Handled(); })
+            [
+                SNew(STextBlock).Text(LOCTEXT("Redo", "重做"))
+            ]
+        ]
+        + SHorizontalBox::Slot().AutoWidth().Padding(2)
+        [
+            SNew(SButton).OnClicked_Lambda([this]() { if (Canvas.IsValid()) Canvas->DeleteSelection(); return FReply::Handled(); })
+            [
+                SNew(STextBlock).Text(LOCTEXT("Delete", "删除"))
+            ]
+        ]
+        + SHorizontalBox::Slot().AutoWidth().Padding(2)
+        [
             SNew(SButton).OnClicked_Lambda([this]() { if (Canvas.IsValid()) Canvas->FitView(); return FReply::Handled(); })
             [SNew(STextBlock).Text(LOCTEXT("Fit", "适应窗口"))]
         ]
@@ -99,35 +122,55 @@ TSharedRef<SWidget> SPlanForgeEditorWidget::BuildTopBar()
 
 TSharedRef<SWidget> SPlanForgeEditorWidget::BuildToolPalette()
 {
-    auto ToolButton = [this](const FText& Label, EPlanForgeTool Tool) -> TSharedRef<SWidget>
+    // 工具按钮：图标来自自定义 Slate 样式集 PlanForgeStyle；文字作为图标缺失时的兜底标签。
+    auto ToolButton = [this](const FText& Label, EPlanForgeTool Tool, const FName& IconName) -> TSharedRef<SWidget>
     {
         return SNew(SButton)
             .HAlign(HAlign_Center)
+            .ToolTipText(Label)
             .OnClicked_Lambda([this, Tool]() { SetTool(Tool); return FReply::Handled(); })
             [
-                SNew(STextBlock)
-                .Text(Label)
-                .Font(FCoreStyle::GetDefaultFontStyle(TEXT("Regular"), 9))
+                SNew(SVerticalBox)
+                + SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Center)
+                [
+                    SNew(SBox).WidthOverride(18.0f).HeightOverride(18.0f)
+                    [
+                        SNew(SImage)
+                        .Image(FPlanForgeStyle::GetBrush(IconName))
+                        .ColorAndOpacity(FSlateColor::UseForeground())
+                    ]
+                ]
+                + SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Center)
+                [
+                    SNew(STextBlock)
+                    .Text(Label)
+                    .Font(FCoreStyle::GetDefaultFontStyle(TEXT("Regular"), 9))
+                ]
             ];
     };
 
+    const FName SelectIcon(TEXT("PlanForge.SelectTool"));
+    const FName WallIcon(TEXT("PlanForge.WallTool"));
+    const FName GenericIcon(TEXT("PlanForge.Icon128"));
+
     return SNew(SVerticalBox)
-        + SVerticalBox::Slot().AutoHeight().Padding(0, 1)[ToolButton(LOCTEXT("Select", "选择"), EPlanForgeTool::Select)]
-        + SVerticalBox::Slot().AutoHeight().Padding(0, 1)[ToolButton(LOCTEXT("Wall", "墙体"), EPlanForgeTool::Wall)]
-        + SVerticalBox::Slot().AutoHeight().Padding(0, 1)[ToolButton(LOCTEXT("Room", "房间"), EPlanForgeTool::Room)]
-        + SVerticalBox::Slot().AutoHeight().Padding(0, 1)[ToolButton(LOCTEXT("Door", "门"), EPlanForgeTool::Door)]
-        + SVerticalBox::Slot().AutoHeight().Padding(0, 1)[ToolButton(LOCTEXT("Window", "窗"), EPlanForgeTool::Window)]
-        + SVerticalBox::Slot().AutoHeight().Padding(0, 1)[ToolButton(LOCTEXT("Column", "柱"), EPlanForgeTool::Column)]
-        + SVerticalBox::Slot().AutoHeight().Padding(0, 1)[ToolButton(LOCTEXT("Sofa", "沙发"), EPlanForgeTool::Sofa)]
-        + SVerticalBox::Slot().AutoHeight().Padding(0, 1)[ToolButton(LOCTEXT("Bed", "床"), EPlanForgeTool::Bed)]
-        + SVerticalBox::Slot().AutoHeight().Padding(0, 1)[ToolButton(LOCTEXT("Table", "桌椅"), EPlanForgeTool::Table)]
-        + SVerticalBox::Slot().AutoHeight().Padding(0, 1)[ToolButton(LOCTEXT("Dim", "标注"), EPlanForgeTool::Dimension)]
-        + SVerticalBox::Slot().AutoHeight().Padding(0, 1)[ToolButton(LOCTEXT("Text", "文字"), EPlanForgeTool::Text)]
-        + SVerticalBox::Slot().AutoHeight().Padding(0, 1)[ToolButton(LOCTEXT("Measure", "测距"), EPlanForgeTool::Measure)];
+        + SVerticalBox::Slot().AutoHeight().Padding(0, 1)[ToolButton(LOCTEXT("Select", "选择"), EPlanForgeTool::Select, SelectIcon)]
+        + SVerticalBox::Slot().AutoHeight().Padding(0, 1)[ToolButton(LOCTEXT("Wall", "墙体"), EPlanForgeTool::Wall, WallIcon)]
+        + SVerticalBox::Slot().AutoHeight().Padding(0, 1)[ToolButton(LOCTEXT("Room", "房间"), EPlanForgeTool::Room, GenericIcon)]
+        + SVerticalBox::Slot().AutoHeight().Padding(0, 1)[ToolButton(LOCTEXT("Door", "门"), EPlanForgeTool::Door, GenericIcon)]
+        + SVerticalBox::Slot().AutoHeight().Padding(0, 1)[ToolButton(LOCTEXT("Window", "窗"), EPlanForgeTool::Window, GenericIcon)]
+        + SVerticalBox::Slot().AutoHeight().Padding(0, 1)[ToolButton(LOCTEXT("Column", "柱"), EPlanForgeTool::Column, GenericIcon)]
+        + SVerticalBox::Slot().AutoHeight().Padding(0, 1)[ToolButton(LOCTEXT("Sofa", "沙发"), EPlanForgeTool::Sofa, GenericIcon)]
+        + SVerticalBox::Slot().AutoHeight().Padding(0, 1)[ToolButton(LOCTEXT("Bed", "床"), EPlanForgeTool::Bed, GenericIcon)]
+        + SVerticalBox::Slot().AutoHeight().Padding(0, 1)[ToolButton(LOCTEXT("Table", "桌椅"), EPlanForgeTool::Table, GenericIcon)]
+        + SVerticalBox::Slot().AutoHeight().Padding(0, 1)[ToolButton(LOCTEXT("Dim", "标注"), EPlanForgeTool::Dimension, GenericIcon)]
+        + SVerticalBox::Slot().AutoHeight().Padding(0, 1)[ToolButton(LOCTEXT("Text", "文字"), EPlanForgeTool::Text, GenericIcon)]
+        + SVerticalBox::Slot().AutoHeight().Padding(0, 1)[ToolButton(LOCTEXT("Measure", "测距"), EPlanForgeTool::Measure, GenericIcon)];
 }
 
 void SPlanForgeEditorWidget::SetTool(EPlanForgeTool Tool)
 {
+    ActiveTool = Tool;
     if (Canvas.IsValid()) Canvas->SetTool(Tool);
 }
 

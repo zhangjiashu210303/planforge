@@ -5,6 +5,7 @@
 #include "Styling/CoreStyle.h"
 #include "InputCoreTypes.h"
 #include "Framework/Application/SlateApplication.h"
+#include "Input/Events.h"
 
 void SPlanForgeCanvas::Construct(const FArguments& InArgs)
 {
@@ -19,7 +20,7 @@ FVector2D SPlanForgeCanvas::ScreenToWorld(const FGeometry& G, const FVector2D& S
 
 FVector2D SPlanForgeCanvas::WorldToScreen(const FGeometry& G, const FVector2D& World) const
 {
-    return G.LocalToAbsolute(FVector2D(World.X * Scale + Origin.X, World.Y * Scale + Origin.Y));
+    return FVector2D(World.X * Scale + Origin.X, World.Y * Scale + Origin.Y);
 }
 
 FVector2D SPlanForgeCanvas::Snap(const FVector2D& World) const
@@ -94,15 +95,15 @@ void SPlanForgeCanvas::DrawGrid(const FGeometry& G, FSlateWindowElementList& Out
     auto ToFloat = [](const FVector2D& P) { return FVector2f((float)P.X, (float)P.Y); };
     for (double X = FMath::Floor(Min.X / Step) * Step; X <= Max.X; X += Step)
     {
-        const FVector2D A = G.LocalToAbsolute(WorldToScreen(G, FVector2D(X, Min.Y)));
-        const FVector2D B = G.LocalToAbsolute(WorldToScreen(G, FVector2D(X, Max.Y)));
+        const FVector2D A = WorldToScreen(G, FVector2D(X, Min.Y));
+        const FVector2D B = WorldToScreen(G, FVector2D(X, Max.Y));
         (FMath::Abs(FMath::Fmod(X / Step, 5.0)) < 0.01 ? MajorLines : MinorLines).Add(ToFloat(A));
         (FMath::Abs(FMath::Fmod(X / Step, 5.0)) < 0.01 ? MajorLines : MinorLines).Add(ToFloat(B));
     }
     for (double Y = FMath::Floor(Min.Y / Step) * Step; Y <= Max.Y; Y += Step)
     {
-        const FVector2D A = G.LocalToAbsolute(WorldToScreen(G, FVector2D(Min.X, Y)));
-        const FVector2D B = G.LocalToAbsolute(WorldToScreen(G, FVector2D(Max.X, Y)));
+        const FVector2D A = WorldToScreen(G, FVector2D(Min.X, Y));
+        const FVector2D B = WorldToScreen(G, FVector2D(Max.X, Y));
         (FMath::Abs(FMath::Fmod(Y / Step, 5.0)) < 0.01 ? MajorLines : MinorLines).Add(ToFloat(A));
         (FMath::Abs(FMath::Fmod(Y / Step, 5.0)) < 0.01 ? MajorLines : MinorLines).Add(ToFloat(B));
     }
@@ -123,7 +124,7 @@ void SPlanForgeCanvas::DrawObject(const FGeometry& G, FSlateWindowElementList& O
         TArray<FVector2f> Abs;
         for (const FVector2D& P : Points)
         {
-            const FVector2D S = G.LocalToAbsolute(WorldToScreen(G, P));
+            const FVector2D S = WorldToScreen(G, P);
             Abs.Add(FVector2f((float)S.X, (float)S.Y));
         }
         FSlateDrawElement::MakeLines(Out, Layer, G.ToPaintGeometry(), Abs, ESlateDrawEffect::None, Color, false, Thickness);
@@ -141,7 +142,7 @@ void SPlanForgeCanvas::DrawObject(const FGeometry& G, FSlateWindowElementList& O
     {
         const FVector2D A(O.X, O.Y), B(O.X + O.W, O.Y), C(O.X + O.W, O.Y + O.H), D(O.X, O.Y + O.H);
         Polyline({ A, B, C, D, A }, Blue, 1.0f);
-        const FVector2D Center = G.LocalToAbsolute(WorldToScreen(G, FVector2D(O.X + O.W * 0.5, O.Y + O.H * 0.25)));
+        const FVector2D Center = WorldToScreen(G, FVector2D(O.X + O.W * 0.5, O.Y + O.H * 0.25));
         FSlateDrawElement::MakeText(Out, Layer + 1, G.ToPaintGeometry(FVector2D(240, 20), FSlateLayoutTransform(Center - FVector2D(120, 0))),
             FText::FromString(FString::Printf(TEXT("%s  %.2f m²"), *O.Name, O.W * O.H)),
             FCoreStyle::GetDefaultFontStyle(TEXT("Bold"), 11), ESlateDrawEffect::None, Blue);
@@ -171,10 +172,111 @@ void SPlanForgeCanvas::DrawObject(const FGeometry& G, FSlateWindowElementList& O
     }
     else if (O.Type == EPlanForgeObjectType::Text)
     {
-        const FVector2D P = G.LocalToAbsolute(WorldToScreen(G, FVector2D(O.X, O.Y)));
+        const FVector2D P = WorldToScreen(G, FVector2D(O.X, O.Y));
         FSlateDrawElement::MakeText(Out, Layer + 1, G.ToPaintGeometry(FVector2D(400, 24), FSlateLayoutTransform(P)),
             FText::FromString(O.Text), FCoreStyle::GetDefaultFontStyle(TEXT("Bold"), 14), ESlateDrawEffect::None, FLinearColor::White);
     }
+}
+
+void SPlanForgeCanvas::PushUndo()
+{
+    if (!Asset) return;
+    UndoStack.Add(Asset->Objects);
+    if (UndoStack.Num() > MaxUndoSteps)
+    {
+        UndoStack.RemoveAt(0, UndoStack.Num() - MaxUndoSteps);
+    }
+    RedoStack.Reset();
+}
+
+void SPlanForgeCanvas::Undo()
+{
+    if (!Asset || UndoStack.Num() == 0) return;
+    RedoStack.Add(Asset->Objects);
+    Asset->Objects = UndoStack.Pop(EAllowShrinking::No);
+    SelectedIndices.Reset();
+    Asset->MarkPackageDirty();
+    Invalidate(EInvalidateWidgetReason::Paint);
+}
+
+void SPlanForgeCanvas::Redo()
+{
+    if (!Asset || RedoStack.Num() == 0) return;
+    UndoStack.Add(Asset->Objects);
+    Asset->Objects = RedoStack.Pop(EAllowShrinking::No);
+    SelectedIndices.Reset();
+    Asset->MarkPackageDirty();
+    Invalidate(EInvalidateWidgetReason::Paint);
+}
+
+void SPlanForgeCanvas::DeleteSelection()
+{
+    if (!Asset || SelectedIndices.Num() == 0) return;
+    PushUndo();
+    // 从后往前删，避免索引失效
+    SelectedIndices.Sort();
+    for (int32 i = SelectedIndices.Num() - 1; i >= 0; --i)
+    {
+        const int32 Idx = SelectedIndices[i];
+        if (Asset->Objects.IsValidIndex(Idx))
+        {
+            Asset->Objects.RemoveAt(Idx);
+        }
+    }
+    SelectedIndices.Reset();
+    Asset->MarkPackageDirty();
+    Invalidate(EInvalidateWidgetReason::Paint);
+}
+
+void SPlanForgeCanvas::TranslateObject(FPlanForgeObject& Obj, const FVector2D& Delta)
+{
+    if (Obj.Type == EPlanForgeObjectType::Wall || Obj.Type == EPlanForgeObjectType::Dimension)
+    {
+        Obj.X1 += Delta.X; Obj.Y1 += Delta.Y;
+        Obj.X2 += Delta.X; Obj.Y2 += Delta.Y;
+    }
+    else
+    {
+        Obj.X += Delta.X; Obj.Y += Delta.Y;
+    }
+}
+
+bool SPlanForgeCanvas::HandleShortcut(const FKey& Key, bool bCtrl, bool bShift)
+{
+    const FString K = Key.ToString().ToLower();
+
+    if (bCtrl)
+    {
+        if (K == TEXT("z")) { if (bShift) Redo(); else Undo(); return true; }
+        if (K == TEXT("y")) { Redo(); return true; }
+        return false;
+    }
+    if (K == TEXT("delete") || K == TEXT("backspace")) { DeleteSelection(); return true; }
+    if (K == TEXT("escape")) { bHasDraft = false; SelectedIndices.Reset(); Invalidate(EInvalidateWidgetReason::Paint); return true; }
+
+    if (K == TEXT("v")) SetTool(EPlanForgeTool::Select);
+    else if (K == TEXT("w")) SetTool(EPlanForgeTool::Wall);
+    else if (K == TEXT("r")) SetTool(EPlanForgeTool::Room);
+    else if (K == TEXT("d")) SetTool(EPlanForgeTool::Door);
+    else if (K == TEXT("n")) SetTool(EPlanForgeTool::Window);
+    else if (K == TEXT("c")) SetTool(EPlanForgeTool::Column);
+    else if (K == TEXT("f")) SetTool(EPlanForgeTool::Sofa);
+    else if (K == TEXT("b")) SetTool(EPlanForgeTool::Bed);
+    else if (K == TEXT("u")) SetTool(EPlanForgeTool::Table);
+    else if (K == TEXT("m")) SetTool(EPlanForgeTool::Dimension);
+    else if (K == TEXT("t")) SetTool(EPlanForgeTool::Text);
+    else if (K == TEXT("l")) SetTool(EPlanForgeTool::Measure);
+    else if (K == TEXT("0")) { FitView(); return true; }
+    else return false;
+    Invalidate(EInvalidateWidgetReason::Paint);
+    return true;
+}
+
+FReply SPlanForgeCanvas::OnKeyDown(const FGeometry& MyGeometry, const FKeyEvent& InKeyEvent)
+{
+    const bool bCtrl = InKeyEvent.IsControlDown() || InKeyEvent.IsCommandDown();
+    const bool bShift = InKeyEvent.IsShiftDown();
+    return HandleShortcut(InKeyEvent.GetKey(), bCtrl, bShift) ? FReply::Handled() : FReply::Unhandled();
 }
 
 int32 SPlanForgeCanvas::OnPaint(const FPaintArgs& Args, const FGeometry& AllottedGeometry,
@@ -209,7 +311,7 @@ int32 SPlanForgeCanvas::OnPaint(const FPaintArgs& Args, const FGeometry& Allotte
             TArray<FVector2f> Abs;
             for (const FVector2D& P : Box)
             {
-                const FVector2D S = AllottedGeometry.LocalToAbsolute(WorldToScreen(AllottedGeometry, P));
+                const FVector2D S = WorldToScreen(AllottedGeometry, P);
                 Abs.Add(FVector2f((float)S.X, (float)S.Y));
             }
             FSlateDrawElement::MakeLines(OutDrawElements, LayerId + 4, AllottedGeometry.ToPaintGeometry(), Abs,
@@ -223,7 +325,7 @@ int32 SPlanForgeCanvas::OnPaint(const FPaintArgs& Args, const FGeometry& Allotte
         TArray<FVector2f> Abs;
         for (const FVector2D& P : Draft)
         {
-            const FVector2D S = AllottedGeometry.LocalToAbsolute(WorldToScreen(AllottedGeometry, P));
+            const FVector2D S = WorldToScreen(AllottedGeometry, P);
             Abs.Add(FVector2f((float)S.X, (float)S.Y));
         }
         FSlateDrawElement::MakeLines(OutDrawElements, LayerId + 5, AllottedGeometry.ToPaintGeometry(), Abs,
@@ -249,12 +351,34 @@ FReply SPlanForgeCanvas::OnMouseButtonDown(const FGeometry& MyGeometry, const FP
     }
     if (MouseEvent.GetEffectingButton() != EKeys::LeftMouseButton) return FReply::Unhandled();
 
+    // 让画布获得键盘焦点，快捷键才能生效
+    FSlateApplication::Get().SetKeyboardFocus(SharedThis(this), EFocusCause::Mouse);
+
     const FVector2D W = Snap(ScreenToWorld(MyGeometry, MouseEvent.GetScreenSpacePosition()));
     if (Tool == EPlanForgeTool::Select)
     {
         const int32 Hit = FindHitObject(W);
-        if (Hit != INDEX_NONE) { SelectedIndices.AddUnique(Hit); }
-        else { SelectedIndices.Reset(); }
+        if (Hit != INDEX_NONE)
+        {
+            if (!MouseEvent.IsShiftDown())
+            {
+                SelectedIndices.Reset();
+            }
+            SelectedIndices.AddUnique(Hit);
+            // 记录拖动快照：仅当真正发生位移时才在 OnMouseMove 里压入撤销栈
+            if (Asset)
+            {
+                MoveSnapshot = Asset->Objects;
+                MoveIndices = SelectedIndices;
+                MoveStartWorld = W;
+                bMovingSelection = true;
+                bMoveUndoPushed = false;
+            }
+        }
+        else
+        {
+            SelectedIndices.Reset();
+        }
     }
     else
     {
@@ -275,6 +399,27 @@ FReply SPlanForgeCanvas::OnMouseMove(const FGeometry& MyGeometry, const FPointer
         Invalidate(EInvalidateWidgetReason::Paint);
         return FReply::Handled();
     }
+    if (bDragging && bMovingSelection && Asset)
+    {
+        const FVector2D W = Snap(ScreenToWorld(MyGeometry, MouseEvent.GetScreenSpacePosition()));
+        const FVector2D Delta = W - MoveStartWorld;
+        if (!Delta.IsNearlyZero() && !bMoveUndoPushed)
+        {
+            PushUndo();
+            bMoveUndoPushed = true;
+        }
+        // 每次都基于快照重建，避免相对位移累计误差
+        for (int32 Idx : MoveIndices)
+        {
+            if (Asset->Objects.IsValidIndex(Idx) && MoveSnapshot.IsValidIndex(Idx))
+            {
+                Asset->Objects[Idx] = MoveSnapshot[Idx];
+                TranslateObject(Asset->Objects[Idx], Delta);
+            }
+        }
+        Invalidate(EInvalidateWidgetReason::Paint);
+        return FReply::Handled();
+    }
     if (bDragging && bHasDraft)
     {
         DragCurrentWorld = Snap(ScreenToWorld(MyGeometry, MouseEvent.GetScreenSpacePosition()));
@@ -292,6 +437,8 @@ FReply SPlanForgeCanvas::OnMouseButtonUp(const FGeometry& MyGeometry, const FPoi
     }
     if (!bDragging) return FReply::Unhandled();
     bDragging = false;
+    bMovingSelection = false;
+    bMoveUndoPushed = false;
 
     if (bHasDraft && Asset)
     {
@@ -346,6 +493,7 @@ FReply SPlanForgeCanvas::OnMouseButtonUp(const FGeometry& MyGeometry, const FPoi
         }
         if (Tool != EPlanForgeTool::Measure && (Obj.X2 != Obj.X1 || Obj.Y2 != Obj.Y1 || Obj.W > 0.1))
         {
+            PushUndo();
             Asset->Objects.Add(Obj);
             Asset->MarkPackageDirty();
         }

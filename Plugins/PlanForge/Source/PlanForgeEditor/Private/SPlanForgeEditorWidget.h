@@ -27,4 +27,5 @@ private:
     UPlanForgeFloorPlan* Asset = nullptr;
     TSharedPtr<SPlanForgeCanvas> Canvas;
     TSharedPtr<IDetailsView> DetailsView;
+    EPlanForgeTool ActiveTool = EPlanForgeTool::Select;
 };

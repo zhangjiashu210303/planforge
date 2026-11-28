@@ -1,5 +1,34 @@
 # PlanForge UE 5.8 代码检查报告
 
+## 功能补全（v2.1.0，本轮）
+
+按与 HTML 版对齐的目标，补齐此前缺失的四项能力：
+
+| # | 缺口 | 实现 |
+|---|---|---|
+| 1 | 拼搭后无法指定材质 | `FPlanForgeModuleEntry` 新增 `Material`（`TSoftObjectPtr<UMaterialInterface>`）；`RebuildBuilding` 按 (网格,材质) 分组 ISM 并 `SetMaterial`，蓝图模块覆盖子 Actor 全部网格组件材质 |
+| 2 | 画布无撤销/重做/删除 | `SPlanForgeCanvas` 增加 100 步快照撤销栈，`Undo`/`Redo`/`DeleteSelection`，工具栏加对应按钮；Ctrl+Z/Ctrl+Shift+Z/Ctrl+Y/Delete 快捷键 |
+| 3 | 选中图元无法拖动 | 选择工具下命中后记录快照并实时平移（墙/标注用端点，其余用左上角），仅实际位移时压入撤销栈 |
+| 4 | 无真正自定义 Slate 样式集 | 新增 `PlanForgeStyle.h/.cpp`：`FSlateStyleSet` + `FSlateStyleRegistry` 注册 7 个图标 brush，工具栏按钮改用自定义图标+文字，编辑器模式图标改用 `PlanForgeStyle` |
+
+快捷键映射与 HTML 版对齐：V 选择 / W 墙 / R 房间 / D 门 / N 窗 / C 柱 / F 沙发 / B 床 / U 桌椅 / M 标注 / T 文字 / L 测距 / 0 适应窗口 / Delete 删除 / Esc 取消。
+
+补充下载 4 个 UE5.8 头文件到核验快照（IPluginManager.h / SlateStyle.h / SlateStyleRegistry.h / SlateColor.h）。最终核验：**55 源文件、2313 调用点、0 FAIL / 0 WARN**；括号与 generated.h 顺序检查通过。
+
+## 渲染/编译缺陷修复（上一轮，代码层面逐项核实）
+
+按“渲染不得有代码层面问题”的目标，对全部 53 个源文件做了专项审查，发现并修复以下**真实缺陷**：
+
+| # | 缺陷 | 影响 | 修复 |
+|---|---|---|---|
+| 1 | `FPlanForgeObject` 缺少 `X`/`Y` 成员，但画布绘制、命中检测、建筑生成共 20+ 处引用 `Obj.X`/`Obj.Y` | **编译失败** | 在 `PlanForgeTypes.h` 补齐 `double X/Y` |
+| 2 | `SPlanForgeCanvas::WorldToScreen` 返回绝对坐标，调用处又套 `LocalToAbsolute`，再传给需要局部坐标的 `MakeLines`/`MakeText` | **所有绘制内容整体偏移（双重 transform）** | `WorldToScreen` 改为返回 widget 局部坐标，移除全部 9 处多余 `LocalToAbsolute` |
+| 3 | JSON 导出漏掉 `x`/`y` 字段 | 与 HTML 版格式不兼容、坐标丢失 | `PlanForgeGitHubSync.cpp` 补 `x`/`y` 导出 |
+| 4 | 11 个头文件使用 `UMaterialInterface*` 但无前向声明 | 头文件单独包含时 `UMaterialInterface` 未声明 | 全部补 `class UMaterialInterface;` |
+| 5 | `Build.cs` 依赖了 UE5.8 不存在的 `EditorInteractiveToolsFramework` 模块 | **模块编译失败** | 移除；`EdModeInteractiveToolsContext.h` 实际属 `UnrealEd`（已在依赖中） |
+
+在线核实的 UE5.8 API 签名：`MakeLines(TArray<FVector2f>)`、`MakeText`、`UEdMode::RegisterTool`、`IToolManager::SelectActiveToolType`、`FGeometry::ToPaintGeometry` —— 均匹配。
+
 ## WallBuilder 合并（v2.0.0）
 
 - 已将 WallBuilder 的 6 个工具（Select / Wall / Floor / Stair / Ramp / Reference）、EditorMode、Toolkit、Commands、命令历史与全部图标并入 PlanForge 插件。

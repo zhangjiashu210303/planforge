@@ -2,7 +2,9 @@
 #include "PlanForgeFloorPlan.h"
 #include "PlanForgeBuildingModule.h"
 #include "Components/InstancedStaticMeshComponent.h"
+#include "Components/StaticMeshComponent.h"
 #include "Engine/StaticMesh.h"
+#include "Materials/MaterialInterface.h"
 
 APlanForgeBuildingActor::APlanForgeBuildingActor()
 {
@@ -102,27 +104,34 @@ void APlanForgeBuildingActor::RebuildBuilding()
     const double BuildingHeight = HeightOverride > 0 ? HeightOverride : FloorPlan->Height;
     const double HeightCm = FMath::Max(50.0, BuildingHeight * MetersToCm);
 
-    TMap<FName, UInstancedStaticMeshComponent*> MeshComponents;
+    // 按 (网格, 材质) 组合缓存组件：不同模块条目即便引用同一网格，只要材质不同也要分组件，
+    // 因为 UInstancedStaticMeshComponent 的所有实例共用同一套材质。
+    TMap<FString, UInstancedStaticMeshComponent*> MeshComponents;
 
-    auto GetComponentForMesh = [&](UStaticMesh* Mesh) -> UInstancedStaticMeshComponent*
+    auto GetComponentForMesh = [&](UStaticMesh* Mesh, UMaterialInterface* Material) -> UInstancedStaticMeshComponent*
     {
         if (!Mesh)
         {
             return nullptr;
         }
-        if (UInstancedStaticMeshComponent** Found = MeshComponents.Find(Mesh->GetFName()))
+        const FString Key = Mesh->GetPathName() + TEXT("|") + (Material ? Material->GetPathName() : TEXT(""));
+        if (UInstancedStaticMeshComponent** Found = MeshComponents.Find(Key))
         {
             return *Found;
         }
         const FName CompName = FName(*FString::Printf(TEXT("PF_%s_%d"), *Mesh->GetName(), GeneratedComponents.Num()));
         UInstancedStaticMeshComponent* Comp = NewObject<UInstancedStaticMeshComponent>(this, CompName);
         Comp->SetStaticMesh(Mesh);
+        if (Material)
+        {
+            Comp->SetMaterial(0, Material);
+        }
         Comp->SetMobility(EComponentMobility::Static);
         Comp->SetupAttachment(Root);
         Comp->RegisterComponent();
         AddInstanceComponent(Comp);
         GeneratedComponents.Add(Comp);
-        MeshComponents.Add(Mesh->GetFName(), Comp);
+        MeshComponents.Add(Key, Comp);
         return Comp;
     };
 
@@ -175,9 +184,12 @@ void APlanForgeBuildingActor::RebuildBuilding()
 
         const FTransform Xform(Rotation, Location, Scale);
 
+        // 模块条目里登记的材质（可为空：留空则用网格/蓝图自身默认材质）
+        UMaterialInterface* Material = Entry->Material.LoadSynchronous();
+
         if (UStaticMesh* Mesh = Entry->StaticMesh.LoadSynchronous())
         {
-            if (UInstancedStaticMeshComponent* Comp = GetComponentForMesh(Mesh))
+            if (UInstancedStaticMeshComponent* Comp = GetComponentForMesh(Mesh, Material))
             {
                 Comp->AddInstance(Xform);
             }
@@ -191,6 +203,31 @@ void APlanForgeBuildingActor::RebuildBuilding()
             Child->RegisterComponent();
             AddInstanceComponent(Child);
             GeneratedBlueprints.Add(Child);
+
+            // 蓝图模块：覆盖子 Actor 上所有静态网格组件的材质
+            if (Material)
+            {
+                if (AActor* ChildActor = Child->GetChildActor())
+                {
+                    TArray<UStaticMeshComponent*> MeshComps;
+                    ChildActor->GetComponents<UStaticMeshComponent>(MeshComps);
+                    for (UStaticMeshComponent* SMC : MeshComps)
+                    {
+                        if (SMC)
+                        {
+                            const int32 NumSlots = SMC->GetNumMaterials();
+                            for (int32 Slot = 0; Slot < NumSlots; ++Slot)
+                            {
+                                SMC->SetMaterial(Slot, Material);
+                            }
+                            if (NumSlots == 0)
+                            {
+                                SMC->SetMaterial(0, Material);
+                            }
+                        }
+                    }
+                }
+            }
         }
     }
 }
