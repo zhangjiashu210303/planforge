@@ -2,7 +2,7 @@
 """PlanForge 资源一键导入（在 UE5.8 编辑器的 Python 控制台执行）。
 
 功能：
-  1. 导入 Poly Haven 1K 贴图 -> /Game/PlanForge/Textures
+  1. 导入 Poly Haven 1K + 2K 贴图（共 50 种材质）-> /Game/PlanForge/Textures
   2. 为每种材质创建 UMaterial（BaseColor / Normal / ARM 分通道）
   3. 导入 9 个建筑模块 OBJ -> /Game/PlanForge/Meshes（真正的 StaticMesh）
   4. 创建默认建筑模块 UAsset 并登记 网格 + 材质
@@ -16,7 +16,11 @@ import unreal
 
 PLUGIN_DIR = unreal.Paths.project_plugins_dir() + "PlanForge/"
 CONTENT = PLUGIN_DIR + "Content/PlanForge"
-TEX_SRC = os.path.join(CONTENT, "Textures", "1k")
+# 两批贴图：1K(12 种) + 2K(38 种)，合计 50 种建筑材质
+TEX_SOURCES = [
+    ("1k", os.path.join(CONTENT, "Textures", "1k")),
+    ("2k", os.path.join(CONTENT, "Textures", "2k")),
+]
 MESH_SRC = os.path.join(CONTENT, "Meshes", "Source")
 
 DEST_TEX = "/Game/PlanForge/Textures"
@@ -35,42 +39,51 @@ def ensure_folder(path):
 
 def import_textures():
     ensure_folder(DEST_TEX)
-    manifest_path = os.path.join(TEX_SRC, "materials_manifest.json")
-    if not os.path.exists(manifest_path):
-        log("!! materials_manifest.json not found, run download_polyhaven_1k.py first")
-        return {}
-    with open(manifest_path, encoding="utf-8") as fp:
-        manifest = json.load(fp)
     imported = {}
-    for entry in manifest:
-        mid = entry["id"]
-        sub = DEST_TEX + "/" + mid
-        ensure_folder(sub)
-        paths = {}
-        for semantic, fname in entry["textures"].items():
-            src = os.path.join(TEX_SRC, mid, fname)
-            task = unreal.AssetImportTask()
-            task.filename = src
-            task.destination_path = sub
-            task.automated = True
-            task.replace_existing = True
-            task.save = True
-            unreal.AssetToolsHelpers.get_asset_tools().import_asset_tasks([task])
-            obj_path = sub + "/" + os.path.splitext(fname)[0]
-            tex = unreal.EditorAssetLibrary.load_asset(obj_path)
-            if tex:
-                # 法线贴图用 TC_Normalmap，ARM 用线性色彩（关闭 sRGB）
-                if semantic == "normal_dx":
-                    tex.set_editor_property("compression_settings",
-                                            unreal.TextureCompressionSettings.TC_NORMALMAP)
-                    tex.set_editor_property("srgb", False)
-                elif semantic == "arm":
-                    tex.set_editor_property("srgb", False)
-                    tex.set_editor_property("compression_settings",
-                                            unreal.TextureCompressionSettings.TC_MASKS)
-                unreal.EditorAssetLibrary.save_loaded_asset(tex)
-                paths[semantic] = tex
-        imported[mid] = paths
+    total = 0
+    for res, tex_src in TEX_SOURCES:
+        manifest_path = os.path.join(tex_src, "materials_manifest.json")
+        if not os.path.exists(manifest_path):
+            log("!! {} manifest missing, skip (run download_polyhaven_{}.py)".format(res, res))
+            continue
+        with open(manifest_path, encoding="utf-8") as fp:
+            manifest = json.load(fp)
+        log("{}: importing {} materials".format(res, len(manifest)))
+        for entry in manifest:
+            mid = entry["id"]
+            sub = DEST_TEX + "/" + mid
+            ensure_folder(sub)
+            paths = {}
+            for semantic, fname in entry["textures"].items():
+                src = os.path.join(tex_src, mid, fname)
+                if not os.path.exists(src):
+                    log("  missing source: " + src)
+                    continue
+                task = unreal.AssetImportTask()
+                task.filename = src
+                task.destination_path = sub
+                task.automated = True
+                task.replace_existing = True
+                task.save = True
+                unreal.AssetToolsHelpers.get_asset_tools().import_asset_tasks([task])
+                obj_path = sub + "/" + os.path.splitext(fname)[0]
+                tex = unreal.EditorAssetLibrary.load_asset(obj_path)
+                if tex:
+                    # 法线贴图用 TC_Normalmap，ARM 用线性色彩（关闭 sRGB）
+                    if semantic == "normal_dx":
+                        tex.set_editor_property("compression_settings",
+                                                unreal.TextureCompressionSettings.TC_NORMALMAP)
+                        tex.set_editor_property("srgb", False)
+                    elif semantic == "arm":
+                        tex.set_editor_property("srgb", False)
+                        tex.set_editor_property("compression_settings",
+                                                unreal.TextureCompressionSettings.TC_MASKS)
+                    unreal.EditorAssetLibrary.save_loaded_asset(tex)
+                    paths[semantic] = tex
+            if paths:
+                imported[mid] = paths
+                total += 1
+    log("textures imported: {} materials".format(total))
     return imported
 
 

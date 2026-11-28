@@ -1,0 +1,122 @@
+[
+  {
+    "id": "Sofa_01",
+    "name": "Sofa 01",
+    "files": 5,
+    "import_path": "Content/PlanForge/Meshes/PolyHaven/Sofa_01/Sofa_01_1k.gltf"
+  },
+  {
+    "id": "ArmChair_01",
+    "name": "Arm Chair 01",
+    "files": 5,
+    "import_path": "Content/PlanForge/Meshes/PolyHaven/ArmChair_01/ArmChair_01_1k.gltf"
+  },
+  {
+    "id": "WoodenChair_01",
+    "name": "Wooden Chair 01",
+    "files": 5,
+    "import_path": "Content/PlanForge/Meshes/PolyHaven/WoodenChair_01/WoodenChair_01_1k.gltf"
+  },
+  {
+    "id": "dining_chair_02",
+    "name": "Dining Chair 02",
+    "files": 5,
+    "import_path": "Content/PlanForge/Meshes/PolyHaven/dining_chair_02/dining_chair_02_1k.gltf"
+  },
+  {
+    "id": "WoodenTable_01",
+    "name": "Wooden Table 01",
+    "files": 5,
+    "import_path": "Content/PlanForge/Meshes/PolyHaven/WoodenTable_01/WoodenTable_01_1k.gltf"
+  },
+  {
+    "id": "dining_table",
+    "name": "Dining Table",
+    "files": 5,
+    "import_path": "Content/PlanForge/Meshes/PolyHaven/dining_table/dining_table_1k.gltf"
+  },
+  {
+    "id": "CoffeeTable_01",
+    "name": "Coffee Table 01",
+    "files": 5,
+    "import_path": "Content/PlanForge/Meshes/PolyHaven/CoffeeTable_01/CoffeeTable_01_1k.gltf"
+  },
+  {
+    "id": "ClassicConsole_01",
+    "name": "Classic Console 01",
+    "files": 5,
+    "import_path": "Content/PlanForge/Meshes/PolyHaven/ClassicConsole_01/ClassicConsole_01_1k.gltf"
+  },
+  {
+    "id": "GothicBed_01",
+    "name": "Gothic Bed 01",
+    "files": 5,
+    "import_path": "Content/PlanForge/Meshes/PolyHaven/GothicBed_01/GothicBed_01_1k.gltf"
+  },
+  {
+    "id": "Shelf_01",
+    "name": "Shelf 01",
+    "files": 5,
+    "import_path": "Content/PlanForge/Meshes/PolyHaven/Shelf_01/Shelf_01_1k.gltf"
+  },
+  {
+    "id": "drawer_cabinet",
+    "name": "Drawer Cabinet",
+    "files": 5,
+    "import_path": "Content/PlanForge/Meshes/PolyHaven/drawer_cabinet/drawer_cabinet_1k.gltf"
+  },
+  {
+    "id": "chinese_cabinet",
+    "name": "Chinese Cabinet",
+    "files": 5,
+    "import_path": "Content/PlanForge/Meshes/PolyHaven/chinese_cabinet/chinese_cabinet_1k.gltf"
+  },
+  {
+    "id": "concrete_road_barrier",
+    "name": "Concrete Road Barrier",
+    "files": 5,
+    "import_path": "Content/PlanForge/Meshes/PolyHaven/concrete_road_barrier/concrete_road_barrier_1k.gltf"
+  },
+  {
+    "id": "fire_hydrant",
+    "name": "Fire Hydrant",
+    "files": 8,
+    "import_path": "Content/PlanForge/Meshes/PolyHaven/fire_hydrant/fire_hydrant_1k.gltf"
+  },
+  {
+    "id": "gate_latch_01",
+    "name": "Gate Latch 01",
+    "files": 5,
+    "import_path": "Content/PlanForge/Meshes/PolyHaven/gate_latch_01/gate_latch_01_1k.gltf"
+  },
+  {
+    "id": "Chandelier_01",
+    "name": "Chandelier 01",
+    "files": 5,
+    "import_path": "Content/PlanForge/Meshes/PolyHaven/Chandelier_01/Chandelier_01_1k.gltf"
+  },
+  {
+    "id": "desk_lamp_arm_01",
+    "name": "Desk Lamp Arm 01",
+    "files": 5,
+    "import_path": "Content/PlanForge/Meshes/PolyHaven/desk_lamp_arm_01/desk_lamp_arm_01_1k.gltf"
+  },
+  {
+    "id": "hanging_industrial_lamp",
+    "name": "Hanging Industrial Lamp",
+    "files": 7,
+    "import_path": "Content/PlanForge/Meshes/PolyHaven/hanging_industrial_lamp/hanging_industrial_lamp_1k.gltf"
+  },
+  {
+    "id": "SchoolDesk_01",
+    "name": "School Desk 01",
+    "files": 5,
+    "import_path": "Content/PlanForge/Meshes/PolyHaven/SchoolDesk_01/SchoolDesk_01_1k.gltf"
+  },
+  {
+    "id": "Ottoman_01",
+    "name": "Ottoman 01",
+    "files": 5,
+    "import_path": "Content/PlanForge/Meshes/PolyHaven/Ottoman_01/Ottoman_01_1k.gltf"
+  }
+]

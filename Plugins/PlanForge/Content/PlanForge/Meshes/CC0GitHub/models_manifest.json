@@ -1,0 +1,443 @@
+[
+  {
+    "id": "residencial/casa_simples",
+    "file": "residencial/casa_simples.glb",
+    "size_kb": 43.1,
+    "tris": null,
+    "desc": "",
+    "license": "CC0-1.0",
+    "source": "github:kayquer/kit-cidade-lowpoly"
+  },
+  {
+    "id": "residencial/casa_sobrado",
+    "file": "residencial/casa_sobrado.glb",
+    "size_kb": 42.8,
+    "tris": null,
+    "desc": "",
+    "license": "CC0-1.0",
+    "source": "github:kayquer/kit-cidade-lowpoly"
+  },
+  {
+    "id": "residencial/casas_geminadas",
+    "file": "residencial/casas_geminadas.glb",
+    "size_kb": 43.5,
+    "tris": null,
+    "desc": "",
+    "license": "CC0-1.0",
+    "source": "github:kayquer/kit-cidade-lowpoly"
+  },
+  {
+    "id": "residencial/predio_alto",
+    "file": "residencial/predio_alto.glb",
+    "size_kb": 66.1,
+    "tris": null,
+    "desc": "",
+    "license": "CC0-1.0",
+    "source": "github:kayquer/kit-cidade-lowpoly"
+  },
+  {
+    "id": "residencial/predio_apartamentos",
+    "file": "residencial/predio_apartamentos.glb",
+    "size_kb": 75.9,
+    "tris": null,
+    "desc": "",
+    "license": "CC0-1.0",
+    "source": "github:kayquer/kit-cidade-lowpoly"
+  },
+  {
+    "id": "comercial/banco",
+    "file": "comercial/banco.glb",
+    "size_kb": 45.0,
+    "tris": null,
+    "desc": "",
+    "license": "CC0-1.0",
+    "source": "github:kayquer/kit-cidade-lowpoly"
+  },
+  {
+    "id": "comercial/escritorio",
+    "file": "comercial/escritorio.glb",
+    "size_kb": 53.4,
+    "tris": null,
+    "desc": "",
+    "license": "CC0-1.0",
+    "source": "github:kayquer/kit-cidade-lowpoly"
+  },
+  {
+    "id": "comercial/hotel",
+    "file": "comercial/hotel.glb",
+    "size_kb": 45.9,
+    "tris": null,
+    "desc": "",
+    "license": "CC0-1.0",
+    "source": "github:kayquer/kit-cidade-lowpoly"
+  },
+  {
+    "id": "comercial/loja_esquina",
+    "file": "comercial/loja_esquina.glb",
+    "size_kb": 46.0,
+    "tris": null,
+    "desc": "",
+    "license": "CC0-1.0",
+    "source": "github:kayquer/kit-cidade-lowpoly"
+  },
+  {
+    "id": "comercial/mercado",
+    "file": "comercial/mercado.glb",
+    "size_kb": 36.4,
+    "tris": null,
+    "desc": "",
+    "license": "CC0-1.0",
+    "source": "github:kayquer/kit-cidade-lowpoly"
+  },
+  {
+    "id": "comercial/posto_recarga",
+    "file": "comercial/posto_recarga.glb",
+    "size_kb": 45.5,
+    "tris": null,
+    "desc": "",
+    "license": "CC0-1.0",
+    "source": "github:kayquer/kit-cidade-lowpoly"
+  },
+  {
+    "id": "comercial/restaurante",
+    "file": "comercial/restaurante.glb",
+    "size_kb": 50.7,
+    "tris": null,
+    "desc": "",
+    "license": "CC0-1.0",
+    "source": "github:kayquer/kit-cidade-lowpoly"
+  },
+  {
+    "id": "comercial/shopping",
+    "file": "comercial/shopping.glb",
+    "size_kb": 56.7,
+    "tris": null,
+    "desc": "",
+    "license": "CC0-1.0",
+    "source": "github:kayquer/kit-cidade-lowpoly"
+  },
+  {
+    "id": "mobiliario/banco_praca",
+    "file": "mobiliario/banco_praca.glb",
+    "size_kb": 25.7,
+    "tris": null,
+    "desc": "",
+    "license": "CC0-1.0",
+    "source": "github:kayquer/kit-cidade-lowpoly"
+  },
+  {
+    "id": "mobiliario/barril_chuva",
+    "file": "mobiliario/barril_chuva.glb",
+    "size_kb": 42.3,
+    "tris": null,
+    "desc": "",
+    "license": "CC0-1.0",
+    "source": "github:kayquer/kit-cidade-lowpoly"
+  },
+  {
+    "id": "mobiliario/bebedouro",
+    "file": "mobiliario/bebedouro.glb",
+    "size_kb": 28.4,
+    "tris": null,
+    "desc": "",
+    "license": "CC0-1.0",
+    "source": "github:kayquer/kit-cidade-lowpoly"
+  },
+  {
+    "id": "mobiliario/bicicletario",
+    "file": "mobiliario/bicicletario.glb",
+    "size_kb": 27.3,
+    "tris": null,
+    "desc": "",
+    "license": "CC0-1.0",
+    "source": "github:kayquer/kit-cidade-lowpoly"
+  },
+  {
+    "id": "mobiliario/cerca_madeira",
+    "file": "mobiliario/cerca_madeira.glb",
+    "size_kb": 21.7,
+    "tris": null,
+    "desc": "",
+    "license": "CC0-1.0",
+    "source": "github:kayquer/kit-cidade-lowpoly"
+  },
+  {
+    "id": "mobiliario/cisterna",
+    "file": "mobiliario/cisterna.glb",
+    "size_kb": 35.6,
+    "tris": null,
+    "desc": "",
+    "license": "CC0-1.0",
+    "source": "github:kayquer/kit-cidade-lowpoly"
+  },
+  {
+    "id": "mobiliario/hidrante",
+    "file": "mobiliario/hidrante.glb",
+    "size_kb": 23.0,
+    "tris": null,
+    "desc": "",
+    "license": "CC0-1.0",
+    "source": "github:kayquer/kit-cidade-lowpoly"
+  },
+  {
+    "id": "mobiliario/lixeira",
+    "file": "mobiliario/lixeira.glb",
+    "size_kb": 17.1,
+    "tris": null,
+    "desc": "",
+    "license": "CC0-1.0",
+    "source": "github:kayquer/kit-cidade-lowpoly"
+  },
+  {
+    "id": "mobiliario/lixeira_seletiva",
+    "file": "mobiliario/lixeira_seletiva.glb",
+    "size_kb": 50.3,
+    "tris": null,
+    "desc": "",
+    "license": "CC0-1.0",
+    "source": "github:kayquer/kit-cidade-lowpoly"
+  },
+  {
+    "id": "mobiliario/orelhao",
+    "file": "mobiliario/orelhao.glb",
+    "size_kb": 21.6,
+    "tris": null,
+    "desc": "",
+    "license": "CC0-1.0",
+    "source": "github:kayquer/kit-cidade-lowpoly"
+  },
+  {
+    "id": "mobiliario/parquinho",
+    "file": "mobiliario/parquinho.glb",
+    "size_kb": 37.6,
+    "tris": null,
+    "desc": "",
+    "license": "CC0-1.0",
+    "source": "github:kayquer/kit-cidade-lowpoly"
+  },
+  {
+    "id": "mobiliario/placa_educativa",
+    "file": "mobiliario/placa_educativa.glb",
+    "size_kb": 22.4,
+    "tris": null,
+    "desc": "",
+    "license": "CC0-1.0",
+    "source": "github:kayquer/kit-cidade-lowpoly"
+  },
+  {
+    "id": "ruas/asfalto_cruzamento",
+    "file": "ruas/asfalto_cruzamento.glb",
+    "size_kb": 30.5,
+    "tris": null,
+    "desc": "",
+    "license": "CC0-1.0",
+    "source": "github:kayquer/kit-cidade-lowpoly"
+  },
+  {
+    "id": "ruas/asfalto_curva",
+    "file": "ruas/asfalto_curva.glb",
+    "size_kb": 31.3,
+    "tris": null,
+    "desc": "",
+    "license": "CC0-1.0",
+    "source": "github:kayquer/kit-cidade-lowpoly"
+  },
+  {
+    "id": "ruas/asfalto_faixa_pedestre",
+    "file": "ruas/asfalto_faixa_pedestre.glb",
+    "size_kb": 16.3,
+    "tris": null,
+    "desc": "",
+    "license": "CC0-1.0",
+    "source": "github:kayquer/kit-cidade-lowpoly"
+  },
+  {
+    "id": "ruas/asfalto_ponta",
+    "file": "ruas/asfalto_ponta.glb",
+    "size_kb": 32.8,
+    "tris": null,
+    "desc": "",
+    "license": "CC0-1.0",
+    "source": "github:kayquer/kit-cidade-lowpoly"
+  },
+  {
+    "id": "ruas/asfalto_reta",
+    "file": "ruas/asfalto_reta.glb",
+    "size_kb": 11.0,
+    "tris": null,
+    "desc": "",
+    "license": "CC0-1.0",
+    "source": "github:kayquer/kit-cidade-lowpoly"
+  },
+  {
+    "id": "ruas/asfalto_t",
+    "file": "ruas/asfalto_t.glb",
+    "size_kb": 18.9,
+    "tris": null,
+    "desc": "",
+    "license": "CC0-1.0",
+    "source": "github:kayquer/kit-cidade-lowpoly"
+  },
+  {
+    "id": "ruas/calcada",
+    "file": "ruas/calcada.glb",
+    "size_kb": 8.6,
+    "tris": null,
+    "desc": "",
+    "license": "CC0-1.0",
+    "source": "github:kayquer/kit-cidade-lowpoly"
+  },
+  {
+    "id": "ruas/estacionamento",
+    "file": "ruas/estacionamento.glb",
+    "size_kb": 24.3,
+    "tris": null,
+    "desc": "",
+    "license": "CC0-1.0",
+    "source": "github:kayquer/kit-cidade-lowpoly"
+  },
+  {
+    "id": "publicos/biblioteca",
+    "file": "publicos/biblioteca.glb",
+    "size_kb": 53.4,
+    "tris": null,
+    "desc": "",
+    "license": "CC0-1.0",
+    "source": "github:kayquer/kit-cidade-lowpoly"
+  },
+  {
+    "id": "publicos/bombeiros",
+    "file": "publicos/bombeiros.glb",
+    "size_kb": 44.0,
+    "tris": null,
+    "desc": "",
+    "license": "CC0-1.0",
+    "source": "github:kayquer/kit-cidade-lowpoly"
+  },
+  {
+    "id": "publicos/centro_pesquisa",
+    "file": "publicos/centro_pesquisa.glb",
+    "size_kb": 65.2,
+    "tris": null,
+    "desc": "",
+    "license": "CC0-1.0",
+    "source": "github:kayquer/kit-cidade-lowpoly"
+  },
+  {
+    "id": "publicos/centro_tecnologia",
+    "file": "publicos/centro_tecnologia.glb",
+    "size_kb": 47.8,
+    "tris": null,
+    "desc": "",
+    "license": "CC0-1.0",
+    "source": "github:kayquer/kit-cidade-lowpoly"
+  },
+  {
+    "id": "publicos/escola",
+    "file": "publicos/escola.glb",
+    "size_kb": 82.0,
+    "tris": null,
+    "desc": "",
+    "license": "CC0-1.0",
+    "source": "github:kayquer/kit-cidade-lowpoly"
+  },
+  {
+    "id": "publicos/hospital",
+    "file": "publicos/hospital.glb",
+    "size_kb": 76.7,
+    "tris": null,
+    "desc": "",
+    "license": "CC0-1.0",
+    "source": "github:kayquer/kit-cidade-lowpoly"
+  },
+  {
+    "id": "publicos/monumento",
+    "file": "publicos/monumento.glb",
+    "size_kb": 74.5,
+    "tris": null,
+    "desc": "",
+    "license": "CC0-1.0",
+    "source": "github:kayquer/kit-cidade-lowpoly"
+  },
+  {
+    "id": "publicos/museu",
+    "file": "publicos/museu.glb",
+    "size_kb": 78.5,
+    "tris": null,
+    "desc": "",
+    "license": "CC0-1.0",
+    "source": "github:kayquer/kit-cidade-lowpoly"
+  },
+  {
+    "id": "industrial/fabrica",
+    "file": "industrial/fabrica.glb",
+    "size_kb": 83.6,
+    "tris": null,
+    "desc": "",
+    "license": "CC0-1.0",
+    "source": "github:kayquer/kit-cidade-lowpoly"
+  },
+  {
+    "id": "industrial/galpao",
+    "file": "industrial/galpao.glb",
+    "size_kb": 47.8,
+    "tris": null,
+    "desc": "",
+    "license": "CC0-1.0",
+    "source": "github:kayquer/kit-cidade-lowpoly"
+  },
+  {
+    "id": "industrial/oficina",
+    "file": "industrial/oficina.glb",
+    "size_kb": 65.0,
+    "tris": null,
+    "desc": "",
+    "license": "CC0-1.0",
+    "source": "github:kayquer/kit-cidade-lowpoly"
+  },
+  {
+    "id": "industrial/porto",
+    "file": "industrial/porto.glb",
+    "size_kb": 65.6,
+    "tris": null,
+    "desc": "",
+    "license": "CC0-1.0",
+    "source": "github:kayquer/kit-cidade-lowpoly"
+  },
+  {
+    "id": "terreno/agua",
+    "file": "terreno/agua.glb",
+    "size_kb": 4.9,
+    "tris": null,
+    "desc": "",
+    "license": "CC0-1.0",
+    "source": "github:kayquer/kit-cidade-lowpoly"
+  },
+  {
+    "id": "terreno/areia",
+    "file": "terreno/areia.glb",
+    "size_kb": 10.1,
+    "tris": null,
+    "desc": "",
+    "license": "CC0-1.0",
+    "source": "github:kayquer/kit-cidade-lowpoly"
+  },
+  {
+    "id": "terreno/arvores_mata",
+    "file": "terreno/arvores_mata.glb",
+    "size_kb": 17.8,
+    "tris": null,
+    "desc": "",
+    "license": "CC0-1.0",
+    "source": "github:kayquer/kit-cidade-lowpoly"
+  },
+  {
+    "id": "terreno/grama",
+    "file": "terreno/grama.glb",
+    "size_kb": 2.9,
+    "tris": null,
+    "desc": "",
+    "license": "CC0-1.0",
+    "source": "github:kayquer/kit-cidade-lowpoly"
+  }
+]

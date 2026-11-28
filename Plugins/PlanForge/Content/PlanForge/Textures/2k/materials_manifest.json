@@ -1,0 +1,344 @@
+[
+  {
+    "id": "large_sandstone_blocks",
+    "textures": {
+      "basecolor": "large_sandstone_blocks_basecolor_2k.jpg",
+      "normal_dx": "large_sandstone_blocks_normal_dx_2k.jpg",
+      "arm": "large_sandstone_blocks_arm_2k.jpg"
+    },
+    "resolution": "2k"
+  },
+  {
+    "id": "granite_tile",
+    "textures": {
+      "basecolor": "granite_tile_basecolor_2k.jpg",
+      "normal_dx": "granite_tile_normal_dx_2k.jpg",
+      "arm": "granite_tile_arm_2k.jpg"
+    },
+    "resolution": "2k"
+  },
+  {
+    "id": "dirty_carpet",
+    "textures": {
+      "basecolor": "dirty_carpet_basecolor_2k.jpg",
+      "normal_dx": "dirty_carpet_normal_dx_2k.jpg",
+      "arm": "dirty_carpet_arm_2k.jpg"
+    },
+    "resolution": "2k"
+  },
+  {
+    "id": "cobblestone_01",
+    "textures": {
+      "basecolor": "cobblestone_01_basecolor_2k.jpg",
+      "normal_dx": "cobblestone_01_normal_dx_2k.jpg",
+      "arm": "cobblestone_01_arm_2k.jpg"
+    },
+    "resolution": "2k"
+  },
+  {
+    "id": "terrazzo_tiles",
+    "textures": {
+      "basecolor": "terrazzo_tiles_basecolor_2k.jpg",
+      "normal_dx": "terrazzo_tiles_normal_dx_2k.jpg",
+      "arm": "terrazzo_tiles_arm_2k.jpg"
+    },
+    "resolution": "2k"
+  },
+  {
+    "id": "plywood",
+    "textures": {
+      "basecolor": "plywood_basecolor_2k.jpg",
+      "normal_dx": "plywood_normal_dx_2k.jpg",
+      "arm": "plywood_arm_2k.jpg"
+    },
+    "resolution": "2k"
+  },
+  {
+    "id": "asphalt_01",
+    "textures": {
+      "basecolor": "asphalt_01_basecolor_2k.jpg",
+      "normal_dx": "asphalt_01_normal_dx_2k.jpg",
+      "arm": "asphalt_01_arm_2k.jpg"
+    },
+    "resolution": "2k"
+  },
+  {
+    "id": "ceramic_roof_01",
+    "textures": {
+      "basecolor": "ceramic_roof_01_basecolor_2k.jpg",
+      "normal_dx": "ceramic_roof_01_normal_dx_2k.jpg",
+      "arm": "ceramic_roof_01_arm_2k.jpg"
+    },
+    "resolution": "2k"
+  },
+  {
+    "id": "marble_mosaic_tiles",
+    "textures": {
+      "basecolor": "marble_mosaic_tiles_basecolor_2k.jpg",
+      "normal_dx": "marble_mosaic_tiles_normal_dx_2k.jpg",
+      "arm": "marble_mosaic_tiles_arm_2k.jpg"
+    },
+    "resolution": "2k"
+  },
+  {
+    "id": "red_sandstone_wall",
+    "textures": {
+      "basecolor": "red_sandstone_wall_basecolor_2k.jpg",
+      "normal_dx": "red_sandstone_wall_normal_dx_2k.jpg",
+      "arm": "red_sandstone_wall_arm_2k.jpg"
+    },
+    "resolution": "2k"
+  },
+  {
+    "id": "brick_wall_02",
+    "textures": {
+      "basecolor": "brick_wall_02_basecolor_2k.jpg",
+      "normal_dx": "brick_wall_02_normal_dx_2k.jpg",
+      "arm": "brick_wall_02_arm_2k.jpg"
+    },
+    "resolution": "2k"
+  },
+  {
+    "id": "brick_wall_04",
+    "textures": {
+      "basecolor": "brick_wall_04_basecolor_2k.jpg",
+      "normal_dx": "brick_wall_04_normal_dx_2k.jpg",
+      "arm": "brick_wall_04_arm_2k.jpg"
+    },
+    "resolution": "2k"
+  },
+  {
+    "id": "brown_brick_02",
+    "textures": {
+      "basecolor": "brown_brick_02_basecolor_2k.jpg",
+      "normal_dx": "brown_brick_02_normal_dx_2k.jpg",
+      "arm": "brown_brick_02_arm_2k.jpg"
+    },
+    "resolution": "2k"
+  },
+  {
+    "id": "castle_brick_01",
+    "textures": {
+      "basecolor": "castle_brick_01_basecolor_2k.jpg",
+      "normal_dx": "castle_brick_01_normal_dx_2k.jpg",
+      "arm": "castle_brick_01_arm_2k.jpg"
+    },
+    "resolution": "2k"
+  },
+  {
+    "id": "old_sandstone_02",
+    "textures": {
+      "basecolor": "old_sandstone_02_basecolor_2k.jpg",
+      "normal_dx": "old_sandstone_02_normal_dx_2k.jpg",
+      "arm": "old_sandstone_02_arm_2k.jpg"
+    },
+    "resolution": "2k"
+  },
+  {
+    "id": "sandstone_blocks_04",
+    "textures": {
+      "basecolor": "sandstone_blocks_04_basecolor_2k.jpg",
+      "normal_dx": "sandstone_blocks_04_normal_dx_2k.jpg",
+      "arm": "sandstone_blocks_04_arm_2k.jpg"
+    },
+    "resolution": "2k"
+  },
+  {
+    "id": "mossy_sandstone",
+    "textures": {
+      "basecolor": "mossy_sandstone_basecolor_2k.jpg",
+      "normal_dx": "mossy_sandstone_normal_dx_2k.jpg",
+      "arm": "mossy_sandstone_arm_2k.jpg"
+    },
+    "resolution": "2k"
+  },
+  {
+    "id": "red_sandstone_tiles",
+    "textures": {
+      "basecolor": "red_sandstone_tiles_basecolor_2k.jpg",
+      "normal_dx": "red_sandstone_tiles_normal_dx_2k.jpg",
+      "arm": "red_sandstone_tiles_arm_2k.jpg"
+    },
+    "resolution": "2k"
+  },
+  {
+    "id": "red_sandstone_pavement",
+    "textures": {
+      "basecolor": "red_sandstone_pavement_basecolor_2k.jpg",
+      "normal_dx": "red_sandstone_pavement_normal_dx_2k.jpg",
+      "arm": "red_sandstone_pavement_arm_2k.jpg"
+    },
+    "resolution": "2k"
+  },
+  {
+    "id": "granite_tile_02",
+    "textures": {
+      "basecolor": "granite_tile_02_basecolor_2k.jpg",
+      "normal_dx": "granite_tile_02_normal_dx_2k.jpg",
+      "arm": "granite_tile_02_arm_2k.jpg"
+    },
+    "resolution": "2k"
+  },
+  {
+    "id": "granite_tile_03",
+    "textures": {
+      "basecolor": "granite_tile_03_basecolor_2k.jpg",
+      "normal_dx": "granite_tile_03_normal_dx_2k.jpg",
+      "arm": "granite_tile_03_arm_2k.jpg"
+    },
+    "resolution": "2k"
+  },
+  {
+    "id": "granite_wall",
+    "textures": {
+      "basecolor": "granite_wall_basecolor_2k.jpg",
+      "normal_dx": "granite_wall_normal_dx_2k.jpg",
+      "arm": "granite_wall_arm_2k.jpg"
+    },
+    "resolution": "2k"
+  },
+  {
+    "id": "cobblestone_02",
+    "textures": {
+      "basecolor": "cobblestone_02_basecolor_2k.jpg",
+      "normal_dx": "cobblestone_02_normal_dx_2k.jpg",
+      "arm": "cobblestone_02_arm_2k.jpg"
+    },
+    "resolution": "2k"
+  },
+  {
+    "id": "cobblestone_03",
+    "textures": {
+      "basecolor": "cobblestone_03_basecolor_2k.jpg",
+      "normal_dx": "cobblestone_03_normal_dx_2k.jpg",
+      "arm": "cobblestone_03_arm_2k.jpg"
+    },
+    "resolution": "2k"
+  },
+  {
+    "id": "cobblestone_floor_001",
+    "textures": {
+      "basecolor": "cobblestone_floor_001_basecolor_2k.jpg",
+      "normal_dx": "cobblestone_floor_001_normal_dx_2k.jpg",
+      "arm": "cobblestone_floor_001_arm_2k.jpg"
+    },
+    "resolution": "2k"
+  },
+  {
+    "id": "brick_floor",
+    "textures": {
+      "basecolor": "brick_floor_basecolor_2k.jpg",
+      "normal_dx": "brick_floor_normal_dx_2k.jpg",
+      "arm": "brick_floor_arm_2k.jpg"
+    },
+    "resolution": "2k"
+  },
+  {
+    "id": "brick_floor_02",
+    "textures": {
+      "basecolor": "brick_floor_02_basecolor_2k.jpg",
+      "normal_dx": "brick_floor_02_normal_dx_2k.jpg",
+      "arm": "brick_floor_02_arm_2k.jpg"
+    },
+    "resolution": "2k"
+  },
+  {
+    "id": "asphalt_02",
+    "textures": {
+      "basecolor": "asphalt_02_basecolor_2k.jpg",
+      "normal_dx": "asphalt_02_normal_dx_2k.jpg",
+      "arm": "asphalt_02_arm_2k.jpg"
+    },
+    "resolution": "2k"
+  },
+  {
+    "id": "asphalt_floor",
+    "textures": {
+      "basecolor": "asphalt_floor_basecolor_2k.jpg",
+      "normal_dx": "asphalt_floor_normal_dx_2k.jpg",
+      "arm": "asphalt_floor_arm_2k.jpg"
+    },
+    "resolution": "2k"
+  },
+  {
+    "id": "brushed_concrete",
+    "textures": {
+      "basecolor": "brushed_concrete_basecolor_2k.jpg",
+      "normal_dx": "brushed_concrete_normal_dx_2k.jpg",
+      "arm": "brushed_concrete_arm_2k.jpg"
+    },
+    "resolution": "2k"
+  },
+  {
+    "id": "anti_slip_concrete",
+    "textures": {
+      "basecolor": "anti_slip_concrete_basecolor_2k.jpg",
+      "normal_dx": "anti_slip_concrete_normal_dx_2k.jpg",
+      "arm": "anti_slip_concrete_arm_2k.jpg"
+    },
+    "resolution": "2k"
+  },
+  {
+    "id": "clay_roof_tiles_02",
+    "textures": {
+      "basecolor": "clay_roof_tiles_02_basecolor_2k.jpg",
+      "normal_dx": "clay_roof_tiles_02_normal_dx_2k.jpg",
+      "arm": "clay_roof_tiles_02_arm_2k.jpg"
+    },
+    "resolution": "2k"
+  },
+  {
+    "id": "clay_roof_tiles_03",
+    "textures": {
+      "basecolor": "clay_roof_tiles_03_basecolor_2k.jpg",
+      "normal_dx": "clay_roof_tiles_03_normal_dx_2k.jpg",
+      "arm": "clay_roof_tiles_03_arm_2k.jpg"
+    },
+    "resolution": "2k"
+  },
+  {
+    "id": "clay_plaster",
+    "textures": {
+      "basecolor": "clay_plaster_basecolor_2k.jpg",
+      "normal_dx": "clay_plaster_normal_dx_2k.jpg",
+      "arm": "clay_plaster_arm_2k.jpg"
+    },
+    "resolution": "2k"
+  },
+  {
+    "id": "blue_plaster_wall",
+    "textures": {
+      "basecolor": "blue_plaster_wall_basecolor_2k.jpg",
+      "normal_dx": "blue_plaster_wall_normal_dx_2k.jpg",
+      "arm": "blue_plaster_wall_arm_2k.jpg"
+    },
+    "resolution": "2k"
+  },
+  {
+    "id": "black_painted_planks",
+    "textures": {
+      "basecolor": "black_painted_planks_basecolor_2k.jpg",
+      "normal_dx": "black_painted_planks_normal_dx_2k.jpg",
+      "arm": "black_painted_planks_arm_2k.jpg"
+    },
+    "resolution": "2k"
+  },
+  {
+    "id": "blue_painted_planks",
+    "textures": {
+      "basecolor": "blue_painted_planks_basecolor_2k.jpg",
+      "normal_dx": "blue_painted_planks_normal_dx_2k.jpg",
+      "arm": "blue_painted_planks_arm_2k.jpg"
+    },
+    "resolution": "2k"
+  },
+  {
+    "id": "aerial_asphalt_01",
+    "textures": {
+      "basecolor": "aerial_asphalt_01_basecolor_2k.jpg",
+      "normal_dx": "aerial_asphalt_01_normal_dx_2k.jpg",
+      "arm": "aerial_asphalt_01_arm_2k.jpg"
+    },
+    "resolution": "2k"
+  }
+]
