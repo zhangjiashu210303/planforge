@@ -1,0 +1,1340 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>平面工坊 PlanForge · 建筑平面图编辑器</title>
+<style>
+:root{
+  --bg:#0d131a; --panel:#151d27; --panel2:#1b2531; --panel3:#222e3c;
+  --line:#2b3948; --line2:#37485a; --text:#dce6f2; --muted:#8798ad;
+  --accent:#4da3ff; --accent-dim:rgba(77,163,255,.16); --accent2:#ffc857;
+  --canvas:#111922; --grid:#1e2a36; --grid-major:#2a3a4a;
+  --danger:#ff6b6b; --ok:#5fd6a0;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden}
+body{
+  background:var(--bg); color:var(--text);
+  font:13px/1.5 "Inter","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  -webkit-font-smoothing:antialiased; user-select:none;
+}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+input,select{font:inherit;color:inherit}
+#app{display:flex;flex-direction:column;height:100vh}
+
+/* ---------- 顶栏 ---------- */
+.topbar{height:48px;flex:0 0 48px;display:flex;align-items:center;gap:14px;
+  background:var(--panel);border-bottom:1px solid var(--line);padding:0 14px;z-index:20}
+.brand{display:flex;align-items:center;gap:9px;font-weight:700;font-size:15px;letter-spacing:.3px;white-space:nowrap}
+.brand svg{width:24px;height:24px;color:var(--accent)}
+.brand small{font-size:10px;color:var(--muted);font-weight:600;letter-spacing:1px;margin-left:2px}
+.menus{display:flex;gap:2px;margin-left:10px}
+.menu-wrap{position:relative}
+.menu-btn{padding:6px 11px;border-radius:6px;color:var(--muted);font-size:12.5px}
+.menu-btn:hover,.menu-btn.open{background:var(--panel3);color:var(--text)}
+.dropdown{display:none;position:absolute;top:34px;left:0;min-width:180px;background:var(--panel2);
+  border:1px solid var(--line2);border-radius:10px;padding:6px;box-shadow:0 18px 40px rgba(0,0,0,.45);z-index:40}
+.dropdown.show{display:block}
+.dropdown button{display:flex;width:100%;align-items:center;justify-content:space-between;gap:20px;
+  padding:7px 10px;border-radius:6px;font-size:12.5px;color:#c5d2e2;text-align:left}
+.dropdown button:hover{background:var(--accent-dim);color:#fff}
+.dropdown button kbd{font:10px/1 ui-monospace,monospace;color:var(--muted);background:#111a23;
+  border:1px solid var(--line);border-radius:4px;padding:3px 5px}
+.dropdown hr{border:0;border-top:1px solid var(--line);margin:5px 4px}
+.top-actions{display:flex;align-items:center;gap:6px;margin-left:auto}
+.tbtn{height:30px;padding:0 10px;border-radius:6px;display:flex;align-items:center;gap:6px;
+  color:var(--muted);font-size:12px;border:1px solid transparent}
+.tbtn:hover:not(:disabled){background:var(--panel3);color:var(--text)}
+.tbtn:disabled{opacity:.35;cursor:default}
+.tbtn svg{width:15px;height:15px}
+.tbtn.primary{background:var(--accent);color:#07121e;font-weight:700;padding:0 13px}
+.tbtn.primary:hover{background:#6bb4ff;color:#07121e}
+.save-state{font-size:11px;color:var(--ok);display:flex;align-items:center;gap:5px;margin-right:4px}
+.save-state i{width:6px;height:6px;border-radius:50%;background:var(--ok);display:block}
+
+/* ---------- 主体 ---------- */
+.body{flex:1;display:flex;min-height:0}
+.toolbar{width:54px;flex:0 0 54px;background:var(--panel);border-right:1px solid var(--line);
+  padding:8px 0;display:flex;flex-direction:column;align-items:center;gap:3px;overflow-y:auto;z-index:10}
+.toolbar::-webkit-scrollbar{width:0}
+.tool{width:38px;height:38px;border-radius:9px;display:flex;align-items:center;justify-content:center;
+  color:var(--muted);position:relative;transition:.12s}
+.tool svg{width:19px;height:19px}
+.tool:hover{background:var(--panel3);color:#dbe7f5}
+.tool.active{background:var(--accent-dim);color:var(--accent)}
+.tool.active::before{content:"";position:absolute;left:-8px;top:9px;bottom:9px;width:3px;border-radius:0 3px 3px 0;background:var(--accent)}
+.tool .tip{position:absolute;left:46px;top:50%;transform:translateY(-50%);background:#0a1017;color:#dce6f2;
+  border:1px solid var(--line2);padding:5px 9px;border-radius:6px;white-space:nowrap;font-size:11.5px;
+  opacity:0;pointer-events:none;transition:.12s;z-index:50;box-shadow:0 8px 20px rgba(0,0,0,.4)}
+.tool:hover .tip{opacity:1}
+.tool .tip b{color:var(--accent);font-weight:600;margin-left:6px}
+.tool-sep{width:24px;height:1px;background:var(--line);margin:5px 0}
+
+/* ---------- 画布 ---------- */
+.stage{flex:1;position:relative;min-width:0;background:var(--canvas);overflow:hidden}
+#canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.stage-hint{position:absolute;left:16px;top:14px;padding:7px 11px;border-radius:8px;
+  background:rgba(14,21,29,.82);border:1px solid var(--line);color:#9fb0c4;font-size:11.5px;
+  pointer-events:none;backdrop-filter:blur(6px)}
+.stage-hint b{color:var(--accent);font-weight:600}
+.zoombox{position:absolute;right:14px;bottom:14px;display:flex;align-items:center;gap:2px;
+  background:rgba(17,25,34,.92);border:1px solid var(--line2);border-radius:9px;padding:4px;
+  box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.zoombox button{width:28px;height:28px;border-radius:6px;color:var(--muted);display:flex;align-items:center;justify-content:center}
+.zoombox button:hover{background:var(--panel3);color:#fff}
+.zoombox svg{width:14px;height:14px}
+.zoombox .zval{min-width:48px;text-align:center;font-size:11.5px;color:#b9c8da;font-variant-numeric:tabular-nums}
+.text-pop{position:absolute;z-index:30;display:flex;gap:4px;background:var(--panel2);border:1px solid var(--accent);
+  border-radius:8px;padding:4px;box-shadow:0 12px 30px rgba(0,0,0,.5)}
+.text-pop input{width:170px;background:#0e151d;border:0;border-radius:5px;padding:6px 8px;outline:none;font-size:12.5px}
+.text-pop button{background:var(--accent);color:#08121e;border-radius:5px;padding:0 9px;font-size:12px;font-weight:700}
+
+/* ---------- 右栏 ---------- */
+.inspector{width:298px;flex:0 0 298px;background:var(--panel);border-left:1px solid var(--line);
+  display:flex;flex-direction:column;min-height:0;overflow:hidden}
+.inspector h3{margin:0;font-size:11px;letter-spacing:1.4px;color:var(--muted);text-transform:uppercase;font-weight:700}
+.insp-top{padding:14px 15px 12px;border-bottom:1px solid var(--line)}
+.insp-scroll{flex:1;overflow-y:auto;padding:14px 15px 24px}
+.insp-scroll::-webkit-scrollbar{width:7px}
+.insp-scroll::-webkit-scrollbar-thumb{background:var(--line2);border-radius:4px}
+.section{margin-bottom:18px}
+.section-title{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.section-title h3{font-size:10.5px}
+.section-title span{font-size:10.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.field{margin-bottom:9px}
+.field label{display:block;font-size:11px;color:var(--muted);margin-bottom:4px}
+.field .row{display:flex;gap:7px}
+.field .row>*{flex:1;min-width:0}
+input[type=text],input[type=number],input[type=color],select{
+  width:100%;height:30px;background:var(--panel2);border:1px solid var(--line);border-radius:6px;
+  padding:0 8px;outline:none;font-size:12px;transition:.12s}
+input[type=text]:focus,input[type=number]:focus,select:focus{border-color:var(--accent);background:#131d28}
+input[type=color]{padding:2px;cursor:pointer}
+input[readonly]{color:var(--muted);background:#131b24}
+.check{display:flex;align-items:center;gap:8px;font-size:12px;color:#b9c8da;padding:5px 0;cursor:pointer}
+.check input{accent-color:var(--accent);width:14px;height:14px;cursor:pointer}
+.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.stat{background:var(--panel2);border:1px solid var(--line);border-radius:7px;padding:8px 9px}
+.stat b{display:block;font-size:16px;font-weight:700;color:#e6eef8;font-variant-numeric:tabular-nums}
+.stat span{font-size:10.5px;color:var(--muted)}
+.obj-head{display:flex;align-items:center;gap:9px;margin-bottom:14px}
+.obj-icon{width:32px;height:32px;border-radius:8px;background:var(--accent-dim);color:var(--accent);
+  display:flex;align-items:center;justify-content:center}
+.obj-icon svg{width:17px;height:17px}
+.obj-head strong{font-size:13px;display:block}
+.obj-head small{font-size:10.5px;color:var(--muted)}
+.layer-item{display:flex;align-items:center;gap:8px;padding:6px 7px;border-radius:7px;cursor:pointer;font-size:12px}
+.layer-item:hover{background:var(--panel2)}
+.layer-item.active{background:var(--accent-dim)}
+.layer-item .dot{width:9px;height:9px;border-radius:3px;flex:0 0 auto}
+.layer-item .nm{flex:1;color:#c6d4e4}
+.layer-item .ct{font-size:10.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.layer-item .eye{width:22px;height:22px;display:flex;align-items:center;justify-content:center;border-radius:5px;color:var(--muted)}
+.layer-item .eye:hover{background:var(--panel3);color:#fff}
+.layer-item .eye svg{width:14px;height:14px}
+.layer-item.off .nm,.layer-item.off .dot{opacity:.4}
+.mini-btn{height:28px;border:1px solid var(--line);border-radius:6px;padding:0 9px;font-size:11.5px;color:#b7c6d8}
+.mini-btn:hover{background:var(--panel3);color:#fff;border-color:var(--line2)}
+.mini-btn.danger:hover{color:var(--danger);border-color:rgba(255,107,107,.5);background:rgba(255,107,107,.08)}
+.btn-row{display:flex;gap:6px;margin-top:10px}
+.empty-note{font-size:11.5px;color:var(--muted);line-height:1.7;background:var(--panel2);
+  border:1px dashed var(--line2);border-radius:8px;padding:10px 11px}
+
+/* ---------- 状态栏 ---------- */
+.statusbar{height:28px;flex:0 0 28px;background:var(--panel);border-top:1px solid var(--line);
+  display:flex;align-items:center;gap:0;padding:0 12px;font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}
+.statusbar .seg{padding:0 12px;border-right:1px solid var(--line);white-space:nowrap}
+.statusbar .seg:first-child{padding-left:0}
+.statusbar .seg:last-child{border-right:0;margin-left:auto}
+.statusbar b{color:#c3d2e4;font-weight:600}
+
+/* ---------- 弹窗 ---------- */
+.mask{position:fixed;inset:0;background:rgba(5,9,14,.68);display:none;align-items:center;justify-content:center;z-index:80;backdrop-filter:blur(3px)}
+.mask.show{display:flex}
+.modal{width:min(560px,92vw);background:var(--panel);border:1px solid var(--line2);border-radius:14px;
+  box-shadow:0 30px 80px rgba(0,0,0,.6);overflow:hidden}
+.modal-head{padding:16px 20px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}
+.modal-head h2{margin:0;font-size:15px}
+.modal-head button{font-size:20px;color:var(--muted);line-height:1}
+.modal-body{padding:18px 20px;max-height:65vh;overflow:auto}
+.modal-body p{margin:0 0 12px;color:#b7c6d8;font-size:12.5px}
+.shortcut-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px 22px}
+.shortcut-grid div{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#b9c8da;padding:4px 0;border-bottom:1px solid #202b37}
+kbd{font:11px/1 ui-monospace,monospace;background:#0e151d;border:1px solid var(--line2);border-bottom-width:2px;
+  border-radius:4px;padding:4px 6px;color:#dce6f2}
+.toast{position:fixed;left:50%;bottom:46px;transform:translateX(-50%) translateY(10px);background:#0b1219;
+  border:1px solid var(--line2);color:#dce6f2;padding:9px 16px;border-radius:8px;font-size:12px;
+  opacity:0;pointer-events:none;transition:.2s;z-index:90;box-shadow:0 10px 28px rgba(0,0,0,.45)}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+<div id="app">
+  <header class="topbar">
+    <div class="brand">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
+        <path d="M3 20V7l9-4 9 4v13"/><path d="M3 20h18M9 20V9.5l6 2.5V20M3 12h4M17 12h4"/>
+      </svg>
+      平面工坊 <small>PLANFORGE</small>
+    </div>
+    <nav class="menus" id="menus"></nav>
+    <div class="top-actions">
+      <span class="save-state" id="saveState"><i></i>已自动保存</span>
+      <button class="tbtn" id="undoBtn" title="撤销 Ctrl+Z"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 010 12h-3"/></svg>撤销</button>
+      <button class="tbtn" id="redoBtn" title="重做 Ctrl+Y"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14l5-5-5-5"/><path d="M20 9H10a6 6 0 000 12h3"/></svg>重做</button>
+      <button class="tbtn primary" id="exportBtn">导出 PNG</button>
+    </div>
+  </header>
+  <div class="body">
+    <aside class="toolbar" id="toolbar"></aside>
+    <main class="stage" id="stage">
+      <canvas id="canvas"></canvas>
+      <div class="stage-hint" id="stageHint"></div>
+      <div class="zoombox">
+        <button id="zoomOut" title="缩小"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14"/></svg></button>
+        <span class="zval" id="zval">100%</span>
+        <button id="zoomIn" title="放大"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
+        <button id="zoomFit" title="适应窗口"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5"/></svg></button>
+      </div>
+    </main>
+    <aside class="inspector" id="inspector">
+      <div class="insp-top"><h3>属性面板</h3></div>
+      <div class="insp-scroll" id="inspScroll"></div>
+    </aside>
+  </div>
+  <footer class="statusbar">
+    <div class="seg">坐标 <b id="stCoord">0.00, 0.00 m</b></div>
+    <div class="seg">工具 <b id="stTool">选择</b></div>
+    <div class="seg">网格 <b id="stGrid">0.5 m</b></div>
+    <div class="seg">吸附 <b id="stSnap">开</b> · 正交 <b id="stOrtho">开</b></div>
+    <div class="seg" id="stSel">未选择对象</div>
+    <div class="seg">滚轮缩放 · 空格/中键平移 · 右键结束绘制</div>
+  </footer>
+</div>
+
+<div class="mask" id="helpMask">
+  <div class="modal">
+    <div class="modal-head"><h2>快捷键与使用说明</h2><button id="helpClose">×</button></div>
+    <div class="modal-body">
+      <p>选择工具后，在画布上单击放置对象；墙体支持连续绘制，按 <kbd>Esc</kbd> 或右键结束。绘制时按住 <kbd>Alt</kbd> 可临时取消正交约束。选中对象后可在右侧修改精确尺寸。</p>
+      <div class="shortcut-grid">
+        <div><span>选择工具</span><kbd>V</kbd></div>
+        <div><span>平移画布</span><kbd>空格 / H</kbd></div>
+        <div><span>绘制墙体</span><kbd>W</kbd></div>
+        <div><span>绘制房间</span><kbd>R</kbd></div>
+        <div><span>放置门</span><kbd>D</kbd></div>
+        <div><span>放置窗</span><kbd>N</kbd></div>
+        <div><span>尺寸标注</span><kbd>M</kbd></div>
+        <div><span>文字标注</span><kbd>T</kbd></div>
+        <div><span>撤销 / 重做</span><kbd>Ctrl+Z / Y</kbd></div>
+        <div><span>复制选中</span><kbd>Ctrl+D</kbd></div>
+        <div><span>删除选中</span><kbd>Delete</kbd></div>
+        <div><span>全选</span><kbd>Ctrl+A</kbd></div>
+        <div><span>保存 JSON</span><kbd>Ctrl+S</kbd></div>
+        <div><span>适应窗口</span><kbd>0</kbd></div>
+        <div><span>切换网格 / 吸附</span><kbd>G / S</kbd></div>
+        <div><span>切换正交</span><kbd>O</kbd></div>
+      </div>
+      <p style="margin-top:16px;color:#7d8da1">单位为米。图纸自动保存在浏览器本地，可随时导出 JSON 备份、PNG 图片或 SVG 矢量图。</p>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<input type="file" id="fileInput" accept=".json,application/json" hidden>
+
+<script>
+/* =====================================================================
+   平面工坊 PlanForge —— 轻量建筑平面图编辑器
+   坐标单位：米；画布 Y 轴向下；屏幕像素 = 世界坐标 * scale + origin
+   ===================================================================== */
+(() => {
+'use strict';
+
+const $ = s => document.querySelector(s);
+const canvas = $('#canvas');
+const stage  = $('#stage');
+const inspector = $('#inspector');
+const inspScroll = $('#inspScroll');
+let ctx = canvas.getContext('2d');
+
+const BG = '#111922', WALL_FILL = '#cfd9e6', WALL_STROKE = '#8595a8';
+const ACCENT = '#4da3ff';
+const ORDER = {room:0, wall:1, column:2, window:3, door:4, sofa:5, bed:5, table:5, dim:6, text:7};
+const STORE_KEY = 'planforge-v1';
+
+const ICONS = {
+  select:'<path d="M5 3l13 8-6 1.6L9.5 19z"/>',
+  pan:'<path d="M12 3v18M3 12h18M12 3L9.5 5.5M12 3l2.5 2.5M12 21l-2.5-2.5M12 21l2.5-2.5M3 12l2.5-2.5M3 12l2.5 2.5M21 12l-2.5-2.5M21 12l-2.5 2.5"/>',
+  wall:'<rect x="3" y="6" width="18" height="12" rx="1"/><path d="M3 12h18"/>',
+  room:'<rect x="3" y="4" width="18" height="16" rx="1"/><path d="M3 10h18M10 4v16"/>',
+  door:'<path d="M4 20V4h7"/><path d="M11 20a16 16 0 000-16"/><path d="M11 20v-4"/>',
+  window:'<rect x="3" y="6" width="18" height="12" rx="1"/><path d="M12 6v12M3 12h18"/>',
+  column:'<rect x="7" y="7" width="10" height="10" rx="1"/><path d="M4 4l3 3M20 4l-3 3M4 20l3-3M20 20l-3-3"/>',
+  sofa:'<path d="M4 11V8a2 2 0 012-2h12a2 2 0 012 2v3"/><rect x="3" y="11" width="18" height="8" rx="2"/><path d="M7 11v8M17 11v8"/>',
+  bed:'<path d="M3 18V8M3 12h18v6M21 18v-4"/><path d="M6 12V9a1 1 0 011-1h4a1 1 0 011 1v3"/>',
+  table:'<rect x="4" y="7" width="16" height="10" rx="1"/><path d="M4 12h16M9 17v3M15 17v3"/>',
+  dim:'<path d="M3 12h18M3 12l4-3M3 12l4 3M21 12l-4-3M21 12l-4 3"/><path d="M6 6v12M18 6v12"/>',
+  text:'<path d="M4 6h16M12 6v14M8 20h8"/>',
+  measure:'<rect x="2" y="8" width="20" height="8" rx="1"/><path d="M6 8v4M10 8v5M14 8v4M18 8v5"/>',
+  undo:'<path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 010 12h-3"/>',
+  redo:'<path d="M15 14l5-5-5-5"/><path d="M20 9H10a6 6 0 000 12h3"/>',
+  eye:'<path d="M2 12s4-6 10-6 10 6 10 6-4 6-10 6-10-6-10-6z"/><circle cx="12" cy="12" r="2.5"/>',
+  eyeoff:'<path d="M3 3l18 18M10.6 6.2A10 10 0 0112 6c6 0 10 6 10 6a17 17 0 01-3.1 3.6M6.2 7.8C3.6 9.5 2 12 2 12s4 6 10 6a10 10 0 003.9-.8"/>'
+};
+const icon = n => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">${ICONS[n]||''}</svg>`;
+
+const TOOLS = [
+  {id:'select', label:'选择', icon:'select', key:'V', g:0},
+  {id:'pan',    label:'平移', icon:'pan',    key:'H', g:0},
+  {id:'wall',   label:'墙体', icon:'wall',   key:'W', g:1},
+  {id:'room',   label:'房间', icon:'room',   key:'R', g:1},
+  {id:'door',   label:'门',   icon:'door',   key:'D', g:1},
+  {id:'window', label:'窗',   icon:'window', key:'N', g:1},
+  {id:'column', label:'柱',   icon:'column', key:'C', g:1},
+  {id:'sofa',   label:'沙发', icon:'sofa',   key:'',  g:2},
+  {id:'bed',    label:'床',   icon:'bed',    key:'',  g:2},
+  {id:'table',  label:'桌椅', icon:'table',  key:'',  g:2},
+  {id:'dim',    label:'尺寸标注', icon:'dim', key:'M', g:3},
+  {id:'text',   label:'文字', icon:'text',   key:'T', g:3},
+  {id:'measure',label:'测距', icon:'measure',key:'',  g:3}
+];
+const TOOL_LABEL = Object.fromEntries(TOOLS.map(t=>[t.id,t.label]));
+
+const LAYERS = [
+  {id:'walls',      name:'墙体',   color:'#dbe4ef', visible:true},
+  {id:'openings',   name:'门窗',   color:'#57c2ff', visible:true},
+  {id:'furniture',  name:'家具',   color:'#a78bfa', visible:true},
+  {id:'annotations',name:'标注',   color:'#ffc857', visible:true},
+  {id:'other',      name:'房间/其他', color:'#7ee0a1', visible:true}
+];
+const TYPE_LAYER = {wall:'walls', room:'other', door:'openings', window:'openings',
+  column:'walls', sofa:'furniture', bed:'furniture', table:'furniture', dim:'annotations', text:'annotations'};
+
+const state = {
+  objects:[], selection:new Set(), tool:'select', activeLayer:'walls', title:'住宅平面图',
+  grid:0.5, showGrid:true, snap:true, ortho:true
+};
+const view = {scale:58, ox:90, oy:80};
+
+let draft = null, drag = null, marquee = null, wasDragging = false;
+let spaceDown = false, altDown = false, mouseWorld = {x:0,y:0}, mouseScreen = {x:0,y:0};
+let history = [], hIndex = -1, historyAnchor = null;
+let uidCounter = 0;
+const uid = () => 'o' + (Date.now().toString(36)) + (++uidCounter).toString(36);
+
+/* ---------------- 数学工具 ---------------- */
+const clamp = (v,a,b) => Math.max(a,Math.min(b,v));
+const num = v => Math.round(v*1000)/1000;
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const S2W = p => ({x:(p.x-view.ox)/view.scale, y:(p.y-view.oy)/view.scale});
+const W2S = p => ({x:p.x*view.scale+view.ox, y:p.y*view.scale+view.oy});
+const LW = px => px/view.scale;
+function distSeg(p,a,b){
+  const dx=b.x-a.x, dy=b.y-a.y, l=dx*dx+dy*dy;
+  if(!l) return Math.hypot(p.x-a.x,p.y-a.y);
+  let t=((p.x-a.x)*dx+(p.y-a.y)*dy)/l; t=clamp(t,0,1);
+  return Math.hypot(p.x-(a.x+t*dx), p.y-(a.y+t*dy));
+}
+function projectSeg(p,a,b){
+  const dx=b.x-a.x, dy=b.y-a.y, l=dx*dx+dy*dy;
+  if(!l) return {x:a.x,y:a.y};
+  let t=clamp(((p.x-a.x)*dx+(p.y-a.y)*dy)/l,0,1);
+  return {x:a.x+t*dx,y:a.y+t*dy};
+}
+function deg2rad(d){ return d*Math.PI/180; }
+
+function rectOf(o){
+  if(o.type==='column'||o.type==='sofa'||o.type==='bed'||o.type==='table'||o.type==='room')
+    return {x:o.x,y:o.y,w:o.w,h:o.h};
+  return null;
+}
+function doorGeom(o){
+  const c=Math.cos(deg2rad(o.angle||0)), s=Math.sin(deg2rad(o.angle||0)), hw=(o.width||0.9)/2;
+  return {a:{x:o.x-c*hw,y:o.y-s*hw}, b:{x:o.x+c*hw,y:o.y+s*hw}, c,s};
+}
+function dimGeom(o){
+  const a={x:o.x1,y:o.y1}, b={x:o.x2,y:o.y2};
+  const len=Math.hypot(b.x-a.x,b.y-a.y)||1;
+  const nx=-(b.y-a.y)/len, ny=(b.x-a.x)/len, off=o.offset||0;
+  return {a,b,nx,ny,len,p1:{x:a.x+nx*off,y:a.y+ny*off}, p2:{x:b.x+nx*off,y:b.y+ny*off}};
+}
+function bbox(o){
+  switch(o.type){
+    case 'wall': {
+      const t=o.thickness/2;
+      return {x:Math.min(o.x1,o.x2)-t,y:Math.min(o.y1,o.y2)-t,
+              w:Math.abs(o.x2-o.x1)+2*t,h:Math.abs(o.y2-o.y1)+2*t};
+    }
+    case 'door': case 'window': {
+      const g=doorGeom(o), m=0.35;
+      return {x:Math.min(g.a.x,g.b.x)-m,y:Math.min(g.a.y,g.b.y)-m,
+              w:Math.abs(g.b.x-g.a.x)+2*m,h:Math.abs(g.b.y-g.a.y)+2*m};
+    }
+    case 'dim': {
+      const g=dimGeom(o), m=0.2;
+      return {x:Math.min(g.a.x,g.p1.x,g.p2.x)-m,y:Math.min(g.a.y,g.p1.y,g.p2.y)-m,
+              w:Math.abs(g.p2.x-g.a.x)+2*m,h:Math.abs(g.p2.y-g.a.y)+2*m};
+    }
+    case 'text': {
+      const h=o.size||0.3, w=Math.max(0.5,o.text.length*h*0.62);
+      return {x:o.x,y:o.y-h,w,h:h*1.5};
+    }
+    default: {
+      const r=rectOf(o);
+      if(o.angle && r){
+        const rad=deg2rad(o.angle), cx=o.x+r.w/2, cy=o.y+r.h/2;
+        const pts=[[o.x,o.y],[o.x+r.w,o.y],[o.x+r.w,o.y+r.h],[o.x,o.y+r.h]].map(p=>{
+          const dx=p.x-cx,dy=p.y-cy;
+          return {x:cx+dx*Math.cos(rad)-dy*Math.sin(rad), y:cy+dx*Math.sin(rad)+dy*Math.cos(rad)};
+        });
+        return {x:Math.min(...pts.map(p=>p.x)),y:Math.min(...pts.map(p=>p.y)),
+                w:Math.max(...pts.map(p=>p.x))-Math.min(...pts.map(p=>p.x)),
+                h:Math.max(...pts.map(p=>p.y))-Math.min(...pts.map(p=>p.y))};
+      }
+      return r || {x:o.x-0.2,y:o.y-0.2,w:0.4,h:0.4};
+    }
+  }
+}
+function bboxIntersect(a,b){ return !(a.x+a.w<b.x||b.x+b.w<a.x||a.y+a.h<b.y||b.y+b.h<a.y); }
+function contentBBox(){
+  const os=state.objects.filter(o=>layerVisible(o));
+  if(!os.length) return {x:0,y:0,w:10,h:8};
+  const bs=os.map(bbox);
+  const x=Math.min(...bs.map(b=>b.x)), y=Math.min(...bs.map(b=>b.y));
+  return {x,y,w:Math.max(1,Math.max(...bs.map(b=>b.x+b.w))-x),h:Math.max(1,Math.max(...bs.map(b=>b.y+b.h))-y)};
+}
+function layerVisible(o){ const l=LAYERS.find(l=>l.id===o.layer); return l?l.visible:true; }
+function findObj(id){ return state.objects.find(o=>o.id===id); }
+function layerColor(o){ const l=LAYERS.find(l=>l.id===o.layer); return (o.color)||(l?l.color:'#dbe4ef'); }
+
+/* ---------------- 对象创建 ---------------- */
+function makeObj(type, p, extra={}){
+  const defaults = {
+    wall:   {x1:p.x,y1:p.y,x2:p.x+1,y2:p.y,thickness:0.24},
+    room:   {x:p.x,y:p.y,w:3,h:3,name:'房间'},
+    door:   {x:p.x,y:p.y,width:0.9,angle:0,frame:0.24},
+    window: {x:p.x,y:p.y,width:1.5,angle:0,frame:0.24},
+    column: {x:p.x-0.2,y:p.y-0.2,w:0.4,h:0.4},
+    sofa:   {x:p.x-1.1,y:p.y-0.45,w:2.2,h:0.9,name:'沙发'},
+    bed:    {x:p.x-1,y:p.y-0.75,w:2,h:1.5,name:'床'},
+    table:  {x:p.x-0.7,y:p.y-0.4,w:1.4,h:0.8,name:'桌椅'},
+    dim:    {x1:p.x,y1:p.y,x2:p.x+2,y2:p.y,offset:0.5},
+    text:   {x:p.x,y:p.y,text:'文字',size:0.32}
+  };
+  return Object.assign({id:uid(),type,layer:TYPE_LAYER[type]||'other',locked:false}, defaults[type]||{}, extra);
+}
+function nearestWallAngle(p){
+  let best=null, bd=0.75;
+  for(const o of state.objects){
+    if(o.type!=='wall'||!layerVisible(o)) continue;
+    const a={x:o.x1,y:o.y1}, b={x:o.x2,y:o.y2};
+    const d=distSeg(p,a,b);
+    if(d<bd){ bd=d; best=Math.atan2(b.y-a.y,b.x-a.x)*180/Math.PI; }
+  }
+  return best===null?0:best;
+}
+function snapPoint(p){
+  if(!state.snap) return p;
+  const tol=11/view.scale;
+  for(const o of state.objects){
+    if(o.locked||!layerVisible(o)) continue;
+    let pts=[];
+    if(o.type==='wall') pts=[{x:o.x1,y:o.y1},{x:o.x2,y:o.y2}];
+    else if(o.type==='dim') pts=[{x:o.x1,y:o.y1},{x:o.x2,y:o.y2}];
+    else if(o.type==='door'||o.type==='window'){ const g=doorGeom(o); pts=[g.a,g.b,{x:o.x,y:o.y}]; }
+    else if(rectOf(o)) { const r=rectOf(o); pts=[{x:r.x,y:r.y},{x:r.x+r.w,y:r.y},{x:r.x,y:r.y+r.h},{x:r.x+r.w,y:r.y+r.h}]; }
+    for(const q of pts) if(Math.hypot(q.x-p.x,q.y-p.y)<tol) return {x:q.x,y:q.y};
+  }
+  const g=state.grid||0.5;
+  return {x:Math.round(p.x/g)*g, y:Math.round(p.y/g)*g};
+}
+
+/* ---------------- 历史 & 本地存储 ---------------- */
+function snapshot(){ return JSON.stringify({objects:state.objects,title:state.title,activeLayer:state.activeLayer}); }
+function pushHistory(){
+  const s=snapshot();
+  if(history[hIndex]===s) return;
+  history=history.slice(0,hIndex+1); history.push(s);
+  if(history.length>80) history.shift();
+  hIndex=history.length-1;
+  updateHistoryButtons();
+}
+function undo(){ if(hIndex<=0) return; restore(history[--hIndex]); updateHistoryButtons(); saveLocal(); refreshAll(); }
+function redo(){ if(hIndex>=history.length-1) return; restore(history[++hIndex]); updateHistoryButtons(); saveLocal(); refreshAll(); }
+function restore(s){
+  const d=JSON.parse(s);
+  state.objects=d.objects; state.title=d.title; state.activeLayer=d.activeLayer||'walls';
+  state.selection.clear(); draft=null;
+}
+function saveLocal(){
+  try{
+    localStorage.setItem(STORE_KEY, JSON.stringify({
+      objects:state.objects,title:state.title,activeLayer:state.activeLayer,
+      grid:state.grid,showGrid:state.showGrid,snap:state.snap,ortho:state.ortho
+    }));
+    const el=$('#saveState'); el.style.color='var(--ok)'; el.querySelector('i').style.background='var(--ok)';
+  }catch(e){}
+}
+function updateHistoryButtons(){ $('#undoBtn').disabled=hIndex<=0; $('#redoBtn').disabled=hIndex>=history.length-1; }
+function commit(){ pushHistory(); saveLocal(); refreshAll(); }
+
+/* ---------------- 示例图纸 ---------------- */
+function demoObjects(){
+  const os=[];
+  const add=(t,p,e)=>os.push(makeObj(t,p,e));
+  const walls=[
+    [0,0,9,0],[9,0,9,6],[9,6,0,6],[0,6,0,0],
+    [4.2,0,4.2,6],[0,2.8,4.2,2.8],[4.2,3.6,9,3.6],[6.8,3.6,6.8,6]
+  ];
+  walls.forEach(w=>add('wall',{x:w[0],y:w[1]},{x1:w[0],y1:w[1],x2:w[2],y2:w[3],thickness:0.24}));
+  [['主卧',0,0,4.2,2.8],['次卧',0,2.8,4.2,6],['客厅',4.2,0,9,3.6],
+   ['厨房',4.2,3.6,6.8,6],['卫生间',6.8,3.6,9,6]].forEach(r=>
+    add('room',{x:r[1],y:r[2]},{x:r[1],y:r[2],w:r[3]-r[1],h:r[4]-r[2],name:r[0]}));
+  [['门',7.8,6,0],['门',4.2,1.5,90],['门',4.2,4.4,90],['门',5.5,3.6,0],['门',6.8,4.6,90]]
+    .forEach(d=>add('door',{x:d[1],y:d[2]},{x:d[1],y:d[2],angle:d[3],width:0.9,frame:0.24}));
+  [['窗',2,0,0,1.6],['窗',6.6,0,0,1.8],['窗',9,2,90,1.4],['窗',2,6,0,1.2]]
+    .forEach(w=>add('window',{x:w[1],y:w[2]},{x:w[1],y:w[2],angle:w[3],width:w[4],frame:0.24}));
+  add('bed',{x:1.5,y:1.95},{x:0.5,y:1.2,w:2,h:1.5,name:'双人床'});
+  add('sofa',{x:6.6,y:2.65},{x:5.5,y:2.2,w:2.2,h:0.9,name:'沙发'});
+  add('table',{x:8.2,y:1.4},{x:7.6,y:1,w:1.2,h:0.8,name:'茶几'});
+  add('table',{x:5.5,y:4.9},{x:4.9,y:4.55,w:1.2,h:0.7,name:'餐桌'});
+  add('dim',{x:0,y:6},{x1:0,y1:6,x2:9,y2:6,offset:0.65});
+  add('dim',{x:0,y:0},{x1:0,y1:0,x2:0,y2:6,offset:0.65});
+  add('text',{x:0,y:-1.15},{x:0,y:-1.15,text:'住宅平面图 · 1:100',size:0.46});
+  return os;
+}
+function loadInitial(){
+  let data=null;
+  try{ data=JSON.parse(localStorage.getItem(STORE_KEY)||'null'); }catch(e){}
+  if(data && Array.isArray(data.objects)){
+    state.objects=data.objects; state.title=data.title||'未命名图纸';
+    state.activeLayer=data.activeLayer||'walls';
+    state.grid=data.grid||0.5; state.showGrid=data.showGrid!==false;
+    state.snap=data.snap!==false; state.ortho=data.ortho!==false;
+  }else{
+    state.objects=demoObjects(); saveLocal();
+  }
+  history=[]; hIndex=-1; pushHistory();
+}
+
+/* ---------------- 绘制 ---------------- */
+function gridStep(){
+  let s=state.grid||0.5;
+  while(s*view.scale<14) s*=2;
+  while(s*view.scale>90) s/=2;
+  return s;
+}
+function drawGrid(w,h){
+  if(!state.showGrid) return;
+  const step=gridStep(), major=step*5;
+  const x0=(-view.ox/view.scale), x1=(w-view.ox)/view.scale;
+  const y0=(-view.oy/view.scale), y1=(h-view.oy)/view.scale;
+  ctx.save(); ctx.lineWidth=1;
+  const drawLines=(sp,color,startX,endX,startY,endY)=>{
+    ctx.strokeStyle=color; ctx.beginPath();
+    for(let x=Math.floor(startX/sp)*sp;x<=endX+1e-6;x+=sp){
+      const sx=Math.round(x*view.scale+view.ox)+.5; ctx.moveTo(sx,0); ctx.lineTo(sx,h);
+    }
+    for(let y=Math.floor(startY/sp)*sp;y<=endY+1e-6;y+=sp){
+      const sy=Math.round(y*view.scale+view.oy)+.5; ctx.moveTo(0,sy); ctx.lineTo(w,sy);
+    }
+    ctx.stroke();
+  };
+  drawLines(step,getComputedStyle(document.documentElement).getPropertyValue('--grid').trim()||'#1e2a36',x0,x1,y0,y1);
+  drawLines(major,getComputedStyle(document.documentElement).getPropertyValue('--grid-major').trim()||'#2a3a4a',x0,x1,y0,y1);
+  ctx.strokeStyle='rgba(77,163,255,.28)'; ctx.beginPath();
+  const ax=Math.round(view.ox)+.5, ay=Math.round(view.oy)+.5;
+  ctx.moveTo(ax,0);ctx.lineTo(ax,h);ctx.moveTo(0,ay);ctx.lineTo(w,ay);ctx.stroke();
+  ctx.restore();
+}
+function drawWall(o){
+  const a={x:o.x1,y:o.y1}, b={x:o.x2,y:o.y2};
+  const len=Math.hypot(b.x-a.x,b.y-a.y)||1;
+  const nx=-(b.y-a.y)/len*o.thickness/2, ny=(b.x-a.x)/len*o.thickness/2;
+  ctx.beginPath();
+  ctx.moveTo(a.x+nx,a.y+ny); ctx.lineTo(b.x+nx,b.y+ny);
+  ctx.lineTo(b.x-nx,b.y-ny); ctx.lineTo(a.x-nx,a.y-ny); ctx.closePath();
+  ctx.fillStyle=o.color||WALL_FILL; ctx.fill();
+  ctx.lineWidth=LW(1); ctx.strokeStyle=WALL_STROKE; ctx.stroke();
+}
+function drawRoom(o){
+  ctx.save();
+  ctx.fillStyle='rgba(77,163,255,.045)'; ctx.fillRect(o.x,o.y,o.w,o.h);
+  ctx.strokeStyle='rgba(77,163,255,.35)'; ctx.lineWidth=LW(1);
+  ctx.setLineDash([LW(6),LW(5)]); ctx.strokeRect(o.x,o.y,o.w,o.h);
+  ctx.restore();
+}
+function drawColumn(o){
+  ctx.fillStyle=layerColor(o); ctx.fillRect(o.x,o.y,o.w,o.h);
+  ctx.lineWidth=LW(1.2); ctx.strokeStyle='#8595a8'; ctx.strokeRect(o.x,o.y,o.w,o.h);
+  ctx.beginPath(); ctx.moveTo(o.x,o.y);ctx.lineTo(o.x+o.w,o.y+o.h);
+  ctx.moveTo(o.x+o.w,o.y);ctx.lineTo(o.x,o.y+o.h); ctx.strokeStyle='rgba(13,19,26,.35)';ctx.stroke();
+}
+function drawFurniture(o){
+  const r=rectOf(o), rad=deg2rad(o.angle||0), cx=o.x+r.w/2, cy=o.y+r.h/2;
+  ctx.save(); ctx.translate(cx,cy); ctx.rotate(rad); ctx.translate(-cx,-cy);
+  ctx.fillStyle='rgba(167,139,250,.10)'; ctx.strokeStyle='rgba(167,139,250,.75)'; ctx.lineWidth=LW(1.2);
+  const rr=Math.min(0.08,o.w/6,o.h/6);
+  ctx.beginPath(); ctx.roundRect(o.x,o.y,o.w,o.h,rr); ctx.fill(); ctx.stroke();
+  if(o.type==='bed'){
+    ctx.beginPath(); ctx.moveTo(o.x,o.y+0.35);ctx.lineTo(o.x+o.w,o.y+0.35);
+    ctx.moveTo(o.x+o.w/2,o.y+0.35);ctx.lineTo(o.x+o.w/2,o.y+o.h);
+    ctx.strokeStyle='rgba(167,139,250,.35)'; ctx.lineWidth=LW(1); ctx.stroke();
+  }
+  if(o.type==='table'){
+    ctx.strokeStyle='rgba(167,139,250,.3)'; ctx.lineWidth=LW(1);
+    ctx.beginPath(); ctx.moveTo(o.x,o.y+o.h/2);ctx.lineTo(o.x+o.w,o.y+o.h/2);ctx.stroke();
+  }
+  ctx.restore();
+}
+function drawOpening(o){
+  const g=doorGeom(o), a=g.a, b=g.b;
+  const dx=b.x-a.x, dy=b.y-a.y, len=Math.hypot(dx,dy)||1;
+  const nx=-dy/len, ny=dx/len;
+  ctx.save();
+  ctx.strokeStyle=BG; ctx.lineWidth=(o.frame||0.24)+0.015; ctx.lineCap='butt';
+  ctx.beginPath(); ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();
+  const col=layerColor(o);
+  ctx.strokeStyle=col; ctx.lineWidth=LW(1.4);
+  ctx.beginPath();
+  ctx.moveTo(a.x+nx*(o.frame||0.24)/2,a.y+ny*(o.frame||0.24)/2);
+  ctx.lineTo(a.x-nx*(o.frame||0.24)/2,a.y-ny*(o.frame||0.24)/2);
+  ctx.moveTo(b.x+nx*(o.frame||0.24)/2,b.y+ny*(o.frame||0.24)/2);
+  ctx.lineTo(b.x-nx*(o.frame||0.24)/2,b.y-ny*(o.frame||0.24)/2);
+  ctx.stroke();
+  if(o.type==='window'){
+    const off=0.045;
+    ctx.beginPath();
+    ctx.moveTo(a.x+nx*off,a.y+ny*off);ctx.lineTo(b.x+nx*off,b.y+ny*off);
+    ctx.moveTo(a.x-nx*off,a.y-ny*off);ctx.lineTo(b.x-nx*off,b.y-ny*off);
+    ctx.strokeStyle=col;ctx.lineWidth=LW(1.6);ctx.stroke();
+  }else{
+    const ang=Math.atan2(dy,dx), leaf=(o.width||0.9);
+    const ex=a.x+Math.cos(ang-Math.PI/2)*leaf, ey=a.y+Math.sin(ang-Math.PI/2)*leaf;
+    ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(ex,ey);
+    ctx.strokeStyle=col;ctx.lineWidth=LW(1.6);ctx.stroke();
+    ctx.setLineDash([LW(4),LW(3)]);
+    ctx.beginPath();ctx.arc(a.x,a.y,leaf,ang,ang-Math.PI/2,true);
+    ctx.strokeStyle='rgba(87,194,255,.55)';ctx.lineWidth=LW(1);ctx.stroke();
+    ctx.setLineDash([]);
+  }
+  ctx.restore();
+}
+function drawDim(o){
+  const g=dimGeom(o), {a,b,p1,p2,nx,ny}=g;
+  ctx.save(); ctx.strokeStyle='#ffc857'; ctx.lineWidth=LW(1);
+  const s=Math.sign(o.offset||0)||1;
+  ctx.beginPath();
+  ctx.moveTo(a.x+nx*0.12*s,a.y+ny*0.12*s); ctx.lineTo(p1.x+nx*0.14*s,p1.y+ny*0.14*s);
+  ctx.moveTo(b.x+nx*0.12*s,b.y+ny*0.12*s); ctx.lineTo(p2.x+nx*0.14*s,p2.y+ny*0.14*s);
+  ctx.moveTo(p1.x,p1.y); ctx.lineTo(p2.x,p2.y);
+  ctx.stroke();
+  const ang=Math.atan2(p2.y-p1.y,p2.x-p1.x), al=LW(8);
+  const arrow=(p,dir)=>{
+    ctx.beginPath();
+    ctx.moveTo(p.x,p.y);
+    ctx.lineTo(p.x+Math.cos(ang+dir)*al+Math.cos(ang+Math.PI/2)*al*0.28,
+               p.y+Math.sin(ang+dir)*al+Math.sin(ang+Math.PI/2)*al*0.28);
+    ctx.lineTo(p.x+Math.cos(ang+dir)*al-Math.cos(ang+Math.PI/2)*al*0.28,
+               p.y+Math.sin(ang+dir)*al-Math.sin(ang+Math.PI/2)*al*0.28);
+    ctx.closePath();ctx.fillStyle='#ffc857';ctx.fill();
+  };
+  arrow(p1,Math.PI); arrow(p2,0);
+  ctx.restore();
+}
+function drawObject(o){
+  switch(o.type){
+    case 'wall': drawWall(o); break;
+    case 'room': drawRoom(o); break;
+    case 'column': drawColumn(o); break;
+    case 'sofa': case 'bed': case 'table': drawFurniture(o); break;
+    case 'door': case 'window': drawOpening(o); break;
+    case 'dim': drawDim(o); break;
+  }
+}
+function drawDraft(){
+  if(!draft) return;
+  ctx.save(); ctx.strokeStyle=ACCENT; ctx.lineWidth=LW(1.5); ctx.setLineDash([LW(7),LW(4)]);
+  if(draft.type==='wall'){
+    const a=draft.start,b=draft.cur;
+    const len=Math.hypot(b.x-a.x,b.y-a.y)||1;
+    const nx=-(b.y-a.y)/len*0.12, ny=(b.x-a.x)/len*0.12;
+    ctx.fillStyle='rgba(77,163,255,.12)';
+    ctx.beginPath();ctx.moveTo(a.x+nx,a.y+ny);ctx.lineTo(b.x+nx,b.y+ny);
+    ctx.lineTo(b.x-nx,b.y-ny);ctx.lineTo(a.x-nx,a.y-ny);ctx.closePath();ctx.fill();ctx.stroke();
+  }else if(draft.type==='room'){
+    ctx.strokeRect(Math.min(draft.start.x,draft.cur.x),Math.min(draft.start.y,draft.cur.y),
+      Math.abs(draft.cur.x-draft.start.x),Math.abs(draft.cur.y-draft.start.y));
+    ctx.fillStyle='rgba(77,163,255,.06)';ctx.fillRect(Math.min(draft.start.x,draft.cur.x),Math.min(draft.start.y,draft.cur.y),
+      Math.abs(draft.cur.x-draft.start.x),Math.abs(draft.cur.y-draft.start.y));
+  }else if(draft.type==='dim'){
+    ctx.beginPath();ctx.moveTo(draft.start.x,draft.start.y);ctx.lineTo(draft.cur.x,draft.cur.y);ctx.stroke();
+  }else if(draft.type==='measure'){
+    ctx.strokeStyle='#ffc857';ctx.beginPath();ctx.moveTo(draft.start.x,draft.start.y);ctx.lineTo(draft.cur.x,draft.cur.y);ctx.stroke();
+  }
+  ctx.setLineDash([]);
+  if(draft.type==='wall'||draft.type==='dim'||draft.type==='measure'){
+    ctx.fillStyle=ACCENT;
+    ctx.beginPath();ctx.arc(draft.start.x,draft.start.y,LW(4),0,Math.PI*2);ctx.fill();
+  }
+  ctx.restore();
+}
+function drawSelection(){
+  if(!state.selection.size) return;
+  ctx.save(); ctx.strokeStyle=ACCENT; ctx.lineWidth=LW(1.4); ctx.setLineDash([LW(5),LW(3)]);
+  for(const id of state.selection){
+    const o=findObj(id); if(!o||!layerVisible(o)) continue;
+    const b=bbox(o);
+    ctx.strokeRect(b.x-LW(4),b.y-LW(4),b.w+LW(8),b.h+LW(8));
+    if(o.type==='wall'||o.type==='dim'){
+      const pts=o.type==='wall'?[{x:o.x1,y:o.y1},{x:o.x2,y:o.y2}]:
+        [dimGeom(o).p1,dimGeom(o).p2];
+      ctx.setLineDash([]);
+      for(const p of pts){
+        ctx.fillStyle='#0d131a';ctx.fillRect(p.x-LW(4),p.y-LW(4),LW(8),LW(8));
+        ctx.strokeStyle=ACCENT;ctx.strokeRect(p.x-LW(4),p.y-LW(4),LW(8),LW(8));
+        ctx.setLineDash([LW(5),LW(3)]);
+      }
+    }
+  }
+  ctx.setLineDash([]);ctx.restore();
+}
+function pillText(txt,sx,sy,size,color,rotate=0,bg=true){
+  ctx.save();ctx.translate(sx,sy);if(rotate)ctx.rotate(rotate);
+  ctx.font=`600 ${size}px "Inter","PingFang SC","Microsoft YaHei",sans-serif`;
+  ctx.textAlign='center';ctx.textBaseline='middle';
+  const w=ctx.measureText(txt).width+12,h=size+8;
+  if(bg){ctx.fillStyle='rgba(11,18,25,.82)';ctx.beginPath();ctx.roundRect(-w/2,-h/2,w,h,4);ctx.fill();}
+  ctx.fillStyle=color;ctx.fillText(txt,0,0);ctx.restore();
+}
+function drawLabels(){
+  ctx.save();
+  const s=view.scale;
+  for(const o of state.objects){
+    if(!layerVisible(o)) continue;
+    if(o.type==='room'){
+      const c=W2S({x:o.x+o.w/2,y:o.y+o.h*0.30});
+      const sz=clamp(0.26*s,11,16);
+      ctx.font=`700 ${sz}px "PingFang SC","Microsoft YaHei",sans-serif`;
+      ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle='rgba(190,208,228,.88)';
+      ctx.fillText(o.name||'房间',c.x,c.y);
+      ctx.font=`500 ${sz-2}px "Inter",sans-serif`;ctx.fillStyle='rgba(132,150,172,.9)';
+      ctx.fillText((o.w*o.h).toFixed(2)+' m²',c.x,c.y+18);
+    }else if(o.type==='dim'){
+      const g=dimGeom(o), m=W2S({x:(g.p1.x+g.p2.x)/2,y:(g.p1.y+g.p2.y)/2});
+      let ang=Math.atan2(g.p2.y-g.p1.y,g.p2.x-g.p1.x);
+      if(ang>Math.PI/2||ang<-Math.PI/2) ang+=Math.PI;
+      pillText(g.len.toFixed(2)+' m',m.x,m.y,clamp(0.22*s,10,14),'#ffd77a',ang);
+    }else if(o.type==='text'){
+      const p=W2S({x:o.x,y:o.y}), sz=clamp((o.size||0.3)*s,10,72);
+      ctx.font=`700 ${sz}px "PingFang SC","Microsoft YaHei",sans-serif`;
+      ctx.textAlign='left';ctx.textBaseline='top';ctx.fillStyle='#dce6f2';
+      ctx.fillText(o.text,p.x,p.y);
+    }else if(o.type==='door'||o.type==='window'){
+      const p=W2S({x:o.x,y:o.y});
+      ctx.font='500 10px "PingFang SC",sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
+      ctx.fillStyle='rgba(87,194,255,.75)';ctx.fillText(o.type==='door'?'门':'窗',p.x,p.y);
+    }else if(o.type==='sofa'||o.type==='bed'||o.type==='table'){
+      const r=rectOf(o), c=W2S({x:o.x+r.w/2,y:o.y+r.h/2});
+      ctx.font='500 10px "PingFang SC",sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
+      ctx.fillStyle='rgba(167,139,250,.8)';ctx.fillText(o.name||'',c.x,c.y);
+    }
+  }
+  if(draft&&draft.type==='measure'){
+    const len=Math.hypot(draft.cur.x-draft.start.x,draft.cur.y-draft.start.y);
+    const m=W2S({x:(draft.start.x+draft.cur.x)/2,y:(draft.start.y+draft.cur.y)/2});
+    pillText(len.toFixed(3)+' m',m.x,m.y-14,13,'#ffd77a');
+  }
+  ctx.restore();
+}
+function render(w,h,dprOverride){
+  const dpr=dprOverride||Math.min(window.devicePixelRatio||1,2);
+  w=w||stage.clientWidth; h=h||stage.clientHeight;
+  if(!dprOverride){
+    const cw=Math.round(w*dpr),ch=Math.round(h*dpr);
+    if(canvas.width!==cw||canvas.height!==ch){canvas.width=cw;canvas.height=ch;}
+  }
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  ctx.fillStyle=BG;ctx.fillRect(0,0,w,h);
+  drawGrid(w,h);
+  ctx.save();
+  ctx.setTransform(dpr*view.scale,0,0,dpr*view.scale,dpr*view.ox,dpr*view.oy);
+  const list=state.objects.filter(o=>layerVisible(o)).sort((a,b)=>(ORDER[a.type]||9)-(ORDER[b.type]||9));
+  for(const o of list) drawObject(o);
+  drawDraft();drawSelection();
+  ctx.restore();
+  drawLabels();
+  if(marquee){
+    ctx.save();ctx.strokeStyle='rgba(77,163,255,.9)';ctx.fillStyle='rgba(77,163,255,.1)';ctx.lineWidth=1;
+    ctx.setLineDash([4,3]);
+    ctx.fillRect(marquee.x,marquee.y,marquee.w,marquee.h);
+    ctx.strokeRect(marquee.x+.5,marquee.y+.5,marquee.w,marquee.h);
+    ctx.restore();
+  }
+}
+let needsRender=true;
+function requestRender(){ needsRender=true; }
+function loop(){ if(needsRender){needsRender=false;render(stage.clientWidth,stage.clientHeight);} requestAnimationFrame(loop); }
+requestAnimationFrame(loop);
+
+/* ---------------- 命中测试 ---------------- */
+function hitObject(o,p,tol){
+  if(o.locked) return false;
+  switch(o.type){
+    case 'wall': return distSeg(p,{x:o.x1,y:o.y1},{x:o.x2,y:o.y2})<=o.thickness/2+tol;
+    case 'door': case 'window': {
+      const g=doorGeom(o);
+      return distSeg(p,g.a,g.b)<=Math.max(o.width/2,0.35)+tol;
+    }
+    case 'dim': { const g=dimGeom(o); return distSeg(p,g.p1,g.p2)<=tol+0.04; }
+    case 'text': {
+      const b=bbox(o); return p.x>=b.x-tol&&p.x<=b.x+b.w+tol&&p.y>=b.y-tol&&p.y<=b.y+b.h+tol;
+    }
+    default: {
+      const b=bbox(o);
+      if(o.angle){
+        const rad=deg2rad(-o.angle), cx=b.x+b.w/2, cy=b.y+b.h/2, dx=p.x-cx,dy=p.y-cy;
+        const lx=cx+dx*Math.cos(rad)-dy*Math.sin(rad), ly=cy+dx*Math.sin(rad)+dy*Math.cos(rad);
+        return lx>=b.x-tol&&lx<=b.x+b.w+tol&&ly>=b.y-tol&&ly<=b.y+b.h+tol;
+      }
+      return p.x>=b.x-tol&&p.x<=b.x+b.w+tol&&p.y>=b.y-tol&&p.y<=b.y+b.h+tol;
+    }
+  }
+}
+function hitTest(p){
+  const tol=11/view.scale;
+  const list=[...state.objects].filter(o=>layerVisible(o)&&!o.locked)
+    .sort((a,b)=>(ORDER[b.type]||0)-(ORDER[a.type]||0));
+  for(const o of list) if(hitObject(o,p,tol)) return o;
+  return null;
+}
+
+/* ---------------- 交互 ---------------- */
+function getPos(e){ const r=canvas.getBoundingClientRect(); return {x:e.clientX-r.left,y:e.clientY-r.top}; }
+function setTool(t){
+  state.tool=t; draft=null; document.querySelectorAll('.tool').forEach(el=>el.classList.toggle('active',el.dataset.tool===t));
+  $('#stTool').textContent=TOOL_LABEL[t];
+  const hints={
+    select:'<b>选择</b>：单击选中，Shift 多选，拖动移动，框选批量选择',
+    pan:'<b>平移</b>：按住鼠标拖动画布；滚轮缩放',
+    wall:'<b>墙体</b>：单击起点，再单击终点连续绘制；右键 / Esc 结束',
+    room:'<b>房间</b>：单击两个对角点生成房间并自动计算面积',
+    door:'<b>门</b>：单击放置，靠近墙体时自动匹配墙体方向',
+    window:'<b>窗</b>：单击放置，靠近墙体时自动匹配墙体方向',
+    column:'<b>柱</b>：单击放置方形柱',
+    dim:'<b>标注</b>：单击两个端点生成尺寸标注',
+    text:'<b>文字</b>：单击后在输入框填写文字',
+    measure:'<b>测距</b>：单击两点测量距离，不产生对象'
+  };
+  $('#stageHint').innerHTML=hints[t]||'';
+  requestRender();
+}
+canvas.addEventListener('pointerdown', e=>{
+  wasDragging=false;
+  if(e.button===2) return;
+  const sp=getPos(e), wp=S2W(sp);
+  if(e.button===1||state.tool==='pan'||spaceDown){
+    drag={mode:'pan',sx:sp.x,sy:sp.y,ox:view.ox,oy:view.oy};
+    canvas.setPointerCapture(e.pointerId); canvas.style.cursor='grabbing'; return;
+  }
+  if(state.tool==='select'){
+    const hit=hitTest(wp);
+    if(hit){
+      if(e.shiftKey){
+        if(state.selection.has(hit.id)) state.selection.delete(hit.id); else state.selection.add(hit.id);
+      }else if(!state.selection.has(hit.id)) state.selection=new Set([hit.id]);
+      const orig=[...state.selection].map(id=>({id,o:findObj(id),orig:JSON.parse(JSON.stringify(findObj(id)))}))
+        .filter(x=>x.o&&!x.o.locked);
+      pushHistory();
+      drag={mode:'move',start:snapPoint(wp),orig};
+      canvas.setPointerCapture(e.pointerId);
+    }else{
+      if(!e.shiftKey) state.selection.clear();
+      drag={mode:'marquee',start:sp,additive:e.shiftKey};
+      marquee={x:sp.x,y:sp.y,w:0,h:0};
+      canvas.setPointerCapture(e.pointerId);
+    }
+    refreshInspector(); requestRender();
+  }
+});
+canvas.addEventListener('pointermove', e=>{
+  const sp=getPos(e); mouseScreen=sp; mouseWorld=S2W(sp);
+  $('#stCoord').textContent=mouseWorld.x.toFixed(2)+', '+mouseWorld.y.toFixed(2)+' m';
+  if(drag){
+    if(drag.mode==='pan'){
+      view.ox=drag.ox+(sp.x-drag.sx); view.oy=drag.oy+(sp.y-drag.sy);
+      wasDragging=true;
+    }else if(drag.mode==='move'){
+      const now=snapPoint(mouseWorld);
+      const dx=now.x-drag.start.x, dy=now.y-drag.start.y;
+      if(Math.abs(dx)>1e-6||Math.abs(dy)>1e-6) wasDragging=true;
+      for(const it of drag.orig){
+        for(const k of ['x','x1','x2']) if(k in it.orig) it.o[k]=it.orig[k]+dx;
+        for(const k of ['y','y1','y2']) if(k in it.orig) it.o[k]=it.orig[k]+dy;
+      }
+    }else if(drag.mode==='marquee'){
+      marquee={x:Math.min(sp.x,drag.start.x),y:Math.min(sp.y,drag.start.y),
+               w:Math.abs(sp.x-drag.start.x),h:Math.abs(sp.y-drag.start.y)};
+      wasDragging=true;
+    }
+    requestRender(); return;
+  }
+  if(draft){
+    let p=snapPoint(mouseWorld);
+    if(draft.type==='wall'&&state.ortho&&!altDown){
+      const dx=p.x-draft.start.x, dy=p.y-draft.start.y, len=Math.hypot(dx,dy);
+      const a=Math.round(Math.atan2(dy,dx)/(Math.PI/4))*(Math.PI/4);
+      p=snapPoint({x:draft.start.x+Math.cos(a)*len,y:draft.start.y+Math.sin(a)*len});
+    }
+    draft.cur=p; requestRender();
+  }
+});
+canvas.addEventListener('pointerup', e=>{
+  if(drag&&drag.mode==='marquee'&&marquee&&marquee.w>3&&marquee.h>3){
+    const a=S2W({x:marquee.x,y:marquee.y}), b=S2W({x:marquee.x+marquee.w,y:marquee.y+marquee.h});
+    const box={x:a.x,y:a.y,w:b.x-a.x,h:b.y-a.y};
+    for(const o of state.objects){ if(layerVisible(o)&&bboxIntersect(bbox(o),box)) state.selection.add(o.id); }
+    refreshInspector();
+  }
+  if(drag&&drag.mode==='move'&&wasDragging){ saveLocal(); refreshInspector(); }
+  if(drag&&drag.mode==='pan'){ canvas.style.cursor=''; }
+  drag=null;marquee=null;requestRender();
+});
+canvas.addEventListener('click', e=>{
+  if(wasDragging){wasDragging=false;return;}
+  if(state.tool==='select'||state.tool==='pan') return;
+  const p=snapPoint(S2W(getPos(e)));
+  handleToolClick(p,getPos(e));
+});
+canvas.addEventListener('dblclick', ()=>{ if(draft&&draft.type==='wall'){draft=null;requestRender();} });
+canvas.addEventListener('contextmenu', e=>{
+  e.preventDefault();
+  if(draft){draft=null;requestRender();}
+  else if(state.selection.size){state.selection.clear();refreshInspector();requestRender();}
+});
+canvas.addEventListener('wheel', e=>{
+  e.preventDefault();
+  const sp=getPos(e), wp=S2W(sp);
+  const factor=Math.exp(-e.deltaY*0.0016);
+  view.scale=clamp(view.scale*factor,10,320);
+  view.ox=sp.x-wp.x*view.scale; view.oy=sp.y-wp.y*view.scale;
+  $('#zval').textContent=Math.round(view.scale/0.58)+'%';
+  requestRender();
+},{passive:false});
+
+function showTextInput(sp,cb){
+  const old=$('#textPop'); if(old) old.remove();
+  const div=document.createElement('div');div.id='textPop';div.className='text-pop';
+  div.style.left=Math.min(sp.x+8,stage.clientWidth-230)+'px';
+  div.style.top=Math.min(sp.y+8,stage.clientHeight-50)+'px';
+  div.innerHTML='<input type="text" placeholder="输入文字后回车"><button>确定</button>';
+  stage.appendChild(div);
+  const input=div.querySelector('input');input.focus();
+  const done=()=>{ const v=input.value.trim();div.remove();if(v)cb(v); };
+  input.onkeydown=ev=>{ev.stopPropagation();if(ev.key==='Enter')done();if(ev.key==='Escape')div.remove();};
+  div.querySelector('button').onclick=done;
+}
+function handleToolClick(p,sp){
+  const t=state.tool;
+  if(t==='wall'){
+    if(!draft||draft.type!=='wall'){draft={type:'wall',start:p,cur:p};}
+    else if(Math.hypot(p.x-draft.start.x,p.y-draft.start.y)>0.04){
+      state.objects.push(makeObj('wall',p,{x1:draft.start.x,y1:draft.start.y,x2:p.x,y2:p.y,layer:state.activeLayer}));
+      commit(); draft={type:'wall',start:p,cur:p};
+    }
+  }else if(t==='room'||t==='dim'||t==='measure'){
+    if(!draft){draft={type:t,start:p,cur:p};}
+    else{
+      const dx=p.x-draft.start.x,dy=p.y-draft.start.y;
+      if(t==='room'&&Math.abs(dx)>0.05&&Math.abs(dy)>0.05){
+        state.objects.push(makeObj('room',p,{x:Math.min(dx,0)+draft.start.x,y:Math.min(dy,0)+draft.start.y,
+          w:Math.abs(dx),h:Math.abs(dy),layer:state.activeLayer}));
+        commit();
+      }else if(t==='dim'&&Math.hypot(dx,dy)>0.05){
+        state.objects.push(makeObj('dim',p,{x1:draft.start.x,y1:draft.start.y,x2:p.x,y2:p.y,layer:state.activeLayer}));
+        commit();
+      }else if(t==='measure'){
+        toast('距离：'+Math.hypot(dx,dy).toFixed(3)+' m');
+      }
+      draft=null;requestRender();
+    }
+  }else if(t==='text'){
+    showTextInput(sp, txt=>{
+      state.objects.push(makeObj('text',p,{text:txt,layer:state.activeLayer}));commit();
+    });
+  }else if(t==='door'||t==='window'){
+    state.objects.push(makeObj(t,p,{angle:nearestWallAngle(p),layer:state.activeLayer}));commit();
+  }else if(t==='column'||t==='sofa'||t==='bed'||t==='table'){
+    state.objects.push(makeObj(t,p,{layer:state.activeLayer}));commit();
+  }
+}
+
+/* ---------------- 视图 ---------------- */
+function fitView(){
+  const b=contentBBox(), pad=60;
+  const w=stage.clientWidth,h=stage.clientHeight;
+  view.scale=clamp(Math.min((w-pad*2)/b.w,(h-pad*2)/b.h),10,320);
+  view.ox=w/2-(b.x+b.w/2)*view.scale;
+  view.oy=h/2-(b.y+b.h/2)*view.scale;
+  $('#zval').textContent=Math.round(view.scale/0.58)+'%';
+  requestRender();
+}
+function zoomBy(f){
+  const w=stage.clientWidth,h=stage.clientHeight,wp=S2W({x:w/2,y:h/2});
+  view.scale=clamp(view.scale*f,10,320);
+  view.ox=w/2-wp.x*view.scale;view.oy=h/2-wp.y*view.scale;
+  $('#zval').textContent=Math.round(view.scale/0.58)+'%';requestRender();
+}
+function resize(){ requestRender(); }
+new ResizeObserver(resize).observe(stage);
+
+/* ---------------- 界面生成 ---------------- */
+let lastGroup=null;
+$('#toolbar').innerHTML=TOOLS.map(t=>{
+  const sep=t.g!==lastGroup?(lastGroup===null?'':'<div class="tool-sep"></div>'):'';
+  lastGroup=t.g;
+  return sep+`<button class="tool" data-tool="${t.id}" title="${t.label}">${icon(t.icon)}<span class="tip">${t.label}${t.key?'<b>'+t.key+'</b>':''}</span></button>`;
+}).join('');
+$('#toolbar').addEventListener('click',e=>{
+  const b=e.target.closest('.tool');if(b) setTool(b.dataset.tool);
+});
+
+const MENUS=[
+  {name:'文件',items:[
+    ['新建图纸','new','Ctrl+N'],['打开 JSON...','open','Ctrl+O'],['保存 JSON','save','Ctrl+S'],null,
+    ['导出 PNG 图片','png',''],['导出 SVG 矢量图','svg','']
+  ]},
+  {name:'编辑',items:[
+    ['撤销','undo','Ctrl+Z'],['重做','redo','Ctrl+Y'],null,
+    ['复制选中','duplicate','Ctrl+D'],['删除选中','delete','Del'],['全选','selectall','Ctrl+A']
+  ]},
+  {name:'视图',items:[
+    ['放大','zoomin','+'],['缩小','zoomout','-'],['适应窗口','fit','0'],null,
+    ['显示/隐藏网格','grid','G'],['吸附网格','snap','S'],['正交约束','ortho','O']
+  ]},
+  {name:'帮助',items:[['快捷键说明','help','?']]}
+];
+$('#menus').innerHTML=MENUS.map((m,i)=>`<div class="menu-wrap"><button class="menu-btn" data-menu="${i}">${m.name}</button>
+  <div class="dropdown">${m.items.map(it=>it?`<button data-act="${it[1]}"><span>${it[0]}</span><kbd>${it[2]}</kbd></button>`:'<hr>').join('')}</div></div>`).join('');
+function closeMenus(){document.querySelectorAll('.dropdown').forEach(d=>d.classList.remove('show'));document.querySelectorAll('.menu-btn').forEach(b=>b.classList.remove('open'));}
+$('#menus').addEventListener('click',e=>{
+  const mb=e.target.closest('.menu-btn');
+  if(mb){
+    const dd=mb.nextElementSibling, open=dd.classList.contains('show');
+    closeMenus(); if(!open){dd.classList.add('show');mb.classList.add('open');}
+    return;
+  }
+  const it=e.target.closest('[data-act]');
+  if(it){closeMenus();doAction(it.dataset.act);}
+});
+document.addEventListener('click',e=>{if(!e.target.closest('.menu-wrap'))closeMenus();});
+
+function doAction(a){
+  switch(a){
+    case 'new':
+      if(!confirm('新建图纸将清空当前内容（可先导出 JSON 备份），继续？')) return;
+      state.objects=[];state.title='未命名图纸';state.selection.clear();draft=null;commit();fitView();break;
+    case 'open': $('#fileInput').click();break;
+    case 'save': exportJSON();break;
+    case 'png': exportPNG();break;
+    case 'svg': exportSVG();break;
+    case 'undo': undo();break;
+    case 'redo': redo();break;
+    case 'duplicate': duplicate();break;
+    case 'delete': deleteSelection();break;
+    case 'selectall': state.selection=new Set(state.objects.filter(layerVisible).map(o=>o.id));refreshInspector();requestRender();break;
+    case 'zoomin': zoomBy(1.2);break;
+    case 'zoomout': zoomBy(1/1.2);break;
+    case 'fit': fitView();break;
+    case 'grid': state.showGrid=!state.showGrid;refreshAll();saveLocal();break;
+    case 'snap': state.snap=!state.snap;refreshAll();saveLocal();break;
+    case 'ortho': state.ortho=!state.ortho;refreshAll();saveLocal();break;
+    case 'help': $('#helpMask').classList.add('show');break;
+  }
+}
+$('#helpClose').onclick=()=>$('#helpMask').classList.remove('show');
+$('#helpMask').addEventListener('click',e=>{if(e.target.id==='helpMask')e.currentTarget.classList.remove('show');});
+$('#undoBtn').onclick=()=>doAction('undo');
+$('#redoBtn').onclick=()=>doAction('redo');
+$('#exportBtn').onclick=()=>doAction('png');
+$('#zoomIn').onclick=()=>zoomBy(1.2);
+$('#zoomOut').onclick=()=>zoomBy(1/1.2);
+$('#zoomFit').onclick=fitView;
+
+function deleteSelection(){
+  if(!state.selection.size) return;
+  pushHistory();
+  state.objects=state.objects.filter(o=>!state.selection.has(o.id));
+  state.selection.clear();commit();toast('已删除选中对象');
+}
+function duplicate(){
+  if(!state.selection.size)return;
+  pushHistory();
+  const copies=state.objects.filter(o=>state.selection.has(o.id)).map(o=>{
+    const c=JSON.parse(JSON.stringify(o));c.id=uid();
+    for(const k of ['x','x1','x2'])if(k in c)c[k]+=0.5;
+    for(const k of ['y','y1','y2'])if(k in c)c[k]+=0.5;
+    return c;
+  });
+  state.objects.push(...copies);state.selection=new Set(copies.map(o=>o.id));commit();
+}
+
+/* ---------------- 属性面板 ---------------- */
+const NUM='number', TXT='text';
+function fld(label,prop,val,type=NUM,extra=''){
+  return `<div class="field"><label>${label}</label><input type="${type}" data-prop="${prop}" value="${esc(val)}" ${extra}></div>`;
+}
+function selFld(label,prop,val,opts){
+  return `<div class="field"><label>${label}</label><select data-prop="${prop}">${opts.map(o=>
+    `<option value="${o[0]}" ${String(val)===String(o[0])?'selected':''}>${o[1]}</option>`).join('')}</select></div>`;
+}
+function refreshInspector(){
+  const ids=[...state.selection], n=ids.length;
+  let html='';
+  if(n===1){
+    const o=findObj(ids[0]);
+    if(!o){state.selection.clear();return refreshInspector();}
+    const t=o.type, nm=TOOL_LABEL[t]||'对象';
+    html+=`<div class="obj-head"><div class="obj-icon">${icon(ICONS[t]?'select':(t==='dim'?'dim':'select'))}</div>
+      <div><strong>${esc(nm)}</strong><small>ID ${esc(o.id.slice(-6))} · 精确编辑</small></div></div>`;
+    html+=`<div class="section"><div class="section-title"><h3>几何尺寸</h3><span>单位 m</span></div>`;
+    if(t==='wall'){
+      html+=`<div class="field"><label>端点</label><div class="row">
+        <input type="number" step="0.05" data-prop="x1" value="${num(o.x1)}"><input type="number" step="0.05" data-prop="y1" value="${num(o.y1)}">
+        <input type="number" step="0.05" data-prop="x2" value="${num(o.x2)}"><input type="number" step="0.05" data-prop="y2" value="${num(o.y2)}"></div></div>`;
+      html+=fld('墙厚','thickness',o.thickness)+fld('长度','_len',num(Math.hypot(o.x2-o.x1,o.y2-o.y1)),NUM,'readonly');
+    }else if(t==='dim'){
+      html+=`<div class="field"><label>端点</label><div class="row">
+        <input type="number" step="0.05" data-prop="x1" value="${num(o.x1)}"><input type="number" step="0.05" data-prop="y1" value="${num(o.y1)}">
+        <input type="number" step="0.05" data-prop="x2" value="${num(o.x2)}"><input type="number" step="0.05" data-prop="y2" value="${num(o.y2)}"></div></div>`;
+      html+=fld('标注偏移','offset',o.offset)+fld('测量长度','_len',num(dimGeom(o).len),NUM,'readonly');
+    }else if(t==='door'||t==='window'){
+      html+=`<div class="field"><label>中心位置</label><div class="row">
+        <input type="number" step="0.05" data-prop="x" value="${num(o.x)}"><input type="number" step="0.05" data-prop="y" value="${num(o.y)}"></div></div>`;
+      html+=fld('洞口宽度','width',o.width)+fld('角度（度）','angle',o.angle)+fld('墙厚','frame',o.frame);
+    }else if(t==='room'||t==='sofa'||t==='bed'||t==='table'||t==='column'){
+      html+=`<div class="field"><label>左上角坐标</label><div class="row">
+        <input type="number" step="0.05" data-prop="x" value="${num(o.x)}"><input type="number" step="0.05" data-prop="y" value="${num(o.y)}"></div></div>`;
+      html+=`<div class="field"><label>宽 × 高</label><div class="row">
+        <input type="number" step="0.05" data-prop="w" value="${num(o.w)}"><input type="number" step="0.05" data-prop="h" value="${num(o.h)}"></div></div>`;
+      if(t!=='column')html+=fld('名称','name',o.name||'',TXT);
+      if(t==='room')html+=fld('面积','_area',(o.w*o.h).toFixed(2)+' m²',TXT,'readonly');
+      if(o.angle!==undefined)html+=fld('旋转角度','angle',o.angle||0);
+    }else if(t==='text'){
+      html+=`<div class="field"><label>位置</label><div class="row">
+        <input type="number" step="0.05" data-prop="x" value="${num(o.x)}"><input type="number" step="0.05" data-prop="y" value="${num(o.y)}"></div></div>`;
+      html+=fld('文字内容','text',o.text,TXT)+fld('字高','size',o.size);
+    }
+    html+=`</div>`;
+    html+=`<div class="section"><div class="section-title"><h3>外观与图层</h3></div>`;
+    html+=selFld('图层','layer',o.layer,LAYERS.map(l=>[l.id,l.name]));
+    html+=`<div class="field"><label>颜色（留空使用图层色）</label><input type="color" data-prop="color" value="${o.color||'#dbe4ef'}"></div>`;
+    html+=`<label class="check"><input type="checkbox" data-prop="locked" ${o.locked?'checked':''}> 锁定该对象</label>`;
+    html+=`</div><div class="btn-row"><button class="mini-btn" data-cmd="duplicate">复制</button>
+      <button class="mini-btn danger" data-cmd="delete">删除</button></div>`;
+  }else if(n>1){
+    html+=`<div class="obj-head"><div class="obj-icon">${icon('select')}</div><div>
+      <strong>已选择 ${n} 个对象</strong><small>批量编辑</small></div></div>`;
+    html+=`<div class="section"><div class="section-title"><h3>批量操作</h3></div>`;
+    html+=selFld('统一移动到图层','batchLayer','',[['','— 不更改 —'],...LAYERS.map(l=>[l.id,l.name])]);
+    html+=`<label class="check"><input type="checkbox" data-prop="batchLock"> 批量锁定</label>`;
+    html+=`<div class="btn-row"><button class="mini-btn" data-cmd="duplicate">复制全部</button>
+      <button class="mini-btn danger" data-cmd="delete">删除全部</button></div></div>`;
+  }else{
+    const counts={};
+    state.objects.forEach(o=>counts[o.type]=(counts[o.type]||0)+1);
+    html+=`<div class="section"><div class="section-title"><h3>图纸信息</h3></div>
+      <div class="field"><label>标题</label><input type="text" data-prop="title" value="${esc(state.title)}"></div>
+      <div class="empty-note">在画布上单击选择对象。<br>使用左侧工具绘制墙体、房间、门窗、家具与标注。</div></div>`;
+    html+=`<div class="section"><div class="section-title"><h3>绘图设置</h3></div>
+      ${selFld('网格间距','grid',state.grid,[[0.25,'0.25 m'],[0.5,'0.5 m'],[1,'1 m']])}
+      <label class="check"><input type="checkbox" data-prop="showGrid" ${state.showGrid?'checked':''}> 显示网格</label>
+      <label class="check"><input type="checkbox" data-prop="snap" ${state.snap?'checked':''}> 吸附到网格 / 端点</label>
+      <label class="check"><input type="checkbox" data-prop="ortho" ${state.ortho?'checked':''}> 正交约束（墙 45°）</label></div>`;
+    html+=`<div class="section"><div class="section-title"><h3>图纸统计</h3></div>
+      <div class="stat-grid">
+        <div class="stat"><b>${state.objects.length}</b><span>对象总数</span></div>
+        <div class="stat"><b>${counts.wall||0}</b><span>墙体</span></div>
+        <div class="stat"><b>${(counts.door||0)+(counts.window||0)}</b><span>门窗</span></div>
+        <div class="stat"><b>${counts.room||0}</b><span>房间</span></div>
+      </div></div>`;
+  }
+  html+=`<div class="section"><div class="section-title"><h3>图层</h3><span>点击名称切换当前层</span></div>`;
+  html+=LAYERS.map(l=>{
+    const cnt=state.objects.filter(o=>o.layer===l.id).length;
+    return `<div class="layer-item ${state.activeLayer===l.id?'active':''} ${l.visible?'':'off'}" data-layer="${l.id}">
+      <span class="dot" style="background:${l.color}"></span><span class="nm">${l.name}</span>
+      <span class="ct">${cnt}</span><button class="eye" data-eye="${l.id}" title="显示/隐藏">${icon(l.visible?'eye':'eyeoff')}</button></div>`;
+  }).join('')+`</div>`;
+  inspScroll.innerHTML=html;
+  $('#stSel').innerHTML=n?`已选择 <b>${n}</b> 个对象`:'未选择对象';
+  $('#stGrid').textContent=state.grid+' m';
+  $('#stSnap').textContent=state.snap?'开':'关';
+  $('#stOrtho').textContent=state.ortho?'开':'关';
+}
+function anchorHistory(el){ if(el.dataset.prop&&historyAnchor!==el){pushHistory();historyAnchor=el;} }
+inspScroll.addEventListener('focusin',e=>anchorHistory(e.target));
+inspScroll.addEventListener('pointerdown',e=>{if(e.target.dataset.prop)anchorHistory(e.target);});
+inspScroll.addEventListener('change',e=>{
+  const el=e.target, prop=el.dataset.prop;
+  if(el.dataset.cmd){ doAction(el.dataset.cmd); return; }
+  if(el.dataset.eye){
+    const l=LAYERS.find(l=>l.id===el.dataset.eye); if(l)l.visible=!l.visible;
+    refreshInspector();requestRender();saveLocal();return;
+  }
+  if(el.dataset.layer){ state.activeLayer=el.dataset.layer;refreshInspector();saveLocal();return; }
+  if(!prop)return;
+  if(prop.startsWith('_')){historyAnchor=null;refreshInspector();return;}
+  if(prop==='batchLayer'){
+    if(el.value) state.objects.filter(o=>state.selection.has(o.id)).forEach(o=>o.layer=el.value);
+  }else if(prop==='batchLock'){
+    state.objects.filter(o=>state.selection.has(o.id)).forEach(o=>o.locked=el.checked);
+  }else if(prop==='title'){ state.title=el.value; }
+  else if(prop==='grid'){ state.grid=parseFloat(el.value); }
+  else if(prop==='showGrid'){state.showGrid=el.checked;}
+  else if(prop==='snap'){state.snap=el.checked;}
+  else if(prop==='ortho'){state.ortho=el.checked;}
+  else if(state.selection.size===1){
+    const o=findObj([...state.selection][0]); if(!o)return;
+    o[prop]=el.type==='checkbox'?el.checked:(el.type==='number'||prop==='offset'||prop==='angle'||prop==='size'||prop==='thickness'||prop==='frame'||prop==='width'||prop==='w'||prop==='h'||prop==='x'||prop==='y'||prop==='x1'||prop==='y1'||prop==='x2'||prop==='y2'?parseFloat(el.value):el.value);
+  }
+  historyAnchor=null;commit();
+});
+function refreshAll(){ refreshInspector();requestRender();updateHistoryButtons(); }
+
+/* ---------------- 导入导出 ---------------- */
+function download(blob,name){
+  const u=URL.createObjectURL(blob),a=document.createElement('a');
+  a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);
+}
+function exportJSON(){
+  const data={app:'PlanForge',version:1,title:state.title,grid:state.grid,
+    settings:{showGrid:state.showGrid,snap:state.snap,ortho:state.ortho},
+    layers:LAYERS,objects:state.objects};
+  download(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),(state.title||'图纸')+'.json');
+  toast('已导出 JSON 文件');
+}
+$('#fileInput').addEventListener('change',e=>{
+  const f=e.target.files[0];if(!f)return;
+  const r=new FileReader();
+  r.onload=()=>{
+    try{
+      const d=JSON.parse(r.result);
+      if(!Array.isArray(d.objects))throw new Error('bad');
+      pushHistory();
+      state.objects=d.objects;state.title=d.title||'导入图纸';
+      state.grid=d.grid||0.5;
+      if(d.settings){state.showGrid=d.settings.showGrid!==false;state.snap=d.settings.snap!==false;state.ortho=d.settings.ortho!==false;}
+      if(Array.isArray(d.layers))d.layers.forEach(l=>{const old=LAYERS.find(x=>x.id===l.id);if(old){old.name=l.name;old.color=l.color;old.visible=l.visible!==false;}});
+      state.selection.clear();draft=null;commit();fitView();toast('已导入 '+state.objects.length+' 个对象');
+    }catch(err){toast('导入失败：文件格式不正确');}
+    e.target.value='';
+  };
+  r.readAsText(f);
+});
+function exportPNG(){
+  const b=contentBBox(), pad=0.7, ppm=110;
+  const w=Math.ceil((b.w+pad*2)*ppm), h=Math.ceil((b.h+pad*2)*ppm);
+  const off=document.createElement('canvas');off.width=w;off.height=h;
+  const oldCtx=ctx;ctx=off.getContext('2d');
+  const oldView={...view};
+  view.scale=ppm;view.ox=pad*ppm-b.x*ppm;view.oy=pad*ppm-b.y*ppm;
+  render(w,h,1);
+  ctx=oldCtx;Object.assign(view,oldView);requestRender();
+  off.toBlob(blob=>{download(blob,(state.title||'图纸')+'.png');toast('已导出 PNG 图片');},'image/png');
+}
+function exportSVG(){
+  const b=contentBBox(),pad=0.7, n=v=>num(v), x=s=>esc(s);
+  let s=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${n(b.x-pad)} ${n(b.y-pad)} ${n(b.w+pad*2)} ${n(b.h+pad*2)}" width="${Math.round((b.w+pad*2)*100)}" height="${Math.round((b.h+pad*2)*100)}">`;
+  s+=`<rect x="${n(b.x-pad)}" y="${n(b.y-pad)}" width="${n(b.w+pad*2)}" height="${n(b.h+pad*2)}" fill="#ffffff"/>`;
+  const list=state.objects.filter(layerVisible).sort((a,c)=>(ORDER[a.type]||9)-(ORDER[c.type]||9));
+  for(const o of list){
+    if(o.type==='wall'){
+      const dx=o.x2-o.x1,dy=o.y2-o.y1,l=Math.hypot(dx,dy)||1,nx=-dy/l*o.thickness/2,ny=dx/l*o.thickness/2;
+      s+=`<polygon points="${n(o.x1+nx)},${n(o.y1+ny)} ${n(o.x2+nx)},${n(o.y2+ny)} ${n(o.x2-nx)},${n(o.y2-ny)} ${n(o.x1-nx)},${n(o.y1-ny)}" fill="#d8dee9" stroke="#7d8b9c" stroke-width="0.015"/>`;
+    }else if(o.type==='room'){
+      s+=`<rect x="${n(o.x)}" y="${n(o.y)}" width="${n(o.w)}" height="${n(o.h)}" fill="#4da3ff" fill-opacity="0.05" stroke="#4da3ff" stroke-opacity="0.5" stroke-width="0.02" stroke-dasharray="0.1 0.08"/>`;
+      s+=`<text x="${n(o.x+o.w/2)}" y="${n(o.y+o.h*0.30)}" text-anchor="middle" font-size="0.26" fill="#334155">${x(o.name||'房间')}</text>`;
+      s+=`<text x="${n(o.x+o.w/2)}" y="${n(o.y+o.h*0.30+0.3)}" text-anchor="middle" font-size="0.2" fill="#64748b">${(o.w*o.h).toFixed(2)} m²</text>`;
+    }else if(o.type==='column'){
+      s+=`<rect x="${n(o.x)}" y="${n(o.y)}" width="${n(o.w)}" height="${n(o.h)}" fill="#cfd9e6" stroke="#7d8b9c" stroke-width="0.015"/>`;
+    }else if(o.type==='sofa'||o.type==='bed'||o.type==='table'){
+      const r=rectOf(o),tr=o.angle?` transform="rotate(${n(o.angle)} ${n(o.x+r.w/2)} ${n(o.y+r.h/2)})"`:'';
+      s+=`<rect x="${n(o.x)}" y="${n(o.y)}" width="${n(o.w)}" height="${n(o.h)}" rx="0.06" fill="#a78bfa" fill-opacity="0.1" stroke="#8b5cf6" stroke-width="0.02"${tr}/>`;
+      s+=`<text x="${n(o.x+r.w/2)}" y="${n(o.y+r.h/2+0.04)}" text-anchor="middle" font-size="0.18" fill="#7c3aed">${x(o.name||'')}</text>`;
+    }else if(o.type==='door'||o.type==='window'){
+      const g=doorGeom(o);
+      s+=`<line x1="${n(g.a.x)}" y1="${n(g.a.y)}" x2="${n(g.b.x)}" y2="${n(g.b.y)}" stroke="#ffffff" stroke-width="${n((o.frame||0.24)+0.02)}"/>`;
+      if(o.type==='window'){
+        const dx=g.b.x-g.a.x,dy=g.b.y-g.a.y,l=Math.hypot(dx,dy)||1,nx=-dy/l*0.045,ny=dx/l*0.045;
+        s+=`<line x1="${n(g.a.x+nx)}" y1="${n(g.a.y+ny)}" x2="${n(g.b.x+nx)}" y2="${n(g.b.y+ny)}" stroke="#0284c7" stroke-width="0.025"/>`;
+        s+=`<line x1="${n(g.a.x-nx)}" y1="${n(g.a.y-ny)}" x2="${n(g.b.x-nx)}" y2="${n(g.b.y-ny)}" stroke="#0284c7" stroke-width="0.025"/>`;
+      }else{
+        const ang=Math.atan2(g.b.y-g.a.y,g.b.x-g.a.x),leaf=o.width||0.9;
+        s+=`<line x1="${n(g.a.x)}" y1="${n(g.a.y)}" x2="${n(g.a.x+Math.cos(ang-Math.PI/2)*leaf)}" y2="${n(g.a.y+Math.sin(ang-Math.PI/2)*leaf)}" stroke="#0284c7" stroke-width="0.025"/>`;
+        const e=ang-Math.PI/2,lx=g.a.x+Math.cos(e)*leaf,ly=g.a.y+Math.sin(e)*leaf;
+        s+=`<path d="M ${n(lx)} ${n(ly)} A ${n(leaf)} ${n(leaf)} 0 0 0 ${n(g.b.x)} ${n(g.b.y)}" fill="none" stroke="#7dd3fc" stroke-width="0.012" stroke-dasharray="0.08 0.06"/>`;
+      }
+    }else if(o.type==='dim'){
+      const g=dimGeom(o);
+      s+=`<line x1="${n(g.p1.x)}" y1="${n(g.p1.y)}" x2="${n(g.p2.x)}" y2="${n(g.p2.y)}" stroke="#d97706" stroke-width="0.015"/>`;
+      s+=`<text x="${n((g.p1.x+g.p2.x)/2)}" y="${n((g.p1.y+g.p2.y)/2-0.1)}" text-anchor="middle" font-size="0.22" fill="#b45309">${g.len.toFixed(2)} m</text>`;
+    }else if(o.type==='text'){
+      s+=`<text x="${n(o.x)}" y="${n(o.y+(o.size||0.3))}" font-size="${n(o.size||0.3)}" font-weight="700" fill="#1e293b">${x(o.text)}</text>`;
+    }
+  }
+  s+='</svg>';
+  download(new Blob([s],{type:'image/svg+xml;charset=utf-8'}),(state.title||'图纸')+'.svg');
+  toast('已导出 SVG 矢量图');
+}
+
+/* ---------------- 快捷键 ---------------- */
+document.addEventListener('keydown',e=>{
+  if(e.target.closest('input,textarea,select')) return;
+  const k=e.key.toLowerCase(), mod=e.ctrlKey||e.metaKey;
+  if(k===' '){spaceDown=true;canvas.style.cursor='grab';e.preventDefault();return;}
+  if(k==='alt'){altDown=true;return;}
+  if(mod){
+    if(k==='z'){e.preventDefault();e.shiftKey?redo():undo();}
+    else if(k==='y'){e.preventDefault();redo();}
+    else if(k==='d'){e.preventDefault();duplicate();}
+    else if(k==='a'){e.preventDefault();doAction('selectall');}
+    else if(k==='s'){e.preventDefault();exportJSON();}
+    else if(k==='n'){e.preventDefault();doAction('new');}
+    else if(k==='o'){e.preventDefault();doAction('open');}
+    return;
+  }
+  if(k==='delete'||k==='backspace'){e.preventDefault();deleteSelection();return;}
+  if(k==='escape'){
+    draft=null;state.selection.clear();closeMenus();$('#helpMask').classList.remove('show');
+    refreshInspector();requestRender();return;
+  }
+  const map={v:'select',h:'pan',w:'wall',r:'room',d:'door',n:'window',c:'column',m:'dim',t:'text'};
+  if(map[k]){setTool(map[k]);return;}
+  if(k==='g'){doAction('grid');return;}
+  if(k==='s'){doAction('snap');return;}
+  if(k==='o'){doAction('ortho');return;}
+  if(k==='0'){fitView();return;}
+  if(k==='+'||k==='='){zoomBy(1.2);return;}
+  if(k==='-'||k==='_'){zoomBy(1/1.2);return;}
+});
+document.addEventListener('keyup',e=>{
+  if(e.key.toLowerCase()===' '){spaceDown=false;canvas.style.cursor='';}
+  if(e.key.toLowerCase()==='alt')altDown=false;
+});
+let toastTimer;
+function toast(msg){
+  const t=$('#toast');t.textContent=msg;t.classList.add('show');
+  clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),2200);
+}
+
+/* ---------------- 启动 ---------------- */
+loadInitial();
+setTool('select');
+fitView();
+refreshAll();
+})();
+</script>
+</body>
+</html>
