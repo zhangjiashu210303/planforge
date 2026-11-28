@@ -1,0 +1,26 @@
+{
+  "FileVersion": 3,
+  "Version": 1,
+  "VersionName": "1.0.0",
+  "FriendlyName": "PlanForge",
+  "Description": "平面建筑图编辑器：自定义平面图资产、建筑模块资产、Slate 独立编辑器、场景自动建模与 GitHub 同步。",
+  "Category": "Editor",
+  "CreatedBy": "zhangjiashu210303",
+  "DocsURL": "https://zhangjiashu210303.github.io/planforge/",
+  "EnabledByDefault": true,
+  "Modules": [
+    {
+      "Name": "PlanForge",
+      "Type": "Runtime",
+      "LoadingPhase": "Default"
+    },
+    {
+      "Name": "PlanForgeEditor",
+      "Type": "Editor",
+      "LoadingPhase": "PostEngineInit"
+    }
+  ],
+  "Plugins": [
+    { "Name": "EditorScriptingUtilities", "Enabled": true }
+  ]
+}
