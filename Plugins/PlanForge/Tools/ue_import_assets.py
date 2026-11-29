@@ -126,9 +126,55 @@ def create_materials(textures):
                               ("G", unreal.MaterialProperty.MP_ROUGHNESS),
                               ("B", unreal.MaterialProperty.MP_METALLIC)):
                 unreal.MaterialEditingLibrary.connect_material_property(tex_node, pin, prop)
+        # Lumen 兼容：Default Lit 着色模型参与 Lumen 全局光照与反射；
+        # 单面材质保证 Lumen 法线/阴影正确（不要为 Lumen 强行开 Two Sided）。
+        try:
+            mat.set_editor_property("shading_model",
+                                    unreal.MaterialShadingModel.MSM_DEFAULT_LIT)
+        except Exception as e:
+            log("  shading_model: " + str(e))
+        try:
+            mat.set_editor_property("two_sided", False)
+        except Exception:
+            pass
         unreal.MaterialEditingLibrary.recompile_material(mat)
         unreal.EditorAssetLibrary.save_loaded_asset(mat)
         log("material " + mat_name)
+
+
+def enable_nanite(mesh):
+    """给导入的 StaticMesh 开启 Nanite。
+
+    Nanite 只支持 StaticMesh 资产；ISM/UISM 使用该网格时同样受益于 Nanite。
+    引擎自带 BasicShapes/Cube（兜底网格）与运行时程序化网格不支持 Nanite。
+    UE5.8: FMeshNaniteSettings 的启用字段在不同版本名为 enabled / bEnabled，
+    这里逐个尝试以保证兼容；失败不影响导入（Nanite 是可选增强）。
+    """
+    if not mesh:
+        return False
+    try:
+        settings = unreal.MeshNaniteSettings()
+        ok = False
+        for field in ("enabled", "b_enabled", "bEnabled"):
+            try:
+                settings.set_editor_property(field, True)
+                ok = True
+                break
+            except Exception:
+                continue
+        if not ok:
+            log("  nanite: no enabled field found on MeshNaniteSettings, skip")
+            return False
+        try:
+            mesh.set_editor_property("nanite_settings", settings)
+        except Exception:
+            mesh.set_nanite_settings(settings)
+        unreal.EditorAssetLibrary.save_loaded_asset(mesh)
+        log("  nanite enabled: " + mesh.get_name())
+        return True
+    except Exception as e:
+        log("  nanite failed on {}: {}".format(mesh.get_name(), e))
+        return False
 
 
 def import_meshes():
@@ -158,6 +204,7 @@ def import_meshes():
         if obj:
             meshes[name] = obj
             log("mesh " + name)
+            enable_nanite(obj)  # Nanite：导入即开启，ISM 拼搭时生效
     return meshes
 
 

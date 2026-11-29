@@ -127,7 +127,12 @@ void APlanForgeBuildingActor::RebuildBuilding()
         {
             Comp->SetMaterial(0, Material);
         }
+        // 静态移动性 + 投射动态阴影：Lumen 全局光照/反射需要网格参与照明。
+        // bAffectDynamicIndirectLighting 默认为 true（参与 Lumen GI），无需显式设置。
+        // 网格资产的 Nanite 由导入脚本开启（见 Tools/ue_import_assets.py），
+        // ISM 使用 Nanite 网格时自动以 Nanite 路径渲染，无需在此重复设置。
         Comp->SetMobility(EComponentMobility::Static);
+        Comp->bCastDynamicShadow = true;
         Comp->SetupAttachment(Root);
         Comp->RegisterComponent();
         AddInstanceComponent(Comp);

@@ -74,50 +74,50 @@
 | OK-PLUGIN | `TEXT(` | Source/PlanForge/Private/PlanForgeBuildingActor.cpp | 123 | 插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含） |
 | OK-GLOBAL | `.SetStaticMesh(` | Source/PlanForge/Private/PlanForgeBuildingActor.cpp | 125 | SetStaticMesh 出现在已下载头文件中（可能经传递包含） |
 | OK-GLOBAL | `.SetMaterial(` | Source/PlanForge/Private/PlanForgeBuildingActor.cpp | 128 | SetMaterial 出现在已下载头文件中（可能经传递包含） |
-| OK-GLOBAL | `.SetMobility(` | Source/PlanForge/Private/PlanForgeBuildingActor.cpp | 130 | SetMobility 出现在已下载头文件中（可能经传递包含） |
-| OK-GLOBAL | `.SetupAttachment(` | Source/PlanForge/Private/PlanForgeBuildingActor.cpp | 131 | SetupAttachment 出现在已下载头文件中（可能经传递包含） |
-| OK-GLOBAL | `.RegisterComponent(` | Source/PlanForge/Private/PlanForgeBuildingActor.cpp | 132 | RegisterComponent 出现在已下载头文件中（可能经传递包含） |
-| OK-GLOBAL | `.Add(` | Source/PlanForge/Private/PlanForgeBuildingActor.cpp | 134 | Add 出现在已下载头文件中（可能经传递包含） |
-| OK-GLOBAL | `.Add(` | Source/PlanForge/Private/PlanForgeBuildingActor.cpp | 135 | Add 出现在已下载头文件中（可能经传递包含） |
-| OK-PLUGIN | `.FindEntry(` | Source/PlanForge/Private/PlanForgeBuildingActor.cpp | 146 | 插件自身定义: FindEntry 出现在已下载头文件中（可能经传递包含） |
-| OK-GLOBAL | `.GetMin(` | Source/PlanForge/Private/PlanForgeBuildingActor.cpp | 160 | GetMin 出现在已下载头文件中（可能经传递包含） |
-| OK-GLOBAL | `FVector(` | Source/PlanForge/Private/PlanForgeBuildingActor.cpp | 160 | FVector 为 UE 模板向量类型（TVector/TVector2 别名）的构造 |
-| OK-GLOBAL | `FVector::Dist(` | Source/PlanForge/Private/PlanForgeBuildingActor.cpp | 169 | FVector::Dist 为模板别名调用（TVector<double>::Dist） |
-| OK-LOCAL | `FMath::Atan2(` | Source/PlanForge/Private/PlanForgeBuildingActor.cpp | 171 | FMath::Atan2 声明于直接引用的头文件 |
-| OK-LOCAL | `FMath::RadiansToDegrees(` | Source/PlanForge/Private/PlanForgeBuildingActor.cpp | 171 | FMath::RadiansToDegrees 声明于直接引用的头文件 |
-| OK-GLOBAL | `FRotator(` | Source/PlanForge/Private/PlanForgeBuildingActor.cpp | 171 | FRotator 出现在已下载头文件中（可能经传递包含） |
-| OK-LOCAL | `FMath::Max(` | Source/PlanForge/Private/PlanForgeBuildingActor.cpp | 172 | FMath::Max 声明于直接引用的头文件 |
-| OK-GLOBAL | `FVector(` | Source/PlanForge/Private/PlanForgeBuildingActor.cpp | 172 | FVector 为 UE 模板向量类型（TVector/TVector2 别名）的构造 |
-| OK-LOCAL | `FMath::Max(` | Source/PlanForge/Private/PlanForgeBuildingActor.cpp | 173 | FMath::Max 声明于直接引用的头文件 |
+| OK-GLOBAL | `.SetMobility(` | Source/PlanForge/Private/PlanForgeBuildingActor.cpp | 134 | SetMobility 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.SetupAttachment(` | Source/PlanForge/Private/PlanForgeBuildingActor.cpp | 136 | SetupAttachment 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.RegisterComponent(` | Source/PlanForge/Private/PlanForgeBuildingActor.cpp | 137 | RegisterComponent 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.Add(` | Source/PlanForge/Private/PlanForgeBuildingActor.cpp | 139 | Add 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.Add(` | Source/PlanForge/Private/PlanForgeBuildingActor.cpp | 140 | Add 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.FindEntry(` | Source/PlanForge/Private/PlanForgeBuildingActor.cpp | 151 | 插件自身定义: FindEntry 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.GetMin(` | Source/PlanForge/Private/PlanForgeBuildingActor.cpp | 165 | GetMin 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `FVector(` | Source/PlanForge/Private/PlanForgeBuildingActor.cpp | 165 | FVector 为 UE 模板向量类型（TVector/TVector2 别名）的构造 |
+| OK-GLOBAL | `FVector::Dist(` | Source/PlanForge/Private/PlanForgeBuildingActor.cpp | 174 | FVector::Dist 为模板别名调用（TVector<double>::Dist） |
+| OK-LOCAL | `FMath::Atan2(` | Source/PlanForge/Private/PlanForgeBuildingActor.cpp | 176 | FMath::Atan2 声明于直接引用的头文件 |
+| OK-LOCAL | `FMath::RadiansToDegrees(` | Source/PlanForge/Private/PlanForgeBuildingActor.cpp | 176 | FMath::RadiansToDegrees 声明于直接引用的头文件 |
+| OK-GLOBAL | `FRotator(` | Source/PlanForge/Private/PlanForgeBuildingActor.cpp | 176 | FRotator 出现在已下载头文件中（可能经传递包含） |
+| OK-LOCAL | `FMath::Max(` | Source/PlanForge/Private/PlanForgeBuildingActor.cpp | 177 | FMath::Max 声明于直接引用的头文件 |
+| OK-GLOBAL | `FVector(` | Source/PlanForge/Private/PlanForgeBuildingActor.cpp | 177 | FVector 为 UE 模板向量类型（TVector/TVector2 别名）的构造 |
 | OK-LOCAL | `FMath::Max(` | Source/PlanForge/Private/PlanForgeBuildingActor.cpp | 178 | FMath::Max 声明于直接引用的头文件 |
-| OK-LOCAL | `FMath::Min(` | Source/PlanForge/Private/PlanForgeBuildingActor.cpp | 183 | FMath::Min 声明于直接引用的头文件 |
-| OK-GLOBAL | `FVector(` | Source/PlanForge/Private/PlanForgeBuildingActor.cpp | 185 | FVector 为 UE 模板向量类型（TVector/TVector2 别名）的构造 |
-| OK-GLOBAL | `FRotator(` | Source/PlanForge/Private/PlanForgeBuildingActor.cpp | 186 | FRotator 出现在已下载头文件中（可能经传递包含） |
-| OK-GLOBAL | `FVector(` | Source/PlanForge/Private/PlanForgeBuildingActor.cpp | 187 | FVector 为 UE 模板向量类型（TVector/TVector2 别名）的构造 |
-| OK-GLOBAL | `FVector(` | Source/PlanForge/Private/PlanForgeBuildingActor.cpp | 191 | FVector 为 UE 模板向量类型（TVector/TVector2 别名）的构造 |
-| OK-GLOBAL | `FRotator(` | Source/PlanForge/Private/PlanForgeBuildingActor.cpp | 193 | FRotator 出现在已下载头文件中（可能经传递包含） |
-| OK-LOCAL | `FMath::Max(` | Source/PlanForge/Private/PlanForgeBuildingActor.cpp | 196 | FMath::Max 声明于直接引用的头文件 |
+| OK-LOCAL | `FMath::Max(` | Source/PlanForge/Private/PlanForgeBuildingActor.cpp | 183 | FMath::Max 声明于直接引用的头文件 |
+| OK-LOCAL | `FMath::Min(` | Source/PlanForge/Private/PlanForgeBuildingActor.cpp | 188 | FMath::Min 声明于直接引用的头文件 |
+| OK-GLOBAL | `FVector(` | Source/PlanForge/Private/PlanForgeBuildingActor.cpp | 190 | FVector 为 UE 模板向量类型（TVector/TVector2 别名）的构造 |
+| OK-GLOBAL | `FRotator(` | Source/PlanForge/Private/PlanForgeBuildingActor.cpp | 191 | FRotator 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `FVector(` | Source/PlanForge/Private/PlanForgeBuildingActor.cpp | 192 | FVector 为 UE 模板向量类型（TVector/TVector2 别名）的构造 |
 | OK-GLOBAL | `FVector(` | Source/PlanForge/Private/PlanForgeBuildingActor.cpp | 196 | FVector 为 UE 模板向量类型（TVector/TVector2 别名）的构造 |
-| OK-LOCAL | `FMath::Max(` | Source/PlanForge/Private/PlanForgeBuildingActor.cpp | 197 | FMath::Max 声明于直接引用的头文件 |
-| OK-GLOBAL | `FVector(` | Source/PlanForge/Private/PlanForgeBuildingActor.cpp | 202 | FVector 为 UE 模板向量类型（TVector/TVector2 别名）的构造 |
-| OK-GLOBAL | `.LoadSynchronous(` | Source/PlanForge/Private/PlanForgeBuildingActor.cpp | 207 | LoadSynchronous 出现在已下载头文件中（可能经传递包含） |
-| OK-GLOBAL | `.LoadSynchronous(` | Source/PlanForge/Private/PlanForgeBuildingActor.cpp | 210 | LoadSynchronous 出现在已下载头文件中（可能经传递包含） |
-| OK-GLOBAL | `.LoadSynchronous(` | Source/PlanForge/Private/PlanForgeBuildingActor.cpp | 213 | LoadSynchronous 出现在已下载头文件中（可能经传递包含） |
-| OK-GLOBAL | `.AddInstance(` | Source/PlanForge/Private/PlanForgeBuildingActor.cpp | 217 | AddInstance 出现在已下载头文件中（可能经传递包含） |
-| OK-GLOBAL | `.LoadSynchronous(` | Source/PlanForge/Private/PlanForgeBuildingActor.cpp | 220 | LoadSynchronous 出现在已下载头文件中（可能经传递包含） |
-| OK-PLUGIN | `.Num(` | Source/PlanForge/Private/PlanForgeBuildingActor.cpp | 222 | 插件自身定义: Num 出现在已下载头文件中（可能经传递包含） |
-| OK-PLUGIN | `FName(` | Source/PlanForge/Private/PlanForgeBuildingActor.cpp | 222 | 插件自身定义: FName 出现在已下载头文件中（可能经传递包含） |
-| OK-GLOBAL | `FString::Printf(` | Source/PlanForge/Private/PlanForgeBuildingActor.cpp | 222 | FString::Printf 为模板别名调用（UE_STRING_CLASS::Printf（5.8 字符串类宏别名）） |
-| OK-PLUGIN | `TEXT(` | Source/PlanForge/Private/PlanForgeBuildingActor.cpp | 222 | 插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含） |
-| OK-GLOBAL | `.SetChildActorClass(` | Source/PlanForge/Private/PlanForgeBuildingActor.cpp | 223 | SetChildActorClass 出现在已下载头文件中（可能经传递包含） |
-| OK-GLOBAL | `.SetupAttachment(` | Source/PlanForge/Private/PlanForgeBuildingActor.cpp | 224 | SetupAttachment 出现在已下载头文件中（可能经传递包含） |
-| OK-GLOBAL | `.SetRelativeTransform(` | Source/PlanForge/Private/PlanForgeBuildingActor.cpp | 225 | SetRelativeTransform 出现在已下载头文件中（可能经传递包含） |
-| OK-GLOBAL | `.RegisterComponent(` | Source/PlanForge/Private/PlanForgeBuildingActor.cpp | 226 | RegisterComponent 出现在已下载头文件中（可能经传递包含） |
-| OK-GLOBAL | `.Add(` | Source/PlanForge/Private/PlanForgeBuildingActor.cpp | 228 | Add 出现在已下载头文件中（可能经传递包含） |
-| OK-GLOBAL | `.GetChildActor(` | Source/PlanForge/Private/PlanForgeBuildingActor.cpp | 233 | GetChildActor 出现在已下载头文件中（可能经传递包含） |
-| OK-GLOBAL | `.GetNumMaterials(` | Source/PlanForge/Private/PlanForgeBuildingActor.cpp | 241 | GetNumMaterials 出现在已下载头文件中（可能经传递包含） |
-| OK-GLOBAL | `.SetMaterial(` | Source/PlanForge/Private/PlanForgeBuildingActor.cpp | 244 | SetMaterial 出现在已下载头文件中（可能经传递包含） |
-| OK-GLOBAL | `.SetMaterial(` | Source/PlanForge/Private/PlanForgeBuildingActor.cpp | 248 | SetMaterial 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `FRotator(` | Source/PlanForge/Private/PlanForgeBuildingActor.cpp | 198 | FRotator 出现在已下载头文件中（可能经传递包含） |
+| OK-LOCAL | `FMath::Max(` | Source/PlanForge/Private/PlanForgeBuildingActor.cpp | 201 | FMath::Max 声明于直接引用的头文件 |
+| OK-GLOBAL | `FVector(` | Source/PlanForge/Private/PlanForgeBuildingActor.cpp | 201 | FVector 为 UE 模板向量类型（TVector/TVector2 别名）的构造 |
+| OK-LOCAL | `FMath::Max(` | Source/PlanForge/Private/PlanForgeBuildingActor.cpp | 202 | FMath::Max 声明于直接引用的头文件 |
+| OK-GLOBAL | `FVector(` | Source/PlanForge/Private/PlanForgeBuildingActor.cpp | 207 | FVector 为 UE 模板向量类型（TVector/TVector2 别名）的构造 |
+| OK-GLOBAL | `.LoadSynchronous(` | Source/PlanForge/Private/PlanForgeBuildingActor.cpp | 212 | LoadSynchronous 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.LoadSynchronous(` | Source/PlanForge/Private/PlanForgeBuildingActor.cpp | 215 | LoadSynchronous 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.LoadSynchronous(` | Source/PlanForge/Private/PlanForgeBuildingActor.cpp | 218 | LoadSynchronous 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.AddInstance(` | Source/PlanForge/Private/PlanForgeBuildingActor.cpp | 222 | AddInstance 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.LoadSynchronous(` | Source/PlanForge/Private/PlanForgeBuildingActor.cpp | 225 | LoadSynchronous 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `.Num(` | Source/PlanForge/Private/PlanForgeBuildingActor.cpp | 227 | 插件自身定义: Num 出现在已下载头文件中（可能经传递包含） |
+| OK-PLUGIN | `FName(` | Source/PlanForge/Private/PlanForgeBuildingActor.cpp | 227 | 插件自身定义: FName 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `FString::Printf(` | Source/PlanForge/Private/PlanForgeBuildingActor.cpp | 227 | FString::Printf 为模板别名调用（UE_STRING_CLASS::Printf（5.8 字符串类宏别名）） |
+| OK-PLUGIN | `TEXT(` | Source/PlanForge/Private/PlanForgeBuildingActor.cpp | 227 | 插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.SetChildActorClass(` | Source/PlanForge/Private/PlanForgeBuildingActor.cpp | 228 | SetChildActorClass 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.SetupAttachment(` | Source/PlanForge/Private/PlanForgeBuildingActor.cpp | 229 | SetupAttachment 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.SetRelativeTransform(` | Source/PlanForge/Private/PlanForgeBuildingActor.cpp | 230 | SetRelativeTransform 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.RegisterComponent(` | Source/PlanForge/Private/PlanForgeBuildingActor.cpp | 231 | RegisterComponent 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.Add(` | Source/PlanForge/Private/PlanForgeBuildingActor.cpp | 233 | Add 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.GetChildActor(` | Source/PlanForge/Private/PlanForgeBuildingActor.cpp | 238 | GetChildActor 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.GetNumMaterials(` | Source/PlanForge/Private/PlanForgeBuildingActor.cpp | 246 | GetNumMaterials 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.SetMaterial(` | Source/PlanForge/Private/PlanForgeBuildingActor.cpp | 249 | SetMaterial 出现在已下载头文件中（可能经传递包含） |
+| OK-GLOBAL | `.SetMaterial(` | Source/PlanForge/Private/PlanForgeBuildingActor.cpp | 253 | SetMaterial 出现在已下载头文件中（可能经传递包含） |
 | OK-PLUGIN | `TEXT(` | Source/PlanForge/Private/PlanForgeBuildingModule.cpp | 11 | 插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含） |
 | OK-PLUGIN | `UPlanForgeBuildingModule::UPlanForgeBuildingModule(` | Source/PlanForge/Private/PlanForgeBuildingModule.cpp | 15 | 插件自身定义: UPlanForgeBuildingModule::UPlanForgeBuildingModule 声明于直接引用的头文件 |
 | OK-PLUGIN | `TEXT(` | Source/PlanForge/Private/PlanForgeBuildingModule.cpp | 19 | 插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含） |
