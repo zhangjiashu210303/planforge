@@ -103,6 +103,7 @@ void AWallBuilderStairActor::UpdateCollisionBox()
 	CollisionBox->SetBoxExtent((MaxPoint - MinPoint) * 0.5f);
 }
 
+#if WITH_EDITOR
 void AWallBuilderStairActor::PostEditChangeProperty(FPropertyChangedEvent& PropertyChangedEvent)
 {
 	Super::PostEditChangeProperty(PropertyChangedEvent);
@@ -122,3 +123,4 @@ void AWallBuilderStairActor::PostEditMove(bool bFinished)
 		RebuildMesh();
 	}
 }
+#endif // WITH_EDITOR

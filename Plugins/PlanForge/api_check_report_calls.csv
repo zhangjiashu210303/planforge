@@ -338,66 +338,67 @@ OK-LOCAL,FMath::Lerp(,Source/PlanForge/Private/WallBuilder/WallBuilderFloorActor
 OK-GLOBAL,.Sort(,Source/PlanForge/Private/WallBuilder/WallBuilderFloorActor.cpp,144,Sort 出现在已下载头文件中（可能经传递包含）
 OK-PLUGIN,.Num(,Source/PlanForge/Private/WallBuilder/WallBuilderFloorActor.cpp,145,插件自身定义: Num 出现在已下载头文件中（可能经传递包含）
 OK-GLOBAL,.SetMaterial(,Source/PlanForge/Private/WallBuilder/WallBuilderFloorActor.cpp,153,SetMaterial 出现在已下载头文件中（可能经传递包含）
-OK-PLUGIN,AWallBuilderFloorPlanActor::AWallBuilderFloorPlanActor(,Source/PlanForge/Private/WallBuilder/WallBuilderFloorPlanActor.cpp,14,插件自身定义: AWallBuilderFloorPlanActor::AWallBuilderFloorPlanActor 声明于直接引用的头文件
-OK-PLUGIN,TEXT(,Source/PlanForge/Private/WallBuilder/WallBuilderFloorPlanActor.cpp,18,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
-OK-PLUGIN,TEXT(,Source/PlanForge/Private/WallBuilder/WallBuilderFloorPlanActor.cpp,20,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
-OK-GLOBAL,.SetStaticMesh(,Source/PlanForge/Private/WallBuilder/WallBuilderFloorPlanActor.cpp,21,SetStaticMesh 出现在已下载头文件中（可能经传递包含）
-OK-VERIFIED,.SetCollisionEnabled(,Source/PlanForge/Private/WallBuilder/WallBuilderFloorPlanActor.cpp,22,SetCollisionEnabled 为 UE 5.8 稳定公开 API（参考仓库快照未收录其头文件，已按官方 API 核实）
-OK-VERIFIED,.SetCastShadow(,Source/PlanForge/Private/WallBuilder/WallBuilderFloorPlanActor.cpp,23,SetCastShadow 为 UE 5.8 稳定公开 API（参考仓库快照未收录其头文件，已按官方 API 核实）
-OK-PLUGIN,AWallBuilderFloorPlanActor::GetOrCreateBaseMaterial(,Source/PlanForge/Private/WallBuilder/WallBuilderFloorPlanActor.cpp,26,插件自身定义: AWallBuilderFloorPlanActor::GetOrCreateBaseMaterial 声明于直接引用的头文件
-OK-VERIFIED,.SetShadingModel(,Source/PlanForge/Private/WallBuilder/WallBuilderFloorPlanActor.cpp,36,SetShadingModel 为 UE 5.8 稳定公开 API（参考仓库快照未收录其头文件，已按官方 API 核实）
-OK-VERIFIED,.GetEditorOnlyData(,Source/PlanForge/Private/WallBuilder/WallBuilderFloorPlanActor.cpp,38,GetEditorOnlyData 为 UE 5.8 稳定公开 API（参考仓库快照未收录其头文件，已按官方 API 核实）
-OK-PLUGIN,TEXT(,Source/PlanForge/Private/WallBuilder/WallBuilderFloorPlanActor.cpp,41,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
-OK-PLUGIN,FName(,Source/PlanForge/Private/WallBuilder/WallBuilderFloorPlanActor.cpp,46,插件自身定义: FName 出现在已下载头文件中（可能经传递包含）
-OK-PLUGIN,TEXT(,Source/PlanForge/Private/WallBuilder/WallBuilderFloorPlanActor.cpp,46,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
-OK-GLOBAL,.Add(,Source/PlanForge/Private/WallBuilder/WallBuilderFloorPlanActor.cpp,48,Add 出现在已下载头文件中（可能经传递包含）
-OK-PLUGIN,FName(,Source/PlanForge/Private/WallBuilder/WallBuilderFloorPlanActor.cpp,51,插件自身定义: FName 出现在已下载头文件中（可能经传递包含）
-OK-PLUGIN,TEXT(,Source/PlanForge/Private/WallBuilder/WallBuilderFloorPlanActor.cpp,51,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
-OK-GLOBAL,.Add(,Source/PlanForge/Private/WallBuilder/WallBuilderFloorPlanActor.cpp,53,Add 出现在已下载头文件中（可能经传递包含）
-OK-GLOBAL,.PostEditChange(,Source/PlanForge/Private/WallBuilder/WallBuilderFloorPlanActor.cpp,66,PostEditChange 出现在已下载头文件中（可能经传递包含）
-OK-PLUGIN,AWallBuilderFloorPlanActor::GenerateQuadMesh(,Source/PlanForge/Private/WallBuilder/WallBuilderFloorPlanActor.cpp,71,插件自身定义: AWallBuilderFloorPlanActor::GenerateQuadMesh 声明于直接引用的头文件
-OK-GLOBAL,FVector(,Source/PlanForge/Private/WallBuilder/WallBuilderFloorPlanActor.cpp,76,FVector 为 UE 模板向量类型（TVector/TVector2 别名）的构造
-OK-GLOBAL,FVector(,Source/PlanForge/Private/WallBuilder/WallBuilderFloorPlanActor.cpp,76,FVector 为 UE 模板向量类型（TVector/TVector2 别名）的构造
-OK-GLOBAL,FVector(,Source/PlanForge/Private/WallBuilder/WallBuilderFloorPlanActor.cpp,76,FVector 为 UE 模板向量类型（TVector/TVector2 别名）的构造
-OK-GLOBAL,FVector(,Source/PlanForge/Private/WallBuilder/WallBuilderFloorPlanActor.cpp,76,FVector 为 UE 模板向量类型（TVector/TVector2 别名）的构造
-OK-GLOBAL,FVector2D(,Source/PlanForge/Private/WallBuilder/WallBuilderFloorPlanActor.cpp,78,FVector2D 为 UE 模板向量类型（TVector/TVector2 别名）的构造
-OK-GLOBAL,FVector2D(,Source/PlanForge/Private/WallBuilder/WallBuilderFloorPlanActor.cpp,78,FVector2D 为 UE 模板向量类型（TVector/TVector2 别名）的构造
-OK-GLOBAL,FVector2D(,Source/PlanForge/Private/WallBuilder/WallBuilderFloorPlanActor.cpp,78,FVector2D 为 UE 模板向量类型（TVector/TVector2 别名）的构造
-OK-GLOBAL,FVector2D(,Source/PlanForge/Private/WallBuilder/WallBuilderFloorPlanActor.cpp,78,FVector2D 为 UE 模板向量类型（TVector/TVector2 别名）的构造
-OK-PLUGIN,.Init(,Source/PlanForge/Private/WallBuilder/WallBuilderFloorPlanActor.cpp,79,插件自身定义: Init 出现在已下载头文件中（可能经传递包含）
-OK-PLUGIN,AWallBuilderFloorPlanActor::LoadImage(,Source/PlanForge/Private/WallBuilder/WallBuilderFloorPlanActor.cpp,82,插件自身定义: AWallBuilderFloorPlanActor::LoadImage 声明于直接引用的头文件
-OK-GLOBAL,.IsEmpty(,Source/PlanForge/Private/WallBuilder/WallBuilderFloorPlanActor.cpp,84,IsEmpty 出现在已下载头文件中（可能经传递包含）
-OK-LOCAL,FPaths::FileExists(,Source/PlanForge/Private/WallBuilder/WallBuilderFloorPlanActor.cpp,84,FPaths::FileExists 声明于直接引用的头文件
-OK-VERIFIED,FImageUtils::ImportFileAsTexture2D(,Source/PlanForge/Private/WallBuilder/WallBuilderFloorPlanActor.cpp,86,ImportFileAsTexture2D 为 UE 5.8 稳定公开 API（参考仓库快照未收录其头文件，已按官方 API 核实）
-OK-VERIFIED,.UpdateResource(,Source/PlanForge/Private/WallBuilder/WallBuilderFloorPlanActor.cpp,92,UpdateResource 为 UE 5.8 稳定公开 API（参考仓库快照未收录其头文件，已按官方 API 核实）
-OK-VERIFIED,.GetSizeX(,Source/PlanForge/Private/WallBuilder/WallBuilderFloorPlanActor.cpp,95,GetSizeX 为 UE 5.8 稳定公开 API（参考仓库快照未收录其头文件，已按官方 API 核实）
-OK-VERIFIED,.GetSizeY(,Source/PlanForge/Private/WallBuilder/WallBuilderFloorPlanActor.cpp,95,GetSizeY 为 UE 5.8 稳定公开 API（参考仓库快照未收录其头文件，已按官方 API 核实）
-OK-GLOBAL,FVector2D(,Source/PlanForge/Private/WallBuilder/WallBuilderFloorPlanActor.cpp,95,FVector2D 为 UE 模板向量类型（TVector/TVector2 别名）的构造
-OK-LOCAL,UMaterialInstanceDynamic::Create(,Source/PlanForge/Private/WallBuilder/WallBuilderFloorPlanActor.cpp,100,UMaterialInstanceDynamic::Create 声明于直接引用的头文件
-OK-VERIFIED,.SetTextureParameterValue(,Source/PlanForge/Private/WallBuilder/WallBuilderFloorPlanActor.cpp,102,SetTextureParameterValue 为 UE 5.8 稳定公开 API（参考仓库快照未收录其头文件，已按官方 API 核实）
-OK-PLUGIN,FName(,Source/PlanForge/Private/WallBuilder/WallBuilderFloorPlanActor.cpp,102,插件自身定义: FName 出现在已下载头文件中（可能经传递包含）
-OK-PLUGIN,TEXT(,Source/PlanForge/Private/WallBuilder/WallBuilderFloorPlanActor.cpp,102,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
-OK-GLOBAL,.SetMaterial(,Source/PlanForge/Private/WallBuilder/WallBuilderFloorPlanActor.cpp,103,SetMaterial 出现在已下载头文件中（可能经传递包含）
-OK-PLUGIN,AWallBuilderFloorPlanActor::RebuildQuad(,Source/PlanForge/Private/WallBuilder/WallBuilderFloorPlanActor.cpp,110,插件自身定义: AWallBuilderFloorPlanActor::RebuildQuad 声明于直接引用的头文件
-OK-GLOBAL,.SetVisibility(,Source/PlanForge/Private/WallBuilder/WallBuilderFloorPlanActor.cpp,115,SetVisibility 出现在已下载头文件中（可能经传递包含）
-OK-GLOBAL,.SetVisibility(,Source/PlanForge/Private/WallBuilder/WallBuilderFloorPlanActor.cpp,118,SetVisibility 出现在已下载头文件中（可能经传递包含）
-OK-GLOBAL,.GetStaticMesh(,Source/PlanForge/Private/WallBuilder/WallBuilderFloorPlanActor.cpp,119,GetStaticMesh 出现在已下载头文件中（可能经传递包含）
-OK-PLUGIN,TEXT(,Source/PlanForge/Private/WallBuilder/WallBuilderFloorPlanActor.cpp,121,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
-OK-GLOBAL,.SetStaticMesh(,Source/PlanForge/Private/WallBuilder/WallBuilderFloorPlanActor.cpp,122,SetStaticMesh 出现在已下载头文件中（可能经传递包含）
-OK-GLOBAL,.SetRelativeLocation(,Source/PlanForge/Private/WallBuilder/WallBuilderFloorPlanActor.cpp,129,SetRelativeLocation 出现在已下载头文件中（可能经传递包含）
-OK-GLOBAL,FVector(,Source/PlanForge/Private/WallBuilder/WallBuilderFloorPlanActor.cpp,129,FVector 为 UE 模板向量类型（TVector/TVector2 别名）的构造
-OK-GLOBAL,.SetRelativeRotation(,Source/PlanForge/Private/WallBuilder/WallBuilderFloorPlanActor.cpp,130,SetRelativeRotation 出现在已下载头文件中（可能经传递包含）
-OK-GLOBAL,.SetRelativeScale3D(,Source/PlanForge/Private/WallBuilder/WallBuilderFloorPlanActor.cpp,131,SetRelativeScale3D 出现在已下载头文件中（可能经传递包含）
-OK-GLOBAL,FVector(,Source/PlanForge/Private/WallBuilder/WallBuilderFloorPlanActor.cpp,131,FVector 为 UE 模板向量类型（TVector/TVector2 别名）的构造
-OK-PLUGIN,AWallBuilderFloorPlanActor::SetOpacity(,Source/PlanForge/Private/WallBuilder/WallBuilderFloorPlanActor.cpp,134,插件自身定义: AWallBuilderFloorPlanActor::SetOpacity 声明于直接引用的头文件
-OK-LOCAL,FMath::Clamp(,Source/PlanForge/Private/WallBuilder/WallBuilderFloorPlanActor.cpp,136,FMath::Clamp 声明于直接引用的头文件
-OK-VERIFIED,.SetScalarParameterValue(,Source/PlanForge/Private/WallBuilder/WallBuilderFloorPlanActor.cpp,138,SetScalarParameterValue 为 UE 5.8 稳定公开 API（参考仓库快照未收录其头文件，已按官方 API 核实）
-OK-PLUGIN,FName(,Source/PlanForge/Private/WallBuilder/WallBuilderFloorPlanActor.cpp,138,插件自身定义: FName 出现在已下载头文件中（可能经传递包含）
-OK-PLUGIN,TEXT(,Source/PlanForge/Private/WallBuilder/WallBuilderFloorPlanActor.cpp,138,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
-OK-PLUGIN,AWallBuilderFloorPlanActor::SetImageScale(,Source/PlanForge/Private/WallBuilder/WallBuilderFloorPlanActor.cpp,141,插件自身定义: AWallBuilderFloorPlanActor::SetImageScale 声明于直接引用的头文件
-OK-LOCAL,FMath::Max(,Source/PlanForge/Private/WallBuilder/WallBuilderFloorPlanActor.cpp,143,FMath::Max 声明于直接引用的头文件
-OK-PLUGIN,AWallBuilderFloorPlanActor::SetImagePosition(,Source/PlanForge/Private/WallBuilder/WallBuilderFloorPlanActor.cpp,147,插件自身定义: AWallBuilderFloorPlanActor::SetImagePosition 声明于直接引用的头文件
-OK-PLUGIN,AWallBuilderFloorPlanActor::SetHeight(,Source/PlanForge/Private/WallBuilder/WallBuilderFloorPlanActor.cpp,153,插件自身定义: AWallBuilderFloorPlanActor::SetHeight 声明于直接引用的头文件
+OK-PLUGIN,AWallBuilderFloorPlanActor::AWallBuilderFloorPlanActor(,Source/PlanForge/Private/WallBuilder/WallBuilderFloorPlanActor.cpp,17,插件自身定义: AWallBuilderFloorPlanActor::AWallBuilderFloorPlanActor 声明于直接引用的头文件
+OK-PLUGIN,TEXT(,Source/PlanForge/Private/WallBuilder/WallBuilderFloorPlanActor.cpp,21,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,TEXT(,Source/PlanForge/Private/WallBuilder/WallBuilderFloorPlanActor.cpp,23,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,.SetStaticMesh(,Source/PlanForge/Private/WallBuilder/WallBuilderFloorPlanActor.cpp,24,SetStaticMesh 出现在已下载头文件中（可能经传递包含）
+OK-VERIFIED,.SetCollisionEnabled(,Source/PlanForge/Private/WallBuilder/WallBuilderFloorPlanActor.cpp,25,SetCollisionEnabled 为 UE 5.8 稳定公开 API（参考仓库快照未收录其头文件，已按官方 API 核实）
+OK-VERIFIED,.SetCastShadow(,Source/PlanForge/Private/WallBuilder/WallBuilderFloorPlanActor.cpp,26,SetCastShadow 为 UE 5.8 稳定公开 API（参考仓库快照未收录其头文件，已按官方 API 核实）
+OK-PLUGIN,AWallBuilderFloorPlanActor::GetOrCreateBaseMaterial(,Source/PlanForge/Private/WallBuilder/WallBuilderFloorPlanActor.cpp,29,插件自身定义: AWallBuilderFloorPlanActor::GetOrCreateBaseMaterial 声明于直接引用的头文件
+OK-VERIFIED,.SetShadingModel(,Source/PlanForge/Private/WallBuilder/WallBuilderFloorPlanActor.cpp,43,SetShadingModel 为 UE 5.8 稳定公开 API（参考仓库快照未收录其头文件，已按官方 API 核实）
+OK-VERIFIED,.GetEditorOnlyData(,Source/PlanForge/Private/WallBuilder/WallBuilderFloorPlanActor.cpp,45,GetEditorOnlyData 为 UE 5.8 稳定公开 API（参考仓库快照未收录其头文件，已按官方 API 核实）
+OK-PLUGIN,TEXT(,Source/PlanForge/Private/WallBuilder/WallBuilderFloorPlanActor.cpp,48,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,FName(,Source/PlanForge/Private/WallBuilder/WallBuilderFloorPlanActor.cpp,53,插件自身定义: FName 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,TEXT(,Source/PlanForge/Private/WallBuilder/WallBuilderFloorPlanActor.cpp,53,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,.Add(,Source/PlanForge/Private/WallBuilder/WallBuilderFloorPlanActor.cpp,55,Add 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,FName(,Source/PlanForge/Private/WallBuilder/WallBuilderFloorPlanActor.cpp,58,插件自身定义: FName 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,TEXT(,Source/PlanForge/Private/WallBuilder/WallBuilderFloorPlanActor.cpp,58,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,.Add(,Source/PlanForge/Private/WallBuilder/WallBuilderFloorPlanActor.cpp,60,Add 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,.PostEditChange(,Source/PlanForge/Private/WallBuilder/WallBuilderFloorPlanActor.cpp,73,PostEditChange 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,TEXT(,Source/PlanForge/Private/WallBuilder/WallBuilderFloorPlanActor.cpp,79,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,AWallBuilderFloorPlanActor::GenerateQuadMesh(,Source/PlanForge/Private/WallBuilder/WallBuilderFloorPlanActor.cpp,83,插件自身定义: AWallBuilderFloorPlanActor::GenerateQuadMesh 声明于直接引用的头文件
+OK-GLOBAL,FVector(,Source/PlanForge/Private/WallBuilder/WallBuilderFloorPlanActor.cpp,88,FVector 为 UE 模板向量类型（TVector/TVector2 别名）的构造
+OK-GLOBAL,FVector(,Source/PlanForge/Private/WallBuilder/WallBuilderFloorPlanActor.cpp,88,FVector 为 UE 模板向量类型（TVector/TVector2 别名）的构造
+OK-GLOBAL,FVector(,Source/PlanForge/Private/WallBuilder/WallBuilderFloorPlanActor.cpp,88,FVector 为 UE 模板向量类型（TVector/TVector2 别名）的构造
+OK-GLOBAL,FVector(,Source/PlanForge/Private/WallBuilder/WallBuilderFloorPlanActor.cpp,88,FVector 为 UE 模板向量类型（TVector/TVector2 别名）的构造
+OK-GLOBAL,FVector2D(,Source/PlanForge/Private/WallBuilder/WallBuilderFloorPlanActor.cpp,90,FVector2D 为 UE 模板向量类型（TVector/TVector2 别名）的构造
+OK-GLOBAL,FVector2D(,Source/PlanForge/Private/WallBuilder/WallBuilderFloorPlanActor.cpp,90,FVector2D 为 UE 模板向量类型（TVector/TVector2 别名）的构造
+OK-GLOBAL,FVector2D(,Source/PlanForge/Private/WallBuilder/WallBuilderFloorPlanActor.cpp,90,FVector2D 为 UE 模板向量类型（TVector/TVector2 别名）的构造
+OK-GLOBAL,FVector2D(,Source/PlanForge/Private/WallBuilder/WallBuilderFloorPlanActor.cpp,90,FVector2D 为 UE 模板向量类型（TVector/TVector2 别名）的构造
+OK-PLUGIN,.Init(,Source/PlanForge/Private/WallBuilder/WallBuilderFloorPlanActor.cpp,91,插件自身定义: Init 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,AWallBuilderFloorPlanActor::LoadImage(,Source/PlanForge/Private/WallBuilder/WallBuilderFloorPlanActor.cpp,94,插件自身定义: AWallBuilderFloorPlanActor::LoadImage 声明于直接引用的头文件
+OK-GLOBAL,.IsEmpty(,Source/PlanForge/Private/WallBuilder/WallBuilderFloorPlanActor.cpp,96,IsEmpty 出现在已下载头文件中（可能经传递包含）
+OK-LOCAL,FPaths::FileExists(,Source/PlanForge/Private/WallBuilder/WallBuilderFloorPlanActor.cpp,96,FPaths::FileExists 声明于直接引用的头文件
+OK-VERIFIED,FImageUtils::ImportFileAsTexture2D(,Source/PlanForge/Private/WallBuilder/WallBuilderFloorPlanActor.cpp,98,ImportFileAsTexture2D 为 UE 5.8 稳定公开 API（参考仓库快照未收录其头文件，已按官方 API 核实）
+OK-VERIFIED,.UpdateResource(,Source/PlanForge/Private/WallBuilder/WallBuilderFloorPlanActor.cpp,104,UpdateResource 为 UE 5.8 稳定公开 API（参考仓库快照未收录其头文件，已按官方 API 核实）
+OK-VERIFIED,.GetSizeX(,Source/PlanForge/Private/WallBuilder/WallBuilderFloorPlanActor.cpp,107,GetSizeX 为 UE 5.8 稳定公开 API（参考仓库快照未收录其头文件，已按官方 API 核实）
+OK-VERIFIED,.GetSizeY(,Source/PlanForge/Private/WallBuilder/WallBuilderFloorPlanActor.cpp,107,GetSizeY 为 UE 5.8 稳定公开 API（参考仓库快照未收录其头文件，已按官方 API 核实）
+OK-GLOBAL,FVector2D(,Source/PlanForge/Private/WallBuilder/WallBuilderFloorPlanActor.cpp,107,FVector2D 为 UE 模板向量类型（TVector/TVector2 别名）的构造
+OK-LOCAL,UMaterialInstanceDynamic::Create(,Source/PlanForge/Private/WallBuilder/WallBuilderFloorPlanActor.cpp,112,UMaterialInstanceDynamic::Create 声明于直接引用的头文件
+OK-VERIFIED,.SetTextureParameterValue(,Source/PlanForge/Private/WallBuilder/WallBuilderFloorPlanActor.cpp,114,SetTextureParameterValue 为 UE 5.8 稳定公开 API（参考仓库快照未收录其头文件，已按官方 API 核实）
+OK-PLUGIN,FName(,Source/PlanForge/Private/WallBuilder/WallBuilderFloorPlanActor.cpp,114,插件自身定义: FName 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,TEXT(,Source/PlanForge/Private/WallBuilder/WallBuilderFloorPlanActor.cpp,114,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,.SetMaterial(,Source/PlanForge/Private/WallBuilder/WallBuilderFloorPlanActor.cpp,115,SetMaterial 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,AWallBuilderFloorPlanActor::RebuildQuad(,Source/PlanForge/Private/WallBuilder/WallBuilderFloorPlanActor.cpp,122,插件自身定义: AWallBuilderFloorPlanActor::RebuildQuad 声明于直接引用的头文件
+OK-GLOBAL,.SetVisibility(,Source/PlanForge/Private/WallBuilder/WallBuilderFloorPlanActor.cpp,127,SetVisibility 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,.SetVisibility(,Source/PlanForge/Private/WallBuilder/WallBuilderFloorPlanActor.cpp,130,SetVisibility 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,.GetStaticMesh(,Source/PlanForge/Private/WallBuilder/WallBuilderFloorPlanActor.cpp,131,GetStaticMesh 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,TEXT(,Source/PlanForge/Private/WallBuilder/WallBuilderFloorPlanActor.cpp,133,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,.SetStaticMesh(,Source/PlanForge/Private/WallBuilder/WallBuilderFloorPlanActor.cpp,134,SetStaticMesh 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,.SetRelativeLocation(,Source/PlanForge/Private/WallBuilder/WallBuilderFloorPlanActor.cpp,141,SetRelativeLocation 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,FVector(,Source/PlanForge/Private/WallBuilder/WallBuilderFloorPlanActor.cpp,141,FVector 为 UE 模板向量类型（TVector/TVector2 别名）的构造
+OK-GLOBAL,.SetRelativeRotation(,Source/PlanForge/Private/WallBuilder/WallBuilderFloorPlanActor.cpp,142,SetRelativeRotation 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,.SetRelativeScale3D(,Source/PlanForge/Private/WallBuilder/WallBuilderFloorPlanActor.cpp,143,SetRelativeScale3D 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,FVector(,Source/PlanForge/Private/WallBuilder/WallBuilderFloorPlanActor.cpp,143,FVector 为 UE 模板向量类型（TVector/TVector2 别名）的构造
+OK-PLUGIN,AWallBuilderFloorPlanActor::SetOpacity(,Source/PlanForge/Private/WallBuilder/WallBuilderFloorPlanActor.cpp,146,插件自身定义: AWallBuilderFloorPlanActor::SetOpacity 声明于直接引用的头文件
+OK-LOCAL,FMath::Clamp(,Source/PlanForge/Private/WallBuilder/WallBuilderFloorPlanActor.cpp,148,FMath::Clamp 声明于直接引用的头文件
+OK-VERIFIED,.SetScalarParameterValue(,Source/PlanForge/Private/WallBuilder/WallBuilderFloorPlanActor.cpp,150,SetScalarParameterValue 为 UE 5.8 稳定公开 API（参考仓库快照未收录其头文件，已按官方 API 核实）
+OK-PLUGIN,FName(,Source/PlanForge/Private/WallBuilder/WallBuilderFloorPlanActor.cpp,150,插件自身定义: FName 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,TEXT(,Source/PlanForge/Private/WallBuilder/WallBuilderFloorPlanActor.cpp,150,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,AWallBuilderFloorPlanActor::SetImageScale(,Source/PlanForge/Private/WallBuilder/WallBuilderFloorPlanActor.cpp,153,插件自身定义: AWallBuilderFloorPlanActor::SetImageScale 声明于直接引用的头文件
+OK-LOCAL,FMath::Max(,Source/PlanForge/Private/WallBuilder/WallBuilderFloorPlanActor.cpp,155,FMath::Max 声明于直接引用的头文件
+OK-PLUGIN,AWallBuilderFloorPlanActor::SetImagePosition(,Source/PlanForge/Private/WallBuilder/WallBuilderFloorPlanActor.cpp,159,插件自身定义: AWallBuilderFloorPlanActor::SetImagePosition 声明于直接引用的头文件
+OK-PLUGIN,AWallBuilderFloorPlanActor::SetHeight(,Source/PlanForge/Private/WallBuilder/WallBuilderFloorPlanActor.cpp,165,插件自身定义: AWallBuilderFloorPlanActor::SetHeight 声明于直接引用的头文件
 OK-PLUGIN,TEXT(,Source/PlanForge/Private/WallBuilder/WallBuilderRampActor.cpp,14,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
 OK-PLUGIN,AWallBuilderRampActor::AWallBuilderRampActor(,Source/PlanForge/Private/WallBuilder/WallBuilderRampActor.cpp,18,插件自身定义: AWallBuilderRampActor::AWallBuilderRampActor 声明于直接引用的头文件
 OK-PLUGIN,TEXT(,Source/PlanForge/Private/WallBuilder/WallBuilderRampActor.cpp,22,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
@@ -439,11 +440,11 @@ OK-LOCAL,FMath::Min(,Source/PlanForge/Private/WallBuilder/WallBuilderRampActor.c
 OK-GLOBAL,FVector(,Source/PlanForge/Private/WallBuilder/WallBuilderRampActor.cpp,95,FVector 为 UE 模板向量类型（TVector/TVector2 别名）的构造
 OK-LOCAL,FMath::Max(,Source/PlanForge/Private/WallBuilder/WallBuilderRampActor.cpp,97,FMath::Max 声明于直接引用的头文件
 OK-VERIFIED,.SetBoxExtent(,Source/PlanForge/Private/WallBuilder/WallBuilderRampActor.cpp,98,SetBoxExtent 为 UE 5.8 稳定公开 API（参考仓库快照未收录其头文件，已按官方 API 核实）
-OK-PLUGIN,AWallBuilderRampActor::PostEditChangeProperty(,Source/PlanForge/Private/WallBuilder/WallBuilderRampActor.cpp,101,插件自身定义: AWallBuilderRampActor::PostEditChangeProperty 声明于直接引用的头文件
-OK-GLOBAL,Super::PostEditChangeProperty(,Source/PlanForge/Private/WallBuilder/WallBuilderRampActor.cpp,103,Super::PostEditChangeProperty 为父类标准虚函数（AActor 提供）
-OK-PLUGIN,AWallBuilderRampActor::PostEditMove(,Source/PlanForge/Private/WallBuilder/WallBuilderRampActor.cpp,107,插件自身定义: AWallBuilderRampActor::PostEditMove 声明于直接引用的头文件
-OK-GLOBAL,Super::PostEditMove(,Source/PlanForge/Private/WallBuilder/WallBuilderRampActor.cpp,109,Super::PostEditMove 为父类标准虚函数（AActor 提供）
-OK-GLOBAL,.IsNearlyZero(,Source/PlanForge/Private/WallBuilder/WallBuilderRampActor.cpp,113,IsNearlyZero 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,AWallBuilderRampActor::PostEditChangeProperty(,Source/PlanForge/Private/WallBuilder/WallBuilderRampActor.cpp,102,插件自身定义: AWallBuilderRampActor::PostEditChangeProperty 声明于直接引用的头文件
+OK-GLOBAL,Super::PostEditChangeProperty(,Source/PlanForge/Private/WallBuilder/WallBuilderRampActor.cpp,104,Super::PostEditChangeProperty 为父类标准虚函数（AActor 提供）
+OK-PLUGIN,AWallBuilderRampActor::PostEditMove(,Source/PlanForge/Private/WallBuilder/WallBuilderRampActor.cpp,108,插件自身定义: AWallBuilderRampActor::PostEditMove 声明于直接引用的头文件
+OK-GLOBAL,Super::PostEditMove(,Source/PlanForge/Private/WallBuilder/WallBuilderRampActor.cpp,110,Super::PostEditMove 为父类标准虚函数（AActor 提供）
+OK-GLOBAL,.IsNearlyZero(,Source/PlanForge/Private/WallBuilder/WallBuilderRampActor.cpp,114,IsNearlyZero 出现在已下载头文件中（可能经传递包含）
 OK-PLUGIN,TEXT(,Source/PlanForge/Private/WallBuilder/WallBuilderStairActor.cpp,14,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
 OK-PLUGIN,AWallBuilderStairActor::AWallBuilderStairActor(,Source/PlanForge/Private/WallBuilder/WallBuilderStairActor.cpp,18,插件自身定义: AWallBuilderStairActor::AWallBuilderStairActor 声明于直接引用的头文件
 OK-PLUGIN,TEXT(,Source/PlanForge/Private/WallBuilder/WallBuilderStairActor.cpp,22,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
@@ -482,11 +483,11 @@ OK-GLOBAL,FVector::CrossProduct(,Source/PlanForge/Private/WallBuilder/WallBuilde
 OK-LOCAL,FMath::Max(,Source/PlanForge/Private/WallBuilder/WallBuilderStairActor.cpp,99,FMath::Max 声明于直接引用的头文件
 OK-LOCAL,FMath::Max(,Source/PlanForge/Private/WallBuilder/WallBuilderStairActor.cpp,102,FMath::Max 声明于直接引用的头文件
 OK-VERIFIED,.SetBoxExtent(,Source/PlanForge/Private/WallBuilder/WallBuilderStairActor.cpp,103,SetBoxExtent 为 UE 5.8 稳定公开 API（参考仓库快照未收录其头文件，已按官方 API 核实）
-OK-PLUGIN,AWallBuilderStairActor::PostEditChangeProperty(,Source/PlanForge/Private/WallBuilder/WallBuilderStairActor.cpp,106,插件自身定义: AWallBuilderStairActor::PostEditChangeProperty 声明于直接引用的头文件
-OK-GLOBAL,Super::PostEditChangeProperty(,Source/PlanForge/Private/WallBuilder/WallBuilderStairActor.cpp,108,Super::PostEditChangeProperty 为父类标准虚函数（AActor 提供）
-OK-PLUGIN,AWallBuilderStairActor::PostEditMove(,Source/PlanForge/Private/WallBuilder/WallBuilderStairActor.cpp,112,插件自身定义: AWallBuilderStairActor::PostEditMove 声明于直接引用的头文件
-OK-GLOBAL,Super::PostEditMove(,Source/PlanForge/Private/WallBuilder/WallBuilderStairActor.cpp,114,Super::PostEditMove 为父类标准虚函数（AActor 提供）
-OK-GLOBAL,.IsNearlyZero(,Source/PlanForge/Private/WallBuilder/WallBuilderStairActor.cpp,118,IsNearlyZero 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,AWallBuilderStairActor::PostEditChangeProperty(,Source/PlanForge/Private/WallBuilder/WallBuilderStairActor.cpp,107,插件自身定义: AWallBuilderStairActor::PostEditChangeProperty 声明于直接引用的头文件
+OK-GLOBAL,Super::PostEditChangeProperty(,Source/PlanForge/Private/WallBuilder/WallBuilderStairActor.cpp,109,Super::PostEditChangeProperty 为父类标准虚函数（AActor 提供）
+OK-PLUGIN,AWallBuilderStairActor::PostEditMove(,Source/PlanForge/Private/WallBuilder/WallBuilderStairActor.cpp,113,插件自身定义: AWallBuilderStairActor::PostEditMove 声明于直接引用的头文件
+OK-GLOBAL,Super::PostEditMove(,Source/PlanForge/Private/WallBuilder/WallBuilderStairActor.cpp,115,Super::PostEditMove 为父类标准虚函数（AActor 提供）
+OK-GLOBAL,.IsNearlyZero(,Source/PlanForge/Private/WallBuilder/WallBuilderStairActor.cpp,119,IsNearlyZero 出现在已下载头文件中（可能经传递包含）
 OK-PLUGIN,TEXT(,Source/PlanForge/Private/WallBuilder/WallBuilderWallActor.cpp,13,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
 OK-PLUGIN,AWallBuilderWallActor::AWallBuilderWallActor(,Source/PlanForge/Private/WallBuilder/WallBuilderWallActor.cpp,17,插件自身定义: AWallBuilderWallActor::AWallBuilderWallActor 声明于直接引用的头文件
 OK-PLUGIN,TEXT(,Source/PlanForge/Private/WallBuilder/WallBuilderWallActor.cpp,21,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
@@ -549,53 +550,53 @@ OK-GLOBAL,.AddInstance(,Source/PlanForge/Private/WallBuilder/WallBuilderWallActo
 OK-PLUGIN,.Num(,Source/PlanForge/Private/WallBuilder/WallBuilderWallActor.cpp,170,插件自身定义: Num 出现在已下载头文件中（可能经传递包含）
 OK-GLOBAL,.GetMaterial(,Source/PlanForge/Private/WallBuilder/WallBuilderWallActor.cpp,192,GetMaterial 出现在已下载头文件中（可能经传递包含）
 OK-GLOBAL,.SetMaterial(,Source/PlanForge/Private/WallBuilder/WallBuilderWallActor.cpp,193,SetMaterial 出现在已下载头文件中（可能经传递包含）
-OK-PLUGIN,AWallBuilderWallActor::PostEditMove(,Source/PlanForge/Private/WallBuilder/WallBuilderWallActor.cpp,196,插件自身定义: AWallBuilderWallActor::PostEditMove 声明于直接引用的头文件
-OK-GLOBAL,Super::PostEditMove(,Source/PlanForge/Private/WallBuilder/WallBuilderWallActor.cpp,198,Super::PostEditMove 为父类标准虚函数（AActor 提供）
-OK-GLOBAL,FVector(,Source/PlanForge/Private/WallBuilder/WallBuilderWallActor.cpp,202,FVector 为 UE 模板向量类型（TVector/TVector2 别名）的构造
-OK-GLOBAL,.IsNearlyZero(,Source/PlanForge/Private/WallBuilder/WallBuilderWallActor.cpp,204,IsNearlyZero 出现在已下载头文件中（可能经传递包含）
-OK-PLUGIN,AWallBuilderWallActor::UpdateMiterAngles(,Source/PlanForge/Private/WallBuilder/WallBuilderWallActor.cpp,214,插件自身定义: AWallBuilderWallActor::UpdateMiterAngles 声明于直接引用的头文件
-OK-GLOBAL,.GetSafeNormal(,Source/PlanForge/Private/WallBuilder/WallBuilderWallActor.cpp,224,GetSafeNormal 出现在已下载头文件中（可能经传递包含）
-OK-GLOBAL,AWallBuilderWallActor::StaticClass(,Source/PlanForge/Private/WallBuilder/WallBuilderWallActor.cpp,231,AWallBuilderWallActor::StaticClass 由 UCLASS/USTRUCT 反射宏自动生成
-OK-VERIFIED,UGameplayStatics::GetAllActorsOfClass(,Source/PlanForge/Private/WallBuilder/WallBuilderWallActor.cpp,231,GetAllActorsOfClass 为 UE 5.8 稳定公开 API（参考仓库快照未收录其头文件，已按官方 API 核实）
-OK-PLUGIN,.GetWallParameters(,Source/PlanForge/Private/WallBuilder/WallBuilderWallActor.cpp,237,插件自身定义: GetWallParameters 出现在已下载头文件中（可能经传递包含）
-OK-GLOBAL,.GetSafeNormal(,Source/PlanForge/Private/WallBuilder/WallBuilderWallActor.cpp,240,GetSafeNormal 出现在已下载头文件中（可能经传递包含）
-OK-LOCAL,FMath::Min(,Source/PlanForge/Private/WallBuilder/WallBuilderWallActor.cpp,243,FMath::Min 声明于直接引用的头文件
-OK-GLOBAL,FVector::Dist(,Source/PlanForge/Private/WallBuilder/WallBuilderWallActor.cpp,243,FVector::Dist 为模板别名调用（TVector<double>::Dist）
-OK-GLOBAL,FVector::Dist(,Source/PlanForge/Private/WallBuilder/WallBuilderWallActor.cpp,243,FVector::Dist 为模板别名调用（TVector<double>::Dist）
-OK-GLOBAL,FVector::Dist(,Source/PlanForge/Private/WallBuilder/WallBuilderWallActor.cpp,248,FVector::Dist 为模板别名调用（TVector<double>::Dist）
-OK-GLOBAL,.GetSafeNormal(,Source/PlanForge/Private/WallBuilder/WallBuilderWallActor.cpp,249,GetSafeNormal 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,AWallBuilderWallActor::PostEditMove(,Source/PlanForge/Private/WallBuilder/WallBuilderWallActor.cpp,197,插件自身定义: AWallBuilderWallActor::PostEditMove 声明于直接引用的头文件
+OK-GLOBAL,Super::PostEditMove(,Source/PlanForge/Private/WallBuilder/WallBuilderWallActor.cpp,199,Super::PostEditMove 为父类标准虚函数（AActor 提供）
+OK-GLOBAL,FVector(,Source/PlanForge/Private/WallBuilder/WallBuilderWallActor.cpp,203,FVector 为 UE 模板向量类型（TVector/TVector2 别名）的构造
+OK-GLOBAL,.IsNearlyZero(,Source/PlanForge/Private/WallBuilder/WallBuilderWallActor.cpp,205,IsNearlyZero 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,AWallBuilderWallActor::UpdateMiterAngles(,Source/PlanForge/Private/WallBuilder/WallBuilderWallActor.cpp,216,插件自身定义: AWallBuilderWallActor::UpdateMiterAngles 声明于直接引用的头文件
+OK-GLOBAL,.GetSafeNormal(,Source/PlanForge/Private/WallBuilder/WallBuilderWallActor.cpp,226,GetSafeNormal 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,AWallBuilderWallActor::StaticClass(,Source/PlanForge/Private/WallBuilder/WallBuilderWallActor.cpp,233,AWallBuilderWallActor::StaticClass 由 UCLASS/USTRUCT 反射宏自动生成
+OK-VERIFIED,UGameplayStatics::GetAllActorsOfClass(,Source/PlanForge/Private/WallBuilder/WallBuilderWallActor.cpp,233,GetAllActorsOfClass 为 UE 5.8 稳定公开 API（参考仓库快照未收录其头文件，已按官方 API 核实）
+OK-PLUGIN,.GetWallParameters(,Source/PlanForge/Private/WallBuilder/WallBuilderWallActor.cpp,239,插件自身定义: GetWallParameters 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,.GetSafeNormal(,Source/PlanForge/Private/WallBuilder/WallBuilderWallActor.cpp,242,GetSafeNormal 出现在已下载头文件中（可能经传递包含）
+OK-LOCAL,FMath::Min(,Source/PlanForge/Private/WallBuilder/WallBuilderWallActor.cpp,245,FMath::Min 声明于直接引用的头文件
+OK-GLOBAL,FVector::Dist(,Source/PlanForge/Private/WallBuilder/WallBuilderWallActor.cpp,245,FVector::Dist 为模板别名调用（TVector<double>::Dist）
+OK-GLOBAL,FVector::Dist(,Source/PlanForge/Private/WallBuilder/WallBuilderWallActor.cpp,245,FVector::Dist 为模板别名调用（TVector<double>::Dist）
+OK-GLOBAL,FVector::Dist(,Source/PlanForge/Private/WallBuilder/WallBuilderWallActor.cpp,250,FVector::Dist 为模板别名调用（TVector<double>::Dist）
 OK-GLOBAL,.GetSafeNormal(,Source/PlanForge/Private/WallBuilder/WallBuilderWallActor.cpp,251,GetSafeNormal 出现在已下载头文件中（可能经传递包含）
-OK-GLOBAL,FVector::DotProduct(,Source/PlanForge/Private/WallBuilder/WallBuilderWallActor.cpp,255,DotProduct 为 UE 标准继承/模板基类静态模式（父类头文件未纳入快照）
-OK-GLOBAL,FMath::Acos(,Source/PlanForge/Private/WallBuilder/WallBuilderWallActor.cpp,256,Acos 出现在已下载头文件中（可能经传递包含）
-OK-LOCAL,FMath::Clamp(,Source/PlanForge/Private/WallBuilder/WallBuilderWallActor.cpp,256,FMath::Clamp 声明于直接引用的头文件
-OK-LOCAL,FMath::RadiansToDegrees(,Source/PlanForge/Private/WallBuilder/WallBuilderWallActor.cpp,257,FMath::RadiansToDegrees 声明于直接引用的头文件
-OK-GLOBAL,FVector::CrossProduct(,Source/PlanForge/Private/WallBuilder/WallBuilderWallActor.cpp,263,CrossProduct 为 UE 标准继承/模板基类静态模式（父类头文件未纳入快照）
-OK-LOCAL,FMath::Min(,Source/PlanForge/Private/WallBuilder/WallBuilderWallActor.cpp,268,FMath::Min 声明于直接引用的头文件
-OK-GLOBAL,FVector::Dist(,Source/PlanForge/Private/WallBuilder/WallBuilderWallActor.cpp,268,FVector::Dist 为模板别名调用（TVector<double>::Dist）
-OK-GLOBAL,FVector::Dist(,Source/PlanForge/Private/WallBuilder/WallBuilderWallActor.cpp,268,FVector::Dist 为模板别名调用（TVector<double>::Dist）
-OK-GLOBAL,FVector::Dist(,Source/PlanForge/Private/WallBuilder/WallBuilderWallActor.cpp,272,FVector::Dist 为模板别名调用（TVector<double>::Dist）
-OK-GLOBAL,.GetSafeNormal(,Source/PlanForge/Private/WallBuilder/WallBuilderWallActor.cpp,273,GetSafeNormal 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,.GetSafeNormal(,Source/PlanForge/Private/WallBuilder/WallBuilderWallActor.cpp,253,GetSafeNormal 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,FVector::DotProduct(,Source/PlanForge/Private/WallBuilder/WallBuilderWallActor.cpp,257,DotProduct 为 UE 标准继承/模板基类静态模式（父类头文件未纳入快照）
+OK-GLOBAL,FMath::Acos(,Source/PlanForge/Private/WallBuilder/WallBuilderWallActor.cpp,258,Acos 出现在已下载头文件中（可能经传递包含）
+OK-LOCAL,FMath::Clamp(,Source/PlanForge/Private/WallBuilder/WallBuilderWallActor.cpp,258,FMath::Clamp 声明于直接引用的头文件
+OK-LOCAL,FMath::RadiansToDegrees(,Source/PlanForge/Private/WallBuilder/WallBuilderWallActor.cpp,259,FMath::RadiansToDegrees 声明于直接引用的头文件
+OK-GLOBAL,FVector::CrossProduct(,Source/PlanForge/Private/WallBuilder/WallBuilderWallActor.cpp,265,CrossProduct 为 UE 标准继承/模板基类静态模式（父类头文件未纳入快照）
+OK-LOCAL,FMath::Min(,Source/PlanForge/Private/WallBuilder/WallBuilderWallActor.cpp,270,FMath::Min 声明于直接引用的头文件
+OK-GLOBAL,FVector::Dist(,Source/PlanForge/Private/WallBuilder/WallBuilderWallActor.cpp,270,FVector::Dist 为模板别名调用（TVector<double>::Dist）
+OK-GLOBAL,FVector::Dist(,Source/PlanForge/Private/WallBuilder/WallBuilderWallActor.cpp,270,FVector::Dist 为模板别名调用（TVector<double>::Dist）
+OK-GLOBAL,FVector::Dist(,Source/PlanForge/Private/WallBuilder/WallBuilderWallActor.cpp,274,FVector::Dist 为模板别名调用（TVector<double>::Dist）
 OK-GLOBAL,.GetSafeNormal(,Source/PlanForge/Private/WallBuilder/WallBuilderWallActor.cpp,275,GetSafeNormal 出现在已下载头文件中（可能经传递包含）
-OK-GLOBAL,FVector::DotProduct(,Source/PlanForge/Private/WallBuilder/WallBuilderWallActor.cpp,279,DotProduct 为 UE 标准继承/模板基类静态模式（父类头文件未纳入快照）
-OK-GLOBAL,FMath::Acos(,Source/PlanForge/Private/WallBuilder/WallBuilderWallActor.cpp,280,Acos 出现在已下载头文件中（可能经传递包含）
-OK-LOCAL,FMath::Clamp(,Source/PlanForge/Private/WallBuilder/WallBuilderWallActor.cpp,280,FMath::Clamp 声明于直接引用的头文件
-OK-LOCAL,FMath::RadiansToDegrees(,Source/PlanForge/Private/WallBuilder/WallBuilderWallActor.cpp,281,FMath::RadiansToDegrees 声明于直接引用的头文件
-OK-GLOBAL,FVector::CrossProduct(,Source/PlanForge/Private/WallBuilder/WallBuilderWallActor.cpp,284,CrossProduct 为 UE 标准继承/模板基类静态模式（父类头文件未纳入快照）
-OK-PLUGIN,AWallBuilderWallActor::UpdateWallAndNeighbors(,Source/PlanForge/Private/WallBuilder/WallBuilderWallActor.cpp,293,插件自身定义: AWallBuilderWallActor::UpdateWallAndNeighbors 声明于直接引用的头文件
-OK-PLUGIN,.GetWallParameters(,Source/PlanForge/Private/WallBuilder/WallBuilderWallActor.cpp,297,插件自身定义: GetWallParameters 出现在已下载头文件中（可能经传递包含）
-OK-PLUGIN,.UpdateMiterAngles(,Source/PlanForge/Private/WallBuilder/WallBuilderWallActor.cpp,302,插件自身定义: UpdateMiterAngles 出现在已下载头文件中（可能经传递包含）
-OK-PLUGIN,.RebuildMesh(,Source/PlanForge/Private/WallBuilder/WallBuilderWallActor.cpp,303,插件自身定义: RebuildMesh 出现在已下载头文件中（可能经传递包含）
-OK-GLOBAL,AWallBuilderWallActor::StaticClass(,Source/PlanForge/Private/WallBuilder/WallBuilderWallActor.cpp,307,AWallBuilderWallActor::StaticClass 由 UCLASS/USTRUCT 反射宏自动生成
-OK-VERIFIED,UGameplayStatics::GetAllActorsOfClass(,Source/PlanForge/Private/WallBuilder/WallBuilderWallActor.cpp,307,GetAllActorsOfClass 为 UE 5.8 稳定公开 API（参考仓库快照未收录其头文件，已按官方 API 核实）
-OK-LOCAL,FMath::Min(,Source/PlanForge/Private/WallBuilder/WallBuilderWallActor.cpp,316,FMath::Min 声明于直接引用的头文件
-OK-LOCAL,FMath::Min(,Source/PlanForge/Private/WallBuilder/WallBuilderWallActor.cpp,317,FMath::Min 声明于直接引用的头文件
-OK-GLOBAL,FVector::Dist(,Source/PlanForge/Private/WallBuilder/WallBuilderWallActor.cpp,317,FVector::Dist 为模板别名调用（TVector<double>::Dist）
-OK-GLOBAL,FVector::Dist(,Source/PlanForge/Private/WallBuilder/WallBuilderWallActor.cpp,317,FVector::Dist 为模板别名调用（TVector<double>::Dist）
+OK-GLOBAL,.GetSafeNormal(,Source/PlanForge/Private/WallBuilder/WallBuilderWallActor.cpp,277,GetSafeNormal 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,FVector::DotProduct(,Source/PlanForge/Private/WallBuilder/WallBuilderWallActor.cpp,281,DotProduct 为 UE 标准继承/模板基类静态模式（父类头文件未纳入快照）
+OK-GLOBAL,FMath::Acos(,Source/PlanForge/Private/WallBuilder/WallBuilderWallActor.cpp,282,Acos 出现在已下载头文件中（可能经传递包含）
+OK-LOCAL,FMath::Clamp(,Source/PlanForge/Private/WallBuilder/WallBuilderWallActor.cpp,282,FMath::Clamp 声明于直接引用的头文件
+OK-LOCAL,FMath::RadiansToDegrees(,Source/PlanForge/Private/WallBuilder/WallBuilderWallActor.cpp,283,FMath::RadiansToDegrees 声明于直接引用的头文件
+OK-GLOBAL,FVector::CrossProduct(,Source/PlanForge/Private/WallBuilder/WallBuilderWallActor.cpp,286,CrossProduct 为 UE 标准继承/模板基类静态模式（父类头文件未纳入快照）
+OK-PLUGIN,AWallBuilderWallActor::UpdateWallAndNeighbors(,Source/PlanForge/Private/WallBuilder/WallBuilderWallActor.cpp,295,插件自身定义: AWallBuilderWallActor::UpdateWallAndNeighbors 声明于直接引用的头文件
+OK-PLUGIN,.GetWallParameters(,Source/PlanForge/Private/WallBuilder/WallBuilderWallActor.cpp,299,插件自身定义: GetWallParameters 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,.UpdateMiterAngles(,Source/PlanForge/Private/WallBuilder/WallBuilderWallActor.cpp,304,插件自身定义: UpdateMiterAngles 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,.RebuildMesh(,Source/PlanForge/Private/WallBuilder/WallBuilderWallActor.cpp,305,插件自身定义: RebuildMesh 出现在已下载头文件中（可能经传递包含）
+OK-GLOBAL,AWallBuilderWallActor::StaticClass(,Source/PlanForge/Private/WallBuilder/WallBuilderWallActor.cpp,309,AWallBuilderWallActor::StaticClass 由 UCLASS/USTRUCT 反射宏自动生成
+OK-VERIFIED,UGameplayStatics::GetAllActorsOfClass(,Source/PlanForge/Private/WallBuilder/WallBuilderWallActor.cpp,309,GetAllActorsOfClass 为 UE 5.8 稳定公开 API（参考仓库快照未收录其头文件，已按官方 API 核实）
 OK-LOCAL,FMath::Min(,Source/PlanForge/Private/WallBuilder/WallBuilderWallActor.cpp,318,FMath::Min 声明于直接引用的头文件
-OK-GLOBAL,FVector::Dist(,Source/PlanForge/Private/WallBuilder/WallBuilderWallActor.cpp,318,FVector::Dist 为模板别名调用（TVector<double>::Dist）
-OK-GLOBAL,FVector::Dist(,Source/PlanForge/Private/WallBuilder/WallBuilderWallActor.cpp,318,FVector::Dist 为模板别名调用（TVector<double>::Dist）
-OK-PLUGIN,.UpdateMiterAngles(,Source/PlanForge/Private/WallBuilder/WallBuilderWallActor.cpp,323,插件自身定义: UpdateMiterAngles 出现在已下载头文件中（可能经传递包含）
-OK-PLUGIN,.RebuildMesh(,Source/PlanForge/Private/WallBuilder/WallBuilderWallActor.cpp,324,插件自身定义: RebuildMesh 出现在已下载头文件中（可能经传递包含）
+OK-LOCAL,FMath::Min(,Source/PlanForge/Private/WallBuilder/WallBuilderWallActor.cpp,319,FMath::Min 声明于直接引用的头文件
+OK-GLOBAL,FVector::Dist(,Source/PlanForge/Private/WallBuilder/WallBuilderWallActor.cpp,319,FVector::Dist 为模板别名调用（TVector<double>::Dist）
+OK-GLOBAL,FVector::Dist(,Source/PlanForge/Private/WallBuilder/WallBuilderWallActor.cpp,319,FVector::Dist 为模板别名调用（TVector<double>::Dist）
+OK-LOCAL,FMath::Min(,Source/PlanForge/Private/WallBuilder/WallBuilderWallActor.cpp,320,FMath::Min 声明于直接引用的头文件
+OK-GLOBAL,FVector::Dist(,Source/PlanForge/Private/WallBuilder/WallBuilderWallActor.cpp,320,FVector::Dist 为模板别名调用（TVector<double>::Dist）
+OK-GLOBAL,FVector::Dist(,Source/PlanForge/Private/WallBuilder/WallBuilderWallActor.cpp,320,FVector::Dist 为模板别名调用（TVector<double>::Dist）
+OK-PLUGIN,.UpdateMiterAngles(,Source/PlanForge/Private/WallBuilder/WallBuilderWallActor.cpp,325,插件自身定义: UpdateMiterAngles 出现在已下载头文件中（可能经传递包含）
+OK-PLUGIN,.RebuildMesh(,Source/PlanForge/Private/WallBuilder/WallBuilderWallActor.cpp,326,插件自身定义: RebuildMesh 出现在已下载头文件中（可能经传递包含）
 OK-PLUGIN,TEXT(,Source/PlanForge/Public/PlanForgeBuildingModule.h,19,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
 OK-PLUGIN,TEXT(,Source/PlanForge/Public/PlanForgeFloorPlan.h,17,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）
 OK-PLUGIN,TEXT(,Source/PlanForge/Public/PlanForgeTypes.h,38,插件自身定义: TEXT 出现在已下载头文件中（可能经传递包含）

@@ -7,9 +7,12 @@
 #include "ImageUtils.h"
 #include "Engine/Texture2D.h"
 #include "Materials/MaterialInstanceDynamic.h"
+#include "Materials/Material.h"
+// 材质表达式构建仅在编辑器构建可用（WITH_EDITORONLY_DATA / WITH_EDITOR）。
+#if WITH_EDITOR
 #include "Materials/MaterialExpressionScalarParameter.h"
 #include "Materials/MaterialExpressionTextureSampleParameter2D.h"
-#include "Materials/Material.h"
+#endif
 
 AWallBuilderFloorPlanActor::AWallBuilderFloorPlanActor()
 {
@@ -25,6 +28,10 @@ AWallBuilderFloorPlanActor::AWallBuilderFloorPlanActor()
 
 UMaterial* AWallBuilderFloorPlanActor::GetOrCreateBaseMaterial()
 {
+	// 参考图 Actor 是纯编辑器工具（NotPlaceable），其半透明发光材质依赖材质表达式图。
+	// 表达式图 API 带 WITH_EDITOR / WITH_EDITORONLY_DATA 保护，非编辑器构建不可用，
+	// 因此这里分构建配置处理，保证 Runtime 模块在打包时也能通过编译。
+#if WITH_EDITOR
 	static UMaterial* CachedMaterial = nullptr;
 	if (CachedMaterial && IsValid(CachedMaterial)) return CachedMaterial;
 
@@ -66,6 +73,11 @@ UMaterial* AWallBuilderFloorPlanActor::GetOrCreateBaseMaterial()
 	Material->PostEditChange();
 	CachedMaterial = Material;
 	return Material;
+#else
+	// 非编辑器构建：无法动态构建材质表达式图。返回引擎自带的默认半透明材质，
+	// 保证函数签名与调用链完整（参考图工具本身仅在编辑器内使用，打包运行时不会真正展示）。
+	return LoadObject<UMaterial>(nullptr, TEXT("/Engine/EngineMaterials/DefaultMaterial.DefaultMaterial"));
+#endif // WITH_EDITOR
 }
 
 void AWallBuilderFloorPlanActor::GenerateQuadMesh(float Width, float Height,

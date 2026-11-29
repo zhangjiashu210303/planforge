@@ -57,8 +57,10 @@ public:
 	UFUNCTION(BlueprintCallable, Category = "Ramp")
 	void RebuildMesh();
 
+#if WITH_EDITOR
 	virtual void PostEditChangeProperty(struct FPropertyChangedEvent& PropertyChangedEvent) override;
 	virtual void PostEditMove(bool bFinished) override;
+#endif
 
 protected:
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Ramp")

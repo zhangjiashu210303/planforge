@@ -61,8 +61,10 @@ public:
 	UFUNCTION(BlueprintCallable, Category = "Stair")
 	void RebuildMesh();
 
+#if WITH_EDITOR
 	virtual void PostEditChangeProperty(struct FPropertyChangedEvent& PropertyChangedEvent) override;
 	virtual void PostEditMove(bool bFinished) override;
+#endif
 
 protected:
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Stair")

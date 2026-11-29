@@ -193,6 +193,7 @@ void AWallBuilderWallActor::RebuildMesh()
 		WallInstances->SetMaterial(0, Mat);
 }
 
+#if WITH_EDITOR
 void AWallBuilderWallActor::PostEditMove(bool bFinished)
 {
 	Super::PostEditMove(bFinished);
@@ -208,6 +209,7 @@ void AWallBuilderWallActor::PostEditMove(bool bFinished)
 		RebuildMesh();
 	}
 }
+#endif // WITH_EDITOR
 
 // ===== 墙角斜切 =====
 

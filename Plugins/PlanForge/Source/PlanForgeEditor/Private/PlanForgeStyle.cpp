@@ -33,7 +33,7 @@ void FPlanForgeStyle::Initialize()
 
     // 把 Resources 下的图标注册为 brush。
     // FSlateBrush 的完整构造：ResourceName 用文件名，Slate 会在 ContentRoot 下查找对应文件。
-    auto RegIcon = [this](const TCHAR* Name, const TCHAR* File, float Size)
+    auto RegIcon = [](const TCHAR* Name, const TCHAR* File, float Size)
     {
         StyleSet->Set(FName(Name), new FSlateBrush(
             ESlateBrushDrawType::Image,

@@ -124,7 +124,9 @@ public:
 
 protected:
 	virtual void PostInitializeComponents() override;
+#if WITH_EDITOR
 	virtual void PostEditMove(bool bFinished) override;
+#endif
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Wall")
 	FWallParameters WallParams;

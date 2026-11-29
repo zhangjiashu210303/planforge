@@ -98,6 +98,7 @@ void AWallBuilderRampActor::UpdateCollisionBox()
 	CollisionBox->SetBoxExtent((MaxPoint - MinPoint) * 0.5f);
 }
 
+#if WITH_EDITOR
 void AWallBuilderRampActor::PostEditChangeProperty(FPropertyChangedEvent& PropertyChangedEvent)
 {
 	Super::PostEditChangeProperty(PropertyChangedEvent);
@@ -117,3 +118,4 @@ void AWallBuilderRampActor::PostEditMove(bool bFinished)
 		RebuildMesh();
 	}
 }
+#endif // WITH_EDITOR
